@@ -41,6 +41,7 @@
   <meta property="og:description" content="Divination (i) Tsutsuji — Guanyin Oracle">
   <meta property="og:image" content="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png">
   <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000073">
   <link rel="icon" type="image/png" href="https://i.postimg.cc/ZnhmggH0/Tsutsuji-Portal-logo-051926-Square.png">
   <link rel="apple-touch-icon" href="https://i.postimg.cc/ZnhmggH0/Tsutsuji-Portal-logo-051926-Square.png">
 
@@ -488,7 +489,7 @@ button:active, a.card:active, [onclick]:active {
 
 <!-- GYO SPLASH SCREEN -->
 <div id="screen-B2-2-2-splash" class="screen" style="padding:0; position:relative; overflow:hidden;" data-screen-name="GYO">
-  <div style="position:absolute; inset:0; background-image: url('https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png'); background-size: auto 100%; background-repeat: no-repeat; background-position: center; z-index:0;"></div>
+  <div id="gyo-splash-bg" class="sp-splash-bg" style="position:absolute; inset:0; z-index:0;"></div>
   <div style="position:absolute; inset:0; background: rgba(0,0,50,0.45); z-index:1;"></div>
   <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100dvh; padding: 40px 20px; text-align:center;" onclick="gyoEnter()">
     <div style="font-family:'Klee One','Ma Shan Zheng',cursive; font-size:52px; color:#f5f0e8; text-shadow: 0 0 8px rgba(255,245,80,0.9), 0 0 30px rgba(255,243,100,0.6); margin-bottom:20px;">觀音靈簽</div>
@@ -505,7 +506,9 @@ button:active, a.card:active, [onclick]:active {
 <!-- ═══════════════════════════════════════════════
      GYO HOME MENU SCREEN
      ═══════════════════════════════════════════════ -->
-<div id="screen-gyo-menu" class="screen" data-screen-name="GYO Main Menu">
+<div id="screen-gyo-menu" class="screen sp-has-bg" data-screen-name="GYO Main Menu">
+  <div class="sp-page-bg"></div>
+  <div class="sp-page-bg-dim"></div>
   <div class="gyo-menu-logo">
     <img src="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" alt="GYO">
     <div class="gyo-menu-logo-title">觀音靈簽</div>
@@ -558,7 +561,9 @@ button:active, a.card:active, [onclick]:active {
 <!-- ═══════════════════════════════════════════════
      PREVIOUSLY DRAWN LOTS — HISTORY SCREEN
      ═══════════════════════════════════════════════ -->
-<div id="screen-gyo-history" class="screen" data-screen-name="Previously Drawn Lots">
+<div id="screen-gyo-history" class="screen sp-has-bg" data-screen-name="Previously Drawn Lots">
+  <div class="sp-page-bg"></div>
+  <div class="sp-page-bg-dim"></div>
   <div class="inner-header" style="max-width:420px; width:100%;">
     <button class="back-btn" onclick="goTo('screen-gyo-menu')">‹<span class="back-btn-label"></span></button>
     <span class="inner-title">Previously Drawn Lots</span>
@@ -580,7 +585,9 @@ button:active, a.card:active, [onclick]:active {
 <!-- ═══════════════════════════════════════════════
      LOTS DIRECTORY SCREEN (embedded)
      ═══════════════════════════════════════════════ -->
-<div id="screen-gyo-directory" class="screen" style="padding:0;" data-screen-name="Lots Directory">
+<div id="screen-gyo-directory" class="screen sp-has-bg" style="padding:0;" data-screen-name="Lots Directory">
+  <div class="sp-page-bg"></div>
+  <div class="sp-page-bg-dim"></div>
   <div style="width:100%; display:flex; align-items:center; gap:12px; padding:16px 16px 12px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(0,0,60,0.95); position:sticky; top:0; z-index:10; box-sizing:border-box;">
     <button class="back-btn" onclick="goTo('screen-gyo-menu')" style="font-size:26px; background:none; border:none; color:#00BFFF; cursor:pointer; padding:0 6px 0 0; line-height:1; flex-shrink:0;">‹<span class="back-btn-label"></span></button>
     <span style="font-family:'Cinzel',serif; font-size:13px; letter-spacing:0.15em; color:rgba(255,255,255,0.7); text-transform:uppercase;">Lots Directory</span>
@@ -592,7 +599,9 @@ button:active, a.card:active, [onclick]:active {
 <!-- ═══════════════════════════════════════════════
      DRAW + RESULT SCREENS
      ═══════════════════════════════════════════════ -->
-<div id="screen-B2-2-2-T2" class="screen" data-screen-name="Draw Lots">
+<div id="screen-B2-2-2-T2" class="screen sp-has-bg" data-screen-name="Draw Lots">
+  <div class="sp-page-bg"></div>
+  <div class="sp-page-bg-dim"></div>
   <div class="inner-header" style="max-width:420px; width:100%;">
     <button class="back-btn" onclick="goTo('screen-gyo-menu')">‹<span class="back-btn-label"></span></button>
     <span class="inner-title">Draw Lots</span>
@@ -697,6 +706,7 @@ button:active, a.card:active, [onclick]:active {
 </div>
 
 <script src="https://spgo5.github.io/Go5.SHARED/spgo-core.js"></script>
+<script src="https://spgo5.github.io/Go5.SHARED/spgo-extras.js"></script>
 <script>
 // ================================================================
 // 🔮 GYO — Guanyin Oracle Standalone · Divination (i) Tsutsuji
@@ -1660,6 +1670,10 @@ document.addEventListener('click', function(e) {
     popup.style.display = 'none';
   }
 });
+
+// Splash image pool: splashes.txt (same folder as this page), one direct image link per line
+SPGo.splash({ list: 'splashes.txt', key: 'gyo_last_splash', splash: 'gyo-splash-bg',
+              fallback: ['https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png'] });
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', function() {
