@@ -1,20 +1,14 @@
 {
-  "name": "五 Go — 觀音靈簽 GYO",
-  "short_name": "GYO Oracle",
+  "name": "觀音靈簽 GYO",
+  "short_name": "GYO",
+  "description": "Divination (i) Tsutsuji",
   "start_url": ".",
-  "display": "browser",
+  "display": "fullscreen",
+  "orientation": "portrait",
   "background_color": "#000073",
   "theme_color": "#000073",
   "icons": [
-    {
-      "src": "https://i.postimg.cc/FRgkH1pJ/Tsutsuji-orange-white-with-leaf-portal-neat-for-favicon.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "https://i.postimg.cc/FRgkH1pJ/Tsutsuji-orange-white-with-leaf-portal-neat-for-favicon.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "https://i.postimg.cc/ZnhmggH0/Tsutsuji-Portal-logo-051926-Square.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "https://i.postimg.cc/ZnhmggH0/Tsutsuji-Portal-logo-051926-Square.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
