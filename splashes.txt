@@ -1,3 +1,4 @@
 # GYO splash images: one direct image link per line.
 # Lines starting with # are ignored. Add a new line to add a new splash.
 https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png
+https://i.postimg.cc/0jWjkzQ2/Ohara-Koson-Songbird-and-Lotus-(Woodblock-print).avif
