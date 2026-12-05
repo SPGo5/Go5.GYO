@@ -1,0 +1,7 @@
+# app-header.txt (Go5.GYO) — what the standard HEADER shows in this app (home, Draw Lots, history, login).
+# Header = app name, app logo, section name (fonts / sizes / colours are in Go5.SHARED/header.txt).
+# Format:   name | text      One line each. # = note. Keep the  |  . Logo = a DIRECT image link.
+# ⚠ If a line is wrong or missing the page uses the built-in text, nothing breaks.
+name | 觀音靈簽
+logo | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png
+sub | Divination (i) Tsutsuji
