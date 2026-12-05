@@ -15,6 +15,9 @@
   2. NEVER redefine .portal-footer, .footer-credit,
      or .footer-copy locally. Footer is shared.
   3. NEVER redefine .inner-header locally.
+  HEADER = <div class="sp-header" data-header="app-header.txt"> (texts in app-header.txt of this repo; look in Go5.SHARED/header.txt).
+  FOOTER = <div class="sp-footer" data-stat="visits_gyo" data-count="read"> (look in Go5.SHARED/footer.txt, footer-logos.txt).
+  Exit / screenshot (camera) / full-screen buttons are automatic (spgo-extras.js).
   4. To change any button colour, font, or style globally,
      edit the CSS variable in spgo-core.css :root block.
   5. Portal-specific CSS (e.g. map, chart viewer) is
@@ -32,6 +35,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title> 觀音靈簽 GYO (Tsutsuji) </title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -466,18 +470,13 @@ button:active, a.card:active, [onclick]:active {
      LOGIN SCREEN
      ═══════════════════════════════════════════════ -->
 <div id="screen-gyo-login" class="screen active" data-screen-name="Login">
-  <img src="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" alt="GYO"
-    style="width:120px;height:auto;object-fit:contain;filter:drop-shadow(0 0 8px rgba(204,255,0,0.9)) drop-shadow(0 0 28px rgba(204,255,0,0.5));margin-bottom:20px;">
-  <div style="font-family:'Klee One','Ma Shan Zheng',cursive;font-size:26px;color:#f5f0e8;text-shadow:0 0 8px rgba(255,245,80,0.8);margin-bottom:6px;">觀音靈簽</div>
-  <div style="font-family:'Aleo',serif;font-size:18px;color:var(--sky,#00BFFF);letter-spacing:0.08em;margin-bottom:4px;">GYO</div>
-  <div style="font-family:'Cinzel',serif;font-size:12px;color:#e0b0ff;letter-spacing:0.2em;margin-bottom:40px;">Divination (i) Tsutsuji</div>
+  <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
   <div class="card" onclick="startGoogleLogin()" style="max-width:320px;width:100%;justify-content:center;gap:12px;cursor:pointer;">
     <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
     <span style="font-family:'Cinzel',serif;font-size:14px;color:white;">Sign in with Google</span>
   </div>
   <div id="login-error-gyo" style="color:#ff8a80;font-size:13px;margin-top:16px;display:none;max-width:320px;text-align:center;"></div>
-  <div style="font-family:'Crimson Pro',serif;font-size:11px;font-style:italic;color:rgba(255,255,255,0.3);margin-top:48px;">GYO · Divination (i) Tsutsuji · SPGo</div>
-  <div class="version-stamp"></div>
+  <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
 </div>
 
 <!-- VERIFYING SCREEN -->
@@ -509,11 +508,7 @@ button:active, a.card:active, [onclick]:active {
 <div id="screen-gyo-menu" class="screen sp-has-bg" data-screen-name="GYO Main Menu">
   <div class="sp-page-bg"></div>
   <div class="sp-page-bg-dim"></div>
-  <div class="gyo-menu-logo">
-    <img src="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" alt="GYO">
-    <div class="gyo-menu-logo-title">觀音靈簽</div>
-    <div class="gyo-menu-logo-sub">Divination (i) Tsutsuji</div>
-  </div>
+  <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
   <div class="cards" style="max-width:420px;">
     <!-- Draw Lots -->
@@ -551,11 +546,7 @@ button:active, a.card:active, [onclick]:active {
     <img src="https://i.postimg.cc/kXbp4m8s/tsutsuji-Divination-logo-1-glow-green.png" alt="Tsutsuji" style="width:80px;height:auto;object-fit:contain;opacity:0.85;">
   </div>
 
-  <div class="portal-footer">
-    <div class="footer-credit">Developed by <strong>Claude</strong> · Conceived &amp; directed by <strong>SPGo</strong></div>
-    <div class="footer-copy">© 2026 · SPGo · All rights reserved</div>
-    <div class="version-stamp"></div>
-  </div>
+  <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
 </div>
 
 <!-- ═══════════════════════════════════════════════
@@ -568,6 +559,7 @@ button:active, a.card:active, [onclick]:active {
     <button class="back-btn" onclick="goTo('screen-gyo-menu')">‹<span class="back-btn-label"></span></button>
     <span class="inner-title">Previously Drawn Lots</span>
   </div>
+  <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
   <p class="hist-privacy-note">Your last 20 draws are saved locally ONLY on this device. If you clear browser cache, they will be gone.</p>
 
@@ -575,11 +567,7 @@ button:active, a.card:active, [onclick]:active {
     <!-- slots rendered by JS -->
   </div>
 
-  <div class="portal-footer">
-    <div class="footer-credit">Developed by <strong>Claude</strong> · Conceived &amp; directed by <strong>SPGo</strong></div>
-    <div class="footer-copy">© 2026 · SPGo · All rights reserved</div>
-    <div class="version-stamp"></div>
-  </div>
+  <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
 </div>
 
 <!-- ═══════════════════════════════════════════════
@@ -608,8 +596,7 @@ button:active, a.card:active, [onclick]:active {
   </div>
 
   <div id="kw-main-view" style="display:flex; flex-direction:column; align-items:center; width:100%;">
-    <div class="kwanyin-title">觀音靈簽</div>
-    <img class="kwanyin-img" src="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" alt="GYO">
+    <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
     <p style="font-size:14px; font-style:italic; color:#c8c0b0; text-align:center; margin-bottom:18px;">Choose your source of randomness</p>
 
@@ -698,11 +685,7 @@ button:active, a.card:active, [onclick]:active {
     </div>
   </div>
 
-  <div class="portal-footer">
-    <div class="footer-credit">Developed by <strong>Claude</strong> · Conceived &amp; directed by <strong>SPGo</strong></div>
-    <div class="footer-copy">© 2026 · SPGo · All rights reserved</div>
-    <div class="version-stamp"></div>
-  </div>
+  <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
 </div>
 
 <script src="https://spgo5.github.io/Go5.SHARED/spgo-core.js"></script>
