@@ -35,7 +35,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="only light">
+  <meta name="darkreader-lock">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title> 觀音靈簽 GYO (Tsutsuji) </title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -648,9 +649,7 @@ button:active, a.card:active, [onclick]:active {
     <div style="position:fixed; inset:0; z-index:-1; background-image:url('https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png'); background-size:cover; background-position:center;"></div>
     <div style="position:fixed; inset:0; z-index:-1; background:rgba(0,0,40,0.6);"></div>
     <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; padding:28px 24px 48px; text-align:center; width:100%; max-width:420px;">
-      <div style="font-family:'Cinzel',serif; font-size:15px; font-weight:600; letter-spacing:0.15em; color:rgba(255,245,220,0.9); margin-bottom:14px;">Divination (i) Tsutsuji</div>
-      <img src="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" alt="GYO" style="max-height:120px; width:auto; filter:drop-shadow(0 0 8px rgba(204,255,0,0.95)) drop-shadow(0 0 28px rgba(204,255,0,0.55)) drop-shadow(0 0 60px rgba(204,255,0,0.25)); margin-bottom:10px;">
-      <div style="font-family:'Klee One','Ma Shan Zheng',cursive; font-size:24px; color:#f5f0e8; text-shadow:0 0 8px rgba(255,245,80,0.8); margin-bottom:14px;">觀音靈簽</div>
+      <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
       <div id="kw-result-datetime" style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.12em; color:rgba(255,245,220,0.55); margin-bottom:14px;"></div>
       <div style="width:100%; margin-bottom:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:20px 22px; text-align:left;">
         <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,245,220,0.5); margin-bottom:12px;">The answer to your question:</div>
@@ -1444,6 +1443,13 @@ function kwWrapText(ctx, text, x, y, maxW, lineH) {
   }
   ctx.fillText(line, x, y);
 }
+
+// The floating camera (shared, spgo-extras.js) downloads the RESULT CARD image on the result screen; other GYO screens get a normal screenshot
+window.spShotOverride = function (screenId) {
+  const rv = document.getElementById('kw-result-view');
+  if (screenId === 'screen-B2-2-2-T2' && rv && rv.style.display !== 'none' && kwLastNumber) { kwCopyResultImage(); return true; }
+  return false;
+};
 
 // ── kwCopyResultImage: fixed to properly load images via CORS proxy + blob approach ──
 function kwCopyResultImage(onDoneCallback) {
