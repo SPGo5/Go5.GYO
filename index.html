@@ -221,6 +221,18 @@ button:active, a.card:active, [onclick]:active {
   margin: 4px 0 8px;
 }
 
+/* history: multi-select toolbar + selectable cards */
+.hist-tools { display: flex; gap: 8px; justify-content: flex-end; margin: 0 0 10px; }
+.hist-tools button { flex: 0 1 auto; padding: 9px 14px; border-radius: 8px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.08em; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.9); }
+.hist-tools button:disabled { opacity: 0.35; cursor: default; }
+.hist-slot { position: relative; }
+.hist-slot.selecting { cursor: pointer; padding-left: 52px; }
+.hist-slot.selected { border-color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.14); }
+.hist-check { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.7);
+  display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1; color: #111; background: transparent; }
+.hist-slot.selected .hist-check { background: #ffffff; }
+
 /* ── Lots Directory screen ── */
 #screen-gyo-directory { padding: 0; touch-action: pan-y; overscroll-behavior-x: none; }
 #gyo-dir-iframe {
@@ -416,6 +428,17 @@ button:active, a.card:active, [onclick]:active {
 <body>
 
 
+<!-- Delete confirmation (history) — neutral buttons, tap outside = cancel -->
+<div id="hist-confirm" class="sp-pop">
+  <div class="sp-pop-card light-box" style="text-align:center;">
+    <div class="sp-pop-text" id="hist-confirm-text" style="margin-bottom:20px;"></div>
+    <div style="display:flex; gap:12px; justify-content:center;">
+      <button class="sp-btn" type="button" onclick="histConfirmClose()" style="padding:12px 22px;">Cancel</button>
+      <button class="sp-btn" type="button" onclick="histConfirmYes()" style="padding:12px 22px;">Delete</button>
+    </div>
+  </div>
+</div>
+
 <!-- Profile pic corner -->
 <div id="profile-corner" onclick="toggleLogoutPopup()">
   <img id="profile-corner-img" src="" alt="">
@@ -516,7 +539,7 @@ button:active, a.card:active, [onclick]:active {
       <div class="card-icon" style="font-size:32px;">🗂️</div>
       <div class="card-text">
         <div class="card-title">Previously Drawn Lots</div>
-        <div class="card-desc">Your last 20 draws · Local only</div>
+        <div class="card-desc">Your last 50 draws · Local only</div>
       </div>
       <div class="card-arrow">›</div>
     </div>
@@ -551,7 +574,7 @@ button:active, a.card:active, [onclick]:active {
   </div>
   <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
-  <p class="hist-privacy-note">Your last 20 draws are saved locally ONLY on this device. If you clear browser cache, they will be gone.</p>
+  <p class="hist-privacy-note">Your last 50 draws are saved locally ONLY on this device. If you clear browser cache, they will be gone.</p>
 
   <div id="hist-slots-container" style="width:100%; max-width:420px;">
     <!-- slots rendered by JS -->
@@ -896,10 +919,10 @@ function getTimeGreeting() { const h = new Date().getHours(); return h<12?'Good 
 function gyoEnter() { goTo('screen-gyo-menu'); }
 
 // ================================================================
-// LOCAL HISTORY — max 5 draws, FIFO, localStorage
+// LOCAL HISTORY — max 50 draws, FIFO, localStorage
 // ================================================================
 const HIST_KEY = 'gyo_draw_history';
-const HIST_MAX = 20;
+const HIST_MAX = 50;
 
 function histLoad() {
   try {
@@ -914,18 +937,37 @@ function histSave(arr) {
 
 function histPush(entry) {
   // entry: { lot, question, datetime, source }
+  // A draw whose question is just "Test" (any capitals / spaces) is a test: it is NOT saved
+  if (/^\s*test\s*$/i.test(String(entry.question || ''))) return;
   let arr = histLoad();
   arr.unshift(entry); // newest first
   if (arr.length > HIST_MAX) arr = arr.slice(0, HIST_MAX);
   histSave(arr);
 }
 
-function histDelete(idx) {
-  let arr = histLoad();
-  arr.splice(idx, 1);
+// ── Delete: always asks first (one draw, or all the selected ones) ──
+let histSelMode = false, histSel = new Set(), histPendingDel = [];
+function histDelete(idx) { histAskDelete([idx]); }
+function histAskDelete(list) {
+  if (!list.length) return;
+  histPendingDel = list.slice();
+  document.getElementById('hist-confirm-text').textContent = list.length === 1 ? 'Delete this draw? It cannot be undone.' : 'Delete these ' + list.length + ' draws? They cannot be undone.';
+  document.getElementById('hist-confirm').style.display = 'flex';
+}
+function histConfirmClose() { document.getElementById('hist-confirm').style.display = 'none'; histPendingDel = []; }
+function histConfirmYes() {
+  const kill = new Set(histPendingDel);
+  const arr = histLoad().filter((e, i) => !kill.has(i));
   histSave(arr);
+  histConfirmClose();
+  histSel.clear(); histSelMode = false;
   renderHistorySlots();
 }
+// ── Select several to delete at once ──
+function histToggleSelectMode() { histSelMode = !histSelMode; histSel.clear(); renderHistorySlots(); }
+function histToggleOne(i) { if (histSel.has(i)) histSel.delete(i); else histSel.add(i); renderHistorySlots(); }
+function histSelectAll() { const n = histLoad().length; if (histSel.size === n) histSel.clear(); else { histSel.clear(); for (let i = 0; i < n; i++) histSel.add(i); } renderHistorySlots(); }
+function histDeleteSelected() { histAskDelete(Array.from(histSel)); }
 
 function getQuestionPreview(q) {
   if (!q) return '(No question entered)';
@@ -939,35 +981,46 @@ function renderHistorySlots() {
   if (!container) return;
   const arr = histLoad();
   let html = '';
+  if (histSel.size && histSel.size > arr.length) histSel.clear();
 
-  for (let i = 0; i < HIST_MAX; i++) {
-    const entry = arr[i];
-    const isLast = (i === HIST_MAX - 1);
-
-    if (!entry) {
-      // Empty slot
-      html += `<div class="hist-slot empty">
-        <div class="hist-slot-empty-label">— Empty slot ${i+1} —</div>
-      </div>`;
+  // toolbar: Select (normal) / Select all · Delete (n) · Done (select mode)
+  if (arr.length) {
+    if (!histSelMode) {
+      html += `<div class="hist-tools"><button type="button" onclick="histToggleSelectMode()">☑ Select</button></div>`;
     } else {
-      const warn = (isLast && arr.length === HIST_MAX)
-        ? `<div class="hist-replace-warn">Next draw will replace this card. 'Copy 📷' to save it permanently in PNG images.</div>`
-        : '';
-      const qPreview = getQuestionPreview(entry.question);
-      html += `${warn}<div class="hist-slot" id="hist-slot-${i}">
+      const allOn = histSel.size === arr.length;
+      html += `<div class="hist-tools">
+        <button type="button" onclick="histSelectAll()">${allOn ? '☐ Clear all' : '☑ Select all'}</button>
+        <button type="button" onclick="histDeleteSelected()" ${histSel.size ? '' : 'disabled'}>Delete (${histSel.size}) 🗑️</button>
+        <button type="button" onclick="histToggleSelectMode()">Done</button>
+      </div>`;
+    }
+  }
+
+  arr.forEach((entry, i) => {
+    const isLast = (i === HIST_MAX - 1);
+    const warn = (isLast && arr.length === HIST_MAX)
+      ? `<div class="hist-replace-warn">Next draw will replace this card. 'Copy 📷' to save it permanently in PNG images.</div>`
+      : '';
+    const qPreview = getQuestionPreview(entry.question);
+    const on = histSelMode && histSel.has(i);
+    html += `${warn}<div class="hist-slot${on ? ' selected' : ''}${histSelMode ? ' selecting' : ''}" id="hist-slot-${i}" ${histSelMode ? `onclick="histToggleOne(${i})"` : ''}>
+        ${histSelMode ? `<span class="hist-check">${on ? '✓' : ''}</span>` : ''}
         <div class="hist-slot-num">Draw ${i+1} · ${entry.datetime || ''}</div>
         <div>
           <span class="hist-slot-lot" style="color:#ccff00; text-shadow:${kwGlowShadow(kwTier(entry.lot).rgb, 0.6)};">${entry.lot}</span>
           <span class="hist-slot-date">${entry.source || ''}</span>
         </div>
         <div class="hist-slot-q">${escHtml(qPreview)}</div>
-        <div class="hist-slot-actions">
+        ${histSelMode ? '' : `<div class="hist-slot-actions">
           <button class="btn-regen" onclick="histRegenerate(${i})">↺ Regenerate</button>
           <button class="btn-copy-img" onclick="histCopyImage(${i})">Copy 📷</button>
           <button class="btn-del" onclick="histDelete(${i})">Delete 🗑️</button>
-        </div>
+        </div>`}
       </div>`;
-    }
+  });
+  if (arr.length < HIST_MAX) {
+    html += `<div class="hist-slot empty"><div class="hist-slot-empty-label">— ${arr.length ? (HIST_MAX - arr.length) + ' empty slots left' : 'No draws saved yet · ' + HIST_MAX + ' slots'} —</div></div>`;
   }
   container.innerHTML = html;
 }
@@ -975,6 +1028,8 @@ function renderHistorySlots() {
 function escHtml(s) {
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
+
+document.addEventListener('click', function (e) { const c = document.getElementById('hist-confirm'); if (c && e.target === c) histConfirmClose(); });
 
 function histRegenerate(idx) {
   const arr = histLoad();
@@ -1033,7 +1088,7 @@ function histCopyImage(idx) {
 
 // ================================================================
 // PENDING QUESTION MEMORY (unanswered questions only)
-// Separate from the 20-draw history. Cleared on successful draw.
+// Separate from the 50-draw history. Cleared on successful draw.
 // ================================================================
 const PENDING_Q_KEY = 'gyo_pending_question';
 
