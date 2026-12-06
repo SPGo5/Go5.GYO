@@ -211,7 +211,8 @@ button:active, a.card:active, [onclick]:active {
 .hist-slot-actions button:active { opacity: 0.7; transform: scale(0.97); }
 .hist-slot-actions .btn-regen { border-color: rgba(204,255,0,0.55); color: #CCFF00; }
 .hist-slot-actions .btn-copy-img { border-color: rgba(255,255,255,0.3); }
-.hist-slot-actions .btn-del { border-color: rgba(255,80,80,0.35); color: rgba(255,130,130,0.8); }
+/* Delete button: neutral, never red (BUTTON COLOUR RULE in spgo-core.css) */
+.hist-slot-actions .btn-del { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.8); }
 .hist-replace-warn {
   font-family: 'Crimson Pro', serif;
   font-size: 12px;
@@ -357,24 +358,12 @@ button:active, a.card:active, [onclick]:active {
   transition: opacity 0.2s;
 }
 .kw-q-tools button.kw-lastask-btn { border-color: rgba(0,191,255,0.5); color: #00BFFF; }
-.kw-q-tools button.kw-clearq-btn { border-color: rgba(255,80,80,0.4); color: rgba(255,130,130,0.9); }
+/* Clear button: neutral, never red (BUTTON COLOUR RULE in spgo-core.css) */
+.kw-q-tools button.kw-clearq-btn { border-color: rgba(255,255,255,0.35); color: rgba(255,255,255,0.85); }
 .kw-q-tools button:disabled { opacity: 0.3; cursor: not-allowed; }
 
 /* ── Unreachable popup close button ── */
-#kw-unreachable-close {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  width: 36px;
-  height: 36px;
-  background: none;
-  border: none;
-  color: rgba(255,255,255,0.7);
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-  border-radius: 50%;
-}
+/* #kw-unreachable-close: shared pop-up close rule (.sp-pop-x: black circle, white X) applies */
 
 /* Loading states — font-family override only; animation + keyframes from spgo-core.css */
 .sp-loading {
@@ -1686,7 +1675,7 @@ if (document.readyState === 'loading') {
 <!-- Quantum unreachable modal overlay -->
 <div id="kw-unreachable-popup" onclick="if(event.target===this)kwCloseUnreachable()" style="display:none; position:fixed; inset:0; z-index:99998; background:rgba(0,0,30,0.82); align-items:center; justify-content:center; padding:24px;">
   <div style="position:relative; background:#0a0030; border:1px solid rgba(255,100,100,0.45); border-radius:18px; padding:28px 22px; width:100%; max-width:380px; text-align:center; box-shadow:0 0 40px rgba(255,80,80,0.25);">
-    <button id="kw-unreachable-close" type="button" aria-label="Close" onclick="kwCloseUnreachable()">✕</button>
+    <button id="kw-unreachable-close" class="sp-pop-x" type="button" aria-label="Close" onclick="kwCloseUnreachable()">✕</button>
     <div style="font-size:32px; margin-bottom:12px;">⚠️</div>
     <div style="font-family:'Cinzel',serif; font-size:14px; color:#ff8a80; letter-spacing:0.08em; margin-bottom:10px;" id="kw-unreach-title">Quantum source unreachable</div>
     <div style="font-family:'Crimson Pro',serif; font-size:14px; font-style:italic; color:rgba(255,255,255,0.6); margin-bottom:22px; line-height:1.6;" id="kw-unreach-desc">The quantum vacuum API is not responding at this moment. You may try again or switch to another source.</div>
