@@ -751,13 +751,17 @@ function goTo(screenId, _fromPopState) {
 
 // Handle back-gesture / back-button: move within the app instead of leaving it.
 window.addEventListener('popstate', function(e) {
+  if (e.state && e.state.spgoGuard) return;
   const screenId = (e.state && e.state.spgoScreen) || 'screen-gyo-menu';
   goTo(screenId, true);
 });
 
 // Ensure the very first screen has a history entry to land back on,
 // so the first back-gesture doesn't immediately exit past the app root.
-try { history.replaceState({ spgoScreen: 'screen-gyo-menu' }, '', location.pathname + location.hash); } catch(e) {}
+// Back-button floor (shared system, spgo-extras.js): launched on its own -> this home is the last back destination; launched inside SPGo -> back may leave
+if (!(window.SPGo && SPGo.homeGuard && SPGo.homeGuard({ home: 'screen-gyo-menu' }))) {
+  try { history.replaceState({ spgoScreen: 'screen-gyo-menu' }, '', location.pathname + location.hash); } catch(e) {}
+}
 
 // ── JSONP helper ──
 function gasJsonp(params, onSuccess, onError, timeoutMs) {
