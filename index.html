@@ -126,7 +126,6 @@ button:active, a.card:active, [onclick]:active {
   font-size: 13px;
   color: #ff6666;
   text-align: center;
-  margin-bottom: 18px;
   max-width: 380px;
 }
 .hist-slot {
@@ -265,7 +264,6 @@ button:active, a.card:active, [onclick]:active {
   gap: 12px;
   width: 100%;
   max-width: 420px;
-  margin-bottom: 16px;
 }
 .kw-method-card {
   flex: 1;
@@ -308,7 +306,7 @@ button:active, a.card:active, [onclick]:active {
 .kw-stage {
   background: none;
   border: none;
-  padding: 24px 20px 28px;
+  padding: 0 20px;
   text-align: center;
   width: 100%;
   max-width: 420px;
@@ -523,6 +521,7 @@ button:active, a.card:active, [onclick]:active {
   <div class="sp-page-bg-dim"></div>
   <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
+  <div class="sp-blocks">
   <div class="cards" style="max-width:420px;">
     <!-- Draw Lots -->
     <div class="card card-tool" onclick="goTo('screen-B2-2-2-T2')">
@@ -555,8 +554,9 @@ button:active, a.card:active, [onclick]:active {
     </div>
   </div>
 
-  <div style="margin-top:40px; text-align:center;">
+  <div style="text-align:center;">
     <img src="https://i.postimg.cc/kXbp4m8s/tsutsuji-Divination-logo-1-glow-green.png" alt="Tsutsuji" style="width:80px;height:auto;object-fit:contain;opacity:0.85;">
+  </div>
   </div>
 
   <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
@@ -574,10 +574,12 @@ button:active, a.card:active, [onclick]:active {
   </div>
   <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
+  <div class="sp-blocks">
   <p class="hist-privacy-note">Your last 50 draws are saved locally ONLY on this device. If you clear browser cache, they will be gone.</p>
 
   <div id="hist-slots-container" style="width:100%; max-width:420px;">
     <!-- slots rendered by JS -->
+  </div>
   </div>
 
   <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
@@ -611,7 +613,9 @@ button:active, a.card:active, [onclick]:active {
   <div id="kw-main-view" style="display:flex; flex-direction:column; align-items:center; width:100%;">
     <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
-    <p style="font-size:14px; font-style:italic; color:#c8c0b0; text-align:center; margin-bottom:18px;">Choose your source of randomness</p>
+    <div class="sp-blocks">
+    <div class="sp-block">
+    <p style="font-size:14px; font-style:italic; color:#c8c0b0; text-align:center; margin:0;">Choose your source of randomness</p>
 
     <div class="kw-methods">
       <div class="kw-method-card active" onclick="kwSelectMethod('quantum')" id="kw-card-quantum">
@@ -631,7 +635,9 @@ button:active, a.card:active, [onclick]:active {
       </div>
     </div>
 
-    <div style="width:100%; max-width:420px; margin-bottom:16px;">
+    </div>
+
+    <div style="width:100%; max-width:420px;">
       <label style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.35); display:block; margin-bottom:8px;">Type your question here:</label>
       <textarea id="kw-question" rows="3" placeholder="What would you like to ask Her Holy's Wisdom?" style="width:100%; border-radius:10px; border:1px solid rgba(0,191,255,0.3); background:rgba(0,0,0,0.35); color:white; font-size:16px; font-family:'Crimson Pro',serif; padding:12px 14px; outline:none; resize:none; line-height:1.5; min-height:60px; overflow:hidden;" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'; kwSavePendingQuestion();"></textarea>
       <div class="kw-q-tools">
@@ -651,8 +657,9 @@ button:active, a.card:active, [onclick]:active {
 
     <!-- Unreachable popup moved to fixed modal outside screen -->
 
-    <div style="text-align:center; margin-top:32px; padding-bottom:16px;">
+    <div style="text-align:center;">
       <img src="https://i.postimg.cc/kXbp4m8s/tsutsuji-Divination-logo-1-glow-green.png" alt="Tsutsuji" style="width:72px; height:auto; object-fit:contain; opacity:0.85;">
+    </div>
     </div>
   </div>
 
