@@ -16,7 +16,7 @@
   2. NEVER redefine .portal-footer, .footer-credit,
      or .footer-copy locally. Footer is shared.
   3. NEVER redefine .inner-header locally.
-  HEADER = <div class="sp-header" data-header="app-header.txt"> (texts in app-header.txt of this repo; look in Go5.SHARED/header.txt).
+  HEADER = <div class="sp-header"> (texts in app-header.txt of this repo; look in Go5.SHARED/header.txt).
   FOOTER = <div class="sp-footer" data-stat="visits_gyo" data-count="read"> (look in Go5.SHARED/footer.txt, footer-logos.txt).
   Exit / screenshot (camera) / full-screen buttons are automatic (spgo-extras.js).
   4. To change any button colour, font, or style globally,
@@ -483,7 +483,7 @@ button:active, a.card:active, [onclick]:active {
      LOGIN SCREEN
      ═══════════════════════════════════════════════ -->
 <div id="screen-gyo-login" class="screen active" data-screen-name="Login">
-  <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+  <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
   <div class="card" onclick="startGoogleLogin()" style="max-width:320px;width:100%;justify-content:center;gap:12px;cursor:pointer;">
     <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
     <span style="font-family:'Cinzel',serif;font-size:14px;color:white;">Sign in with Google</span>
@@ -521,7 +521,7 @@ button:active, a.card:active, [onclick]:active {
 <div id="screen-gyo-menu" class="screen sp-has-bg" data-screen-name="GYO Main Menu">
   <div class="sp-page-bg"></div>
   <div class="sp-page-bg-dim"></div>
-  <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+  <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
   <div class="sp-blocks">
   <div class="cards" style="max-width:420px;">
@@ -574,7 +574,7 @@ button:active, a.card:active, [onclick]:active {
     <button class="back-btn" onclick="goTo('screen-gyo-menu')">‹<span class="back-btn-label"></span></button>
     <span class="inner-title">Previously Drawn Lots</span>
   </div>
-  <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+  <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
   <div class="sp-blocks">
   <p class="hist-privacy-note">Your last 50 draws are saved locally ONLY on this device. If you clear browser cache, they will be gone.</p>
@@ -613,7 +613,7 @@ button:active, a.card:active, [onclick]:active {
   </div>
 
   <div id="kw-main-view" style="display:flex; flex-direction:column; align-items:center; width:100%;">
-    <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+    <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
     <div class="sp-blocks">
     <div class="sp-block">
@@ -670,7 +670,7 @@ button:active, a.card:active, [onclick]:active {
     <div style="position:fixed; inset:0; z-index:-1; background-image:url('https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png'); background-size:cover; background-position:center;"></div>
     <div style="position:fixed; inset:0; z-index:-1; background:rgba(0,0,40,0.6);"></div>
     <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; padding:28px 24px 48px; text-align:center; width:100%; max-width:420px;">
-      <div class="sp-header" data-header="app-header.txt" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+      <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
       <div id="kw-result-datetime" style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.12em; color:rgba(255,245,220,0.55); margin-bottom:14px;"></div>
       <div style="width:100%; margin-bottom:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:20px 22px; text-align:left;">
         <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,245,220,0.5); margin-bottom:12px;">The answer to your question:</div>
@@ -1546,19 +1546,30 @@ function kwCopyResultImage(onDoneCallback) {
   const ctx = canvas.getContext('2d');
 
   // Use the updated GYO portal image
-  const gyoImgUrl = 'https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png';
+  const logoEl = document.getElementById('sp-app-logo');                                  // the app logo comes from Header_App.txt (this link is only the fallback)
+  const gyoImgUrl = (logoEl && logoEl.getAttribute('src')) || 'https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png';
   const tsutsujiUrl = 'https://i.postimg.cc/kXbp4m8s/tsutsuji-Divination-logo-1-glow-green.png';
   // Profile pic is a base64 data URI cached in memory by spgo-core.js — no CORS needed
   const _profileDataUri = (typeof cachedProfilePicDataUri !== 'undefined') ? cachedProfilePicDataUri : null;
 
   let gyoImg = null, tsutsujiImg = null, profileImg = null;
   const totalToLoad = 2; // gyo + tsutsuji always; profile pic loads in background
-  let loaded = 0;
+  let loaded = 0, drawn = false;
+  const msgEl = document.getElementById('kw-img-copy-confirm');
+  if (msgEl) { msgEl.textContent = 'Preparing…'; msgEl.style.opacity = '1'; }                 // instant feedback that the tap was received
 
   function onLoaded() {
     loaded++;
-    if (loaded >= totalToLoad) draw();
+    if (loaded >= totalToLoad) safeDraw();
   }
+  function safeDraw() {                                                                      // draws once, whatever happens; a problem is shown, not swallowed
+    if (drawn) return; drawn = true;
+    try { draw(); } catch (err) {
+      if (msgEl) { msgEl.textContent = 'Could not make the image'; setTimeout(() => { msgEl.style.opacity = '0'; msgEl.textContent = 'Downloaded!'; }, 3500); }
+      try { console.error(err); } catch (e) {}
+    }
+  }
+  setTimeout(safeDraw, 5000);                                                                // a picture that never answers must not block the card
 
   function loadImageCORS(url, onLoad, onErr) {
     const img = new Image();
@@ -1694,7 +1705,7 @@ function kwCopyResultImage(onDoneCallback) {
         setTimeout(() => { URL.revokeObjectURL(link.href); if (link.parentNode) document.body.removeChild(link); }, 5000);
       }
       const imgEl = document.getElementById('kw-img-copy-confirm');
-      if (imgEl) { imgEl.style.opacity = '1'; setTimeout(() => imgEl.style.opacity = '0', 2500); }
+      if (imgEl) { imgEl.textContent = 'Downloaded!'; imgEl.style.opacity = '1'; setTimeout(() => imgEl.style.opacity = '0', 2500); }
       if (onDoneCallback) onDoneCallback();
     }, 'image/png');
   }
