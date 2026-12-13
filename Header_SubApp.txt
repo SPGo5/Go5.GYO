@@ -16,9 +16,9 @@
 #   • # = a note. A page that has no line at all behaves like an empty line.
 # FOR CLAUDE: when a page is added to an app, add its line here (key = the screen id). Never put page titles or picture links in the HTML.
 #
-scale | 0.7
+scale | 1.0
 #
 # page-key | title | image link | sub-title
-screen-gyo-menu | Draw Lots | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png | —
-screen-gyo-history | — |  | —
+screen-gyo-menu | GYO | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png | —
+screen-gyo-history | — | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png  | —
 screen-gyo-directory | — |  | —
