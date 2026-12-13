@@ -1518,6 +1518,8 @@ document.addEventListener('click', function(e) {
 SPGo.splash({ list: 'splashes.txt', key: 'gyo_last_splash', splash: 'gyo-splash-bg',
               fallback: ['https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png'] });
 
+SPGo.footer();   // fills every .sp-footer (visits, credit, logo) from Go5.SHARED/footer.txt
+
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', function() {
     kwUpdateLastAskBtn();
