@@ -19,6 +19,6 @@
 scale | 0.7
 #
 # page-key | title | image link | sub-title
-screen-gyo-menu | — |  | —
+screen-gyo-menu | Draw Lots | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png | —
 screen-gyo-history | — |  | —
 screen-gyo-directory | — |  | —
