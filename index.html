@@ -261,50 +261,6 @@ button:active, a.card:active, [onclick]:active {
   width: auto;
   filter: drop-shadow(0 0 6px rgba(204,255,0,0.9)) drop-shadow(0 0 22px rgba(204,255,0,0.5)) drop-shadow(0 0 50px rgba(204,255,0,0.2));
 }
-.kw-methods {
-  display: flex;
-  gap: 12px;
-  width: 100%;
-  max-width: 420px;
-}
-.kw-method-card {
-  flex: 1;
-  background: #ffffff;
-  border: 1.5px solid #ffffff;
-  border-radius: 12px;
-  padding: 14px 4px;
-  cursor: pointer;
-  text-align: center;
-  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-  min-width: 0;
-}
-.kw-method-card:hover { background: #e8e8f5; }
-.kw-method-card.active {
-  border: 2.5px solid #000073;
-  background: #e8e8f5;
-  box-shadow: 0 0 0 3px rgba(0,0,115,0.3), 0 0 18px rgba(0,100,255,0.5), inset 0 2px 6px rgba(0,0,0,0.15);
-  transform: scale(1.06);
-  animation: kwMethodGlow 1.4s ease-in-out infinite alternate;
-}
-@keyframes kwMethodGlow {
-  from { box-shadow: 0 0 0 3px rgba(0,0,115,0.2), 0 0 12px rgba(0,100,255,0.35); }
-  to   { box-shadow: 0 0 0 4px rgba(0,0,115,0.4), 0 0 28px rgba(0,100,255,0.7); }
-}
-.kw-method-card:not(.active) { opacity: 0.55; transform: scale(1); }
-.kw-method-icon { font-size: 22px; display: block; margin-bottom: 4px; }
-.kw-method-name {
-  font-family: 'IM Fell English', serif;
-  font-size: clamp(11px, 3vw, 28px);
-  font-weight: 700;
-  display: block;
-  color: #000073;
-  margin-bottom: 3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.kw-method-desc { font-size: clamp(9px, 2.5vw, 14px); font-style: italic; color: #000073; }
-
 .kw-stage {
   background: none;
   border: none;
@@ -617,25 +573,7 @@ button:active, a.card:active, [onclick]:active {
 
     <div class="sp-blocks">
     <div class="sp-block">
-    <p class="sp-hint" style="margin:0;">Choose your source of randomness</p>
-
-    <div class="kw-methods">
-      <div class="kw-method-card active" onclick="kwSelectMethod('quantum')" id="kw-card-quantum">
-        <span class="kw-method-icon">⚛️</span>
-        <span class="kw-method-name">Quantum</span>
-        <span class="kw-method-desc">Quantum vacuum</span>
-      </div>
-      <div class="kw-method-card" onclick="kwSelectMethod('random-org')" id="kw-card-random-org">
-        <span class="kw-method-icon">📡</span>
-        <span class="kw-method-name">Atm.</span>
-        <span class="kw-method-desc">Atmospheric noise</span>
-      </div>
-      <div class="kw-method-card" onclick="kwSelectMethod('crypto')" id="kw-card-crypto">
-        <span class="kw-method-icon">🔐</span>
-        <span class="kw-method-name">Crypto</span>
-        <span class="kw-method-desc">Hardware entropy</span>
-      </div>
-    </div>
+    <div id="gyo-rng"></div>
 
     </div>
 
@@ -1064,7 +1002,6 @@ function kwShowResultNoSave() {
   if (!kwLastNumber) return;
   const mv = document.getElementById('kw-main-view'); if (mv) mv.style.display = 'none';
   const rv = document.getElementById('kw-result-view'); if (rv) rv.style.display = 'flex';
-  document.querySelectorAll('.kw-method-card').forEach(c => c.style.animation = 'none');
   const rawQ = (document.getElementById('kw-question') || {}).value || '';
   const smartQ = kwSmartCapitalise(rawQ);
   const qEl = document.getElementById('kw-result-question'); if (qEl) qEl.textContent = smartQ || '(No question entered)';
@@ -1074,8 +1011,7 @@ function kwShowResultNoSave() {
   const linkEl = document.getElementById('kw-lot-link'); if (linkEl) linkEl.href = LOT_BASE + kwLastNumber;
   const linkTextEl = document.getElementById('kw-lot-link-text'); if (linkTextEl) linkTextEl.textContent = 'See what Lot ' + kwLastNumber + ' says ↗';
   applyTierGating();
-  const srcLabels = { 'quantum': '⚛️ Quantum', 'random-org': '📡 Atm.', 'crypto': '🔐 Crypto' };
-  const srcEl = document.getElementById('kw-result-source'); if (srcEl) srcEl.textContent = 'Randomness provided by ' + (srcLabels[kwLastSource] || kwLastSource || 'Unknown');
+    const srcEl = document.getElementById('kw-result-source'); if (srcEl) srcEl.textContent = 'Randomness provided by ' + (SPGo.random.label(kwLastSource) || 'Unknown');
   window.scrollTo(0, 0);
 }
 
@@ -1172,73 +1108,17 @@ function kwClearQuestion() {
 kwLastNumber = null;
 kwLastSource = null;
 kwResultDateTime = '';
-kwSelectedMethod = 'quantum';
 kwIsDrawing = false;
-
-// Show the popup with wording that matches WHY the quantum draw failed.  [title, text, showTryAgain]
-function kwShowUnreachable(kind) {
-  const T = {
-    sharedlimit: ['Free quantum draws used up', "You've used up your free 3 monthly draws. Use a different method, wait for the next month cycle, or submit your own API key (free).", false],
-    quota:       ['Quantum draws used up',      "Your ANU keys and your shared quantum draws are all used up for this month. Please use a different method or wait for the next month cycle.", false],
-    sharedempty: ['Shared quantum key used up', 'The shared quantum key has no draws left this month. Please use a different method, or submit your own API key (free) to get your own monthly allowance.', false],
-    auth:        ['Quantum access problem',     'Your account could not be matched to a working quantum key. Please use a different method for now.', false],
-    server:      ['Quantum server problem',     'The quantum server could not give a number right now. You may try again or switch to another source.', true],
-    timeout:     ['Quantum server not responding', 'The quantum server took too long to answer. You may try again or switch to another source.', true],
-    network:     ['Quantum source unreachable', 'The quantum server could not be reached (no connection, or the request was blocked). You may try again or switch to another source.', true]
-  };
-  const t = T[kind] || T.network;
-  const ti = document.getElementById('kw-unreach-title'); if (ti) ti.textContent = t[0];
-  const de = document.getElementById('kw-unreach-desc');  if (de) de.textContent = t[1];
-  const rb = document.getElementById('kw-unreach-retry'); if (rb) rb.style.display = t[2] ? 'block' : 'none';
-  const popup = document.getElementById('kw-unreachable-popup');
-  if (popup) popup.style.display = 'flex';
-}
-
-function kwRetryQuantum() {
-  const popup = document.getElementById('kw-unreachable-popup');
-  if (popup) popup.style.display = 'none';
-  kwDraw();
-}
-
-function kwSwitchTo(method) {
-  const popup = document.getElementById('kw-unreachable-popup');
-  if (popup) popup.style.display = 'none';
-  kwSelectMethod(method);
-  kwDraw();
-}
-
-// Close the "Quantum unreachable" popup and return to the pre-draw state
-function kwCloseUnreachable() {
-  const popup = document.getElementById('kw-unreachable-popup');
-  if (popup) popup.style.display = 'none';
-  const btn = document.getElementById('kw-btn');
-  if (btn) { btn.disabled = false; btn.textContent = 'Draw Lots'; }
-  const statusEl = document.getElementById('kw-status'); if (statusEl) statusEl.textContent = '';
-  const fateEl = document.getElementById('kw-fate'); if (fateEl) fateEl.textContent = '';
-  const numEl = document.getElementById('kw-number'); if (numEl) numEl.textContent = '—';
-  kwIsDrawing = false;
-}
-
-function kwSelectMethod(m) {
-  kwSelectedMethod = m;
-  document.querySelectorAll('.kw-method-card').forEach(c => c.classList.remove('active'));
-  const card = document.getElementById('kw-card-' + m);
-  if (card) card.classList.add('active');
-}
 
 function resetKwanyin() {
   kwLastNumber = null; kwLastSource = null; kwResultDateTime = '';
-  const popup = document.getElementById('kw-unreachable-popup');
-  if (popup) popup.style.display = 'none';
   const numEl = document.getElementById('kw-number'); if (numEl) numEl.textContent = '—';
   const fateEl = document.getElementById('kw-fate'); if (fateEl) fateEl.textContent = '';
   const statusEl = document.getElementById('kw-status'); if (statusEl) statusEl.textContent = '';
   const qEl = document.getElementById('kw-question'); if (qEl) qEl.value = '';
   const printBtn = document.getElementById('kw-print-btn'); if (printBtn) printBtn.style.display = 'none';
   const btn = document.getElementById('kw-btn'); if (btn) { btn.disabled = false; btn.textContent = 'Draw Lots'; }
-  kwSelectedMethod = 'quantum'; kwIsDrawing = false;
-  document.querySelectorAll('.kw-method-card').forEach(c => c.classList.remove('active'));
-  const qCard = document.getElementById('kw-card-quantum'); if (qCard) qCard.classList.add('active');
+  kwIsDrawing = false;
   const mv = document.getElementById('kw-main-view'); if (mv) mv.style.display = 'flex';
   const rv = document.getElementById('kw-result-view'); if (rv) rv.style.display = 'none';
   kwUpdateLastAskBtn();
@@ -1268,85 +1148,7 @@ function kwApplyLotGlow(el, n, k) {
   el.style.textShadow = kwGlowShadow(t.rgb, k);
 }
 
-// ── Quantum draw via the Apps Script backend ──
-// The user's personal ANU keys (sheet columns AT/AU) and the shared key stay in Apps Script.
-// The browser only sends the saved login email and receives a number 1-100.
-// Failure kinds thrown by quantumFetchN (err.kind):
-//   'sharedlimit' – no personal key, and the 3 shared draws for this month are used
-//   'quota'       – personal key(s) and shared draws are all used up
-//   'sharedempty' – the shared key itself has run out for the month
-//   'auth'        – account/key problem (email not recognised, or keys rejected)
-//   'server' | 'timeout' | 'network' – backend or ANU could not be reached
-function kwQErr(kind, msg) { const e = new Error(msg); e.kind = kind; return e; }
-
-function kwUserEmail() {
-  try {
-    const s = JSON.parse(localStorage.getItem('go_saved_user') || 'null');
-    return (s && s.email) ? String(s.email) : '';
-  } catch (e) { return ''; }
-}
-function kwGasPromise(params, timeoutMs) {
-  return new Promise(function (resolve, reject) { gasJsonp(params, resolve, reject, timeoutMs); });
-}
-
-let kwQStatus = null;   // cached { registered, hasOwnKey, sharedLeft, __email } from action=qrngStatus
-
-async function quantumFetchN(max) {
-  const email = kwUserEmail();
-  if (!email) throw kwQErr('auth', 'no saved email');
-  let d;
-  try { d = await kwGasPromise('action=qrng&email=' + encodeURIComponent(email), 25000); }
-  catch (e) { throw kwQErr(String(e) === 'Timeout' ? 'timeout' : 'network', 'GAS: ' + e); }
-  if (d && d.ok === true && typeof d.number === 'number') {
-    if (kwQStatus && kwQStatus.__email === email && typeof d.sharedLeft === 'number') kwQStatus.sharedLeft = d.sharedLeft;
-    return d.number;                       // backend already returns 1..100
-  }
-  console.warn('[GYO] quantum draw refused:', d);   // e.g. {error:"Unknown action: qrng"} = backend not redeployed
-  const map = { not_registered: 'auth', auth: 'auth', shared_limit: 'sharedlimit', shared_empty: 'sharedempty',
-                quota: 'quota', server: 'server', network: 'network' };
-  throw kwQErr((d && map[d.code]) || 'server', 'GAS code ' + (d && (d.code || d.error)));
-}
-
-// ── "No personal ANU key" notice (shown before a quantum draw, unless the user ticked "do not show again") ──
-let kwAnuIntroResolve = null;
-function kwAnuIntroKey() { return 'gyo_anu_intro_hidden_' + (currentUser || kwUserEmail() || 'guest'); }
-function kwAnuIntroHidden() { try { return localStorage.getItem(kwAnuIntroKey()) === '1'; } catch (e) { return false; } }
-function kwAnuIntroShow() {
-  return new Promise(function (resolve) {
-    const pop = document.getElementById('kw-anu-intro-popup');
-    if (!pop) { resolve(); return; }
-    kwAnuIntroResolve = resolve;
-    const chk = document.getElementById('kw-anu-intro-chk'); if (chk) chk.checked = false;
-    pop.style.display = 'flex';
-  });
-}
-function kwAnuIntroClose() {
-  const chk = document.getElementById('kw-anu-intro-chk');
-  if (chk && chk.checked) { try { localStorage.setItem(kwAnuIntroKey(), '1'); } catch (e) {} }
-  const pop = document.getElementById('kw-anu-intro-popup'); if (pop) pop.style.display = 'none';
-  const r = kwAnuIntroResolve; kwAnuIntroResolve = null; if (r) r();   // Close = continue with the draw
-}
-async function kwQuantumPreflight() {
-  if (kwAnuIntroHidden()) return;
-  const email = kwUserEmail(); if (!email) return;
-  if (!kwQStatus || kwQStatus.__email !== email) {
-    try {
-      const st = await kwGasPromise('action=qrngStatus&email=' + encodeURIComponent(email), 15000);
-      if (!st || !st.registered) return;
-      st.__email = email; kwQStatus = st;
-    } catch (e) { return; }                // status is only a courtesy; the draw call reports real errors
-  }
-  if (kwQStatus.hasOwnKey === false && kwQStatus.sharedLeft > 0) await kwAnuIntroShow();
-}
-
-async function randomOrgFetchN(max) {
-  const r = await fetch('https://www.random.org/integers/?num=1&min=1&max=' + max + '&col=1&base=10&format=plain&rnd=new');
-  return parseInt(await r.text());
-}
-function cryptoRandN(max) {
-  const arr = new Uint32Array(1); crypto.getRandomValues(arr);
-  return (arr[0] % max) + 1;
-}
+// ── Randomness: everything (method picker, ANU counting, notices, wording) is the shared SPGo.random (Go5.SHARED/spgo-extras.js, texts in Go5.SHARED/randomness.txt) ──
 
 async function kwDraw() {
   if (kwIsDrawing) return;
@@ -1361,27 +1163,16 @@ async function kwDraw() {
   if (fateEl) fateEl.textContent = '';
   if (statusEl) statusEl.textContent = '';
   if (numEl) numEl.textContent = '—';
-  const popup = document.getElementById('kw-unreachable-popup');
-  if (popup) popup.style.display = 'none';
-  let number, sourceUsed = kwSelectedMethod;
+  let number, sourceUsed;
   try {
-    if (kwSelectedMethod === 'crypto') {
-      await new Promise(r => setTimeout(r, 200));
-      number = cryptoRandN(100);
-    } else if (kwSelectedMethod === 'random-org') {
-      if (statusEl) statusEl.textContent = 'Contacting random.org…';
-      try { number = await randomOrgFetchN(100); }
-      catch { if (statusEl) statusEl.textContent = 'Atm. unreachable — using crypto'; number = cryptoRandN(100); sourceUsed = 'crypto'; }
-    } else {
-      if (statusEl) statusEl.textContent = 'Querying quantum vacuum…';
-      try { await kwQuantumPreflight(); number = await quantumFetchN(100); }
-      catch (qe) {
-        console.warn('[GYO] quantum draw failed:', qe && qe.kind, qe && qe.message);
-        if (statusEl) statusEl.textContent = '';
-        btn.disabled = false; btn.textContent = 'Draw Lots'; kwIsDrawing = false;
-        kwShowUnreachable(qe && qe.kind);
-        return;
-      }
+    try {
+      const r = await SPGo.random.draw(100, 1, { onStatus: function (t) { if (statusEl) statusEl.textContent = t; } });
+      number = r.values[0]; sourceUsed = r.source;
+    } catch (qe) {                                           // cancelled (or nothing usable): back to the start, nothing is lost
+      if (statusEl) statusEl.textContent = '';
+      btn.disabled = false; btn.textContent = 'Draw Lots'; kwIsDrawing = false;
+      if (!(qe && qe.cancelled)) console.warn('[GYO] draw failed:', qe);
+      return;
     }
     if (numEl) numEl.classList.add('rolling');
     const end = Date.now() + 900;
@@ -1401,7 +1192,6 @@ async function kwDraw() {
       + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0');
     btn.disabled = false; btn.textContent = 'Draw Lots'; kwIsDrawing = false;
     // Flash the number fullscreen then auto-show result
-    const fateLabels = { crypto: 'Hardware entropy has decided', 'random-org': 'The atmosphere has chosen', quantum: 'Quantum chance has decided' };
     const overlay = document.getElementById('kw-flash-overlay');
     const flashNum = document.getElementById('kw-flash-number');
     const flashLabel = document.getElementById('kw-flash-label');
@@ -1409,7 +1199,7 @@ async function kwDraw() {
       flashNum.textContent = number;
       const _ft = kwTier(number);
       flashNum.style.setProperty('--glow-rgb', _ft.rgb);
-      if (flashLabel) flashLabel.textContent = fateLabels[sourceUsed] || 'The oracle has spoken';
+      if (flashLabel) flashLabel.textContent = SPGo.random.fate(sourceUsed) || 'The oracle has spoken';
       overlay.style.display = 'flex';
       setTimeout(() => {
         overlay.style.display = 'none';
@@ -1437,7 +1227,6 @@ function kwShowResult() {
   if (!kwLastNumber) return;
   const mv = document.getElementById('kw-main-view'); if (mv) mv.style.display = 'none';
   const rv = document.getElementById('kw-result-view'); if (rv) rv.style.display = 'flex';
-  document.querySelectorAll('.kw-method-card').forEach(c => c.style.animation = 'none');
   const rawQ = (document.getElementById('kw-question') || {}).value || '';
   const smartQ = kwSmartCapitalise(rawQ);
   const qEl = document.getElementById('kw-result-question'); if (qEl) qEl.textContent = smartQ || '(No question entered)';
@@ -1447,8 +1236,7 @@ function kwShowResult() {
   const linkEl = document.getElementById('kw-lot-link'); if (linkEl) linkEl.href = LOT_BASE + kwLastNumber;
   const linkTextEl = document.getElementById('kw-lot-link-text'); if (linkTextEl) linkTextEl.textContent = 'See what Lot ' + kwLastNumber + ' says ↗';
   applyTierGating();
-  const srcLabels = { 'quantum': '⚛️ Quantum', 'random-org': '📡 Atm.', 'crypto': '🔐 Crypto' };
-  const srcEl = document.getElementById('kw-result-source'); if (srcEl) srcEl.textContent = 'Randomness provided by ' + (srcLabels[kwLastSource] || kwLastSource || 'Unknown');
+    const srcEl = document.getElementById('kw-result-source'); if (srcEl) srcEl.textContent = 'Randomness provided by ' + (SPGo.random.label(kwLastSource) || 'Unknown');
   window.scrollTo(0, 0);
 
   // Save to local history
@@ -1467,7 +1255,6 @@ function kwShowResult() {
 function kwAskAnother() {
   const rv = document.getElementById('kw-result-view'); if (rv) rv.style.display = 'none';
   const mv = document.getElementById('kw-main-view'); if (mv) mv.style.display = 'flex';
-  document.querySelectorAll('.kw-method-card').forEach(c => c.style.animation = '');
   resetKwanyin();
   window.scrollTo(0, 0);
 }
@@ -1666,11 +1453,10 @@ function kwCopyResultImage(onDoneCallback) {
     ctx.fillText(String(lotNum), bx + boxPad + px(80), lotLineY);
 
     // Source note
-    const srcLabels = { 'quantum': '⚛️ Quantum', 'random-org': '📡 Atm.', 'crypto': '🔐 Crypto' };
-    ctx.fillStyle = 'rgba(255,245,220,0.45)';
+        ctx.fillStyle = 'rgba(255,245,220,0.45)';
     ctx.font = 'italic ' + px(12) + 'px "Crimson Pro", serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Randomness provided by ' + (srcLabels[src] || src || 'Unknown'), mid, srcNoteY);
+    ctx.fillText('Randomness provided by ' + (SPGo.random.label(src) || 'Unknown'), mid, srcNoteY);
 
     // Tsutsuji flower image
     if (tsutsujiImg) {
@@ -1735,6 +1521,7 @@ SPGo.splash({ list: 'splashes.txt', key: 'gyo_last_splash', splash: 'gyo-splash-
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', function() {
     kwUpdateLastAskBtn();
+    SPGo.random.mount(document.getElementById('gyo-rng'));
     checkOAuthReturn();
     gasJsonp('action=ping&stat=visits_gyo', function(data) {
       const el = document.getElementById('gyo-visit-count');
@@ -1743,6 +1530,7 @@ if (document.readyState === 'loading') {
   });
 } else {
   kwUpdateLastAskBtn();
+  SPGo.random.mount(document.getElementById('gyo-rng'));
   checkOAuthReturn();
   gasJsonp('action=ping&stat=visits_gyo', function(data) {
     const el = document.getElementById('gyo-visit-count');
@@ -1750,40 +1538,6 @@ if (document.readyState === 'loading') {
   }, function() {});
 }
 </script>
-
-<!-- Quantum unreachable modal overlay -->
-<div id="kw-unreachable-popup" onclick="if(event.target===this)kwCloseUnreachable()" style="display:none; position:fixed; inset:0; z-index:99998; background:rgba(0,0,30,0.82); align-items:center; justify-content:center; padding:24px;">
-  <div style="position:relative; background:#0a0030; border:1px solid rgba(255,100,100,0.45); border-radius:18px; padding:28px 22px; width:100%; max-width:380px; text-align:center; box-shadow:0 0 40px rgba(255,80,80,0.25);">
-    <button id="kw-unreachable-close" class="sp-pop-x" type="button" aria-label="Close" onclick="kwCloseUnreachable()">✕</button>
-    <div style="font-size:32px; margin-bottom:12px;">⚠️</div>
-    <div class="sp-status" style="margin-bottom:10px;" id="kw-unreach-title">Quantum source unreachable</div>
-    <div class="sp-status" style="margin-bottom:22px;" id="kw-unreach-desc">The quantum vacuum API is not responding at this moment. You may try again or switch to another source.</div>
-    <div style="display:flex; flex-direction:column; gap:10px;">
-      <button id="kw-unreach-retry" onclick="kwRetryQuantum()" style="width:100%; padding:14px; background:rgba(0,191,255,0.15); border:1px solid rgba(0,191,255,0.4); color:#00BFFF; font-family:'Cinzel',serif; font-size:13px; letter-spacing:0.1em; border-radius:10px; cursor:pointer;">↺ Try Again</button>
-      <div style="display:flex; gap:10px;">
-        <button onclick="kwSwitchTo('random-org')" style="flex:1; padding:13px 8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.85); font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.08em; border-radius:10px; cursor:pointer;">📡 Use Atm.</button>
-        <button onclick="kwSwitchTo('crypto')" style="flex:1; padding:13px 8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.85); font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.08em; border-radius:10px; cursor:pointer;">🔐 Use Crypto</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- "No personal ANU key" notice -->
-<div id="kw-anu-intro-popup" style="display:none; position:fixed; inset:0; z-index:99998; background:rgba(0,0,30,0.85); align-items:center; justify-content:center; padding:20px; overflow-y:auto;">
-  <div style="background:#0a0030; border:1px solid rgba(0,191,255,0.45); border-radius:18px; padding:26px 22px; width:100%; max-width:380px; box-shadow:0 0 40px rgba(0,191,255,0.25); margin:auto;">
-    <div style="font-size:30px; text-align:center; margin-bottom:12px;">⚛️</div>
-    <div style="font-family:'Crimson Pro',serif; font-size:15px; line-height:1.6; color:#ffffff; margin-bottom:12px;">ANU Quantum is the recommended method for generating true randomness.</div>
-    <div style="font-family:'Crimson Pro',serif; font-size:14px; line-height:1.6; color:rgba(255,255,255,0.75); margin-bottom:12px;">You have not provided your ANU API key yet, so you are currently limited to 3 draws per month using the shared key. Once this limit is reached, please switch to Atmospheric or Cryptographic generation.</div>
-    <div style="font-family:'Crimson Pro',serif; font-size:14px; line-height:1.6; color:rgba(255,255,255,0.75); margin-bottom:12px;">To increase your limit to 100 draws per month, sign up for a free key from ANU and send it to me in a message so I can add it to the system.</div>
-    <div style="font-family:'Crimson Pro',serif; font-size:14px; line-height:1.6; color:rgba(255,255,255,0.75); margin-bottom:10px;">Follow the instructions to get your key here:</div>
-    <a href="https://quantumnumbers.anu.edu.au/" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; box-sizing:border-box; text-align:center; text-decoration:none; padding:13px; background:rgba(0,191,255,0.15); border:1px solid rgba(0,191,255,0.5); color:#00BFFF; font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.1em; border-radius:10px; margin-bottom:16px;">Get your free ANU key ↗</a>
-    <label style="display:flex; align-items:center; gap:10px; font-family:'Crimson Pro',serif; font-size:14px; color:rgba(255,255,255,0.85); margin-bottom:16px; cursor:pointer;">
-      <input type="checkbox" id="kw-anu-intro-chk" style="width:18px; height:18px; flex-shrink:0;">
-      <span>Understood. Do not show again</span>
-    </label>
-    <button type="button" onclick="kwAnuIntroClose()" style="width:100%; padding:14px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.3); color:#ffffff; font-family:'Cinzel',serif; font-size:13px; letter-spacing:0.1em; border-radius:10px; cursor:pointer;">Close</button>
-  </div>
-</div>
 
 <!-- Lot number flash overlay -->
 <div id="kw-flash-overlay">
