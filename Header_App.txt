@@ -5,5 +5,5 @@
 # Format:   name | text      One line each. # = note. Keep the  |  . Logo = a DIRECT image link.
 # ⚠ If a line is wrong or missing the page uses the built-in text, nothing breaks.
 name | 觀音靈簽
-logo | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png
+logo | https://i.postimg.cc/8cGGCsdt/GYO-Tsutsuji-192x192.png
 sub | Divination (i) Tsutsuji
