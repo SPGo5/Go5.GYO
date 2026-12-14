@@ -285,26 +285,8 @@ button:active, a.card:active, [onclick]:active {
 @keyframes kw-flicker {
   0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; }
 }
-.kw-fate { font-size: 18px; font-style: italic; color: #c8c0b0; min-height: 26px; margin-bottom: 20px; }
-.kw-btn {
-  font-family: 'IM Fell English', serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #000073;
-  background: #fffde0;
-  border: 1.5px solid #fff9a0;
-  border-radius: 8px;
-  padding: 14px 0;
-  width: 66%;
-  cursor: pointer;
-  box-shadow: 0 0 4px rgba(255,245,80,0.95), 0 0 22px rgba(255,248,140,0.45);
-  transition: background 0.15s, transform 0.1s;
-}
-.kw-btn:hover { background: #fffaaa; }
-.kw-btn:active { transform: scale(0.98); }
-.kw-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-.kw-status { margin-top: 10px; font-size: 16px; font-style: italic; color: #a09888; min-height: 20px; }
+.kw-fate { min-height: 26px; margin-bottom: 20px; }
+.kw-status { margin-top: 10px; min-height: 20px; }
 
 /* ── Question memory buttons (Last Ask / Clear) ── */
 .kw-q-tools {
@@ -312,22 +294,7 @@ button:active, a.card:active, [onclick]:active {
   gap: 10px;
   margin-top: 10px;
 }
-.kw-q-tools button {
-  flex: 1;
-  padding: 10px 8px;
-  border-radius: 8px;
-  font-family: 'Cinzel', serif;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.25);
-  color: rgba(255,255,255,0.85);
-  transition: opacity 0.2s;
-}
-.kw-q-tools button.kw-lastask-btn { border-color: rgba(0,191,255,0.5); color: #00BFFF; }
-/* Clear button: neutral, never red (BUTTON COLOUR RULE in spgo-core.css) */
-.kw-q-tools button.kw-clearq-btn { border-color: rgba(255,255,255,0.35); color: rgba(255,255,255,0.85); }
+.kw-q-tools button { flex: 1; padding: 10px 8px; font-size: 11px; }   /* size only: the look is the standard .sp-btn */
 .kw-q-tools button:disabled { opacity: 0.3; cursor: not-allowed; }
 
 /* ── Unreachable popup close button ── */
@@ -429,7 +396,7 @@ button:active, a.card:active, [onclick]:active {
       </div>
       <button id="ppu-fit-btn" onclick="ppuFitObject()" style="width:100%; padding:10px; background:rgba(204,255,0,0.12); border:1px solid rgba(204,255,0,0.5); color:#ccff00; border-radius:8px; font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.1em; cursor:pointer;">⊡ Fit object inside circle</button>
       <button onclick="ppuUpload()" id="ppu-upload-btn" style="width:100%; padding:14px; background:#00BFFF; color:#000073; font-family:'Cinzel',serif; font-size:13px; font-weight:700; border:none; border-radius:10px; cursor:pointer; letter-spacing:0.1em;">Save & Upload</button>
-      <div id="ppu-status" style="font-family:'Crimson Pro',serif; font-size:13px; color:rgba(255,255,255,0.7); font-style:italic; text-align:center; min-height:20px;"></div>
+      <div id="ppu-status" style="font-family:'Crimson Pro',serif; font-size:13px; color:rgba(255,255,255,0.7); font-style:normal; text-align:center; min-height:20px;"></div>
     </div>
     <button onclick="closePpuModal()" style="background:none; border:none; color:rgba(255,255,255,0.4); font-family:'Cinzel',serif; font-size:11px; cursor:pointer; letter-spacing:0.1em;">✕ Cancel</button>
   </div>
@@ -460,13 +427,12 @@ button:active, a.card:active, [onclick]:active {
   <div id="gyo-splash-bg" class="sp-splash-bg" style="position:absolute; inset:0; z-index:0;"></div>
   <div style="position:absolute; inset:0; background: rgba(0,0,50,0.45); z-index:1;"></div>
   <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100dvh; padding: 40px 20px; text-align:center;" onclick="gyoEnter()">
-    <div style="font-family:'Klee One','Ma Shan Zheng',cursive; font-size:52px; color:#f5f0e8; text-shadow: 0 0 8px rgba(255,245,80,0.9), 0 0 30px rgba(255,243,100,0.6); margin-bottom:20px;">觀音靈簽</div>
-    <img src="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" alt="GYO" style="max-height:200px; width:auto; filter:drop-shadow(0 0 8px rgba(204,255,0,0.95)) drop-shadow(0 0 28px rgba(204,255,0,0.55)) drop-shadow(0 0 60px rgba(204,255,0,0.25)); margin-bottom:30px;">
-    <div class="sp-hint" style="margin-bottom:40px">Tap anywhere to enter</div>
-    <div style="position:absolute; bottom:28px; text-align:center;">
-      <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.15em; color:rgba(255,255,255,0.35);">VISITS</div>
-      <div id="gyo-visit-count" style="font-size:22px; color:rgba(255,255,255,0.6);">—</div>
+    <div class="brand brand--lg" style="margin-bottom:30px;">
+      <div class="brand-title">觀音靈簽</div>
+      <img class="brand-logo" src="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" alt="GYO">
+      <div class="brand-sub">Divination (i) Tsutsuji</div>
     </div>
+    <div class="sp-hint" style="margin-bottom:40px">Tap anywhere to enter</div>
     <div class="version-stamp version-stamp--abs"></div>
   </div>
 </div>
@@ -512,9 +478,6 @@ button:active, a.card:active, [onclick]:active {
     </div>
   </div>
 
-  <div style="text-align:center;">
-    <img src="https://i.postimg.cc/kXbp4m8s/tsutsuji-Divination-logo-1-glow-green.png" alt="Tsutsuji" style="width:80px;height:auto;object-fit:contain;opacity:0.85;">
-  </div>
   </div>
 
   <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
@@ -528,7 +491,6 @@ button:active, a.card:active, [onclick]:active {
   <div class="sp-page-bg-dim"></div>
   <div class="inner-header" style="max-width:420px; width:100%;">
     <button class="back-btn" onclick="goTo('screen-gyo-menu')">‹<span class="back-btn-label"></span></button>
-    <span class="inner-title">Previously Drawn Lots</span>
   </div>
   <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
@@ -551,9 +513,9 @@ button:active, a.card:active, [onclick]:active {
   <div class="sp-page-bg-dim"></div>
   <div style="width:100%; display:flex; align-items:center; gap:12px; padding:16px 16px 12px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(0,0,60,0.95); position:sticky; top:0; z-index:10; box-sizing:border-box;">
     <button class="back-btn" onclick="goTo('screen-gyo-menu')" style="font-size:26px; background:none; border:none; color:#00BFFF; cursor:pointer; padding:0 6px 0 0; line-height:1; flex-shrink:0;">‹<span class="back-btn-label"></span></button>
-    <span style="font-family:'Cinzel',serif; font-size:13px; letter-spacing:0.15em; color:rgba(255,255,255,0.7); text-transform:uppercase;">Lots Directory</span>
     <span class="version-stamp version-stamp--inline"></span>
   </div>
+  <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
   <iframe id="gyo-dir-iframe" src="https://spgo5.github.io/Go5.GYO.Directory/" title="Lots Directory" allowfullscreen></iframe>
 </div>
 
@@ -565,41 +527,34 @@ button:active, a.card:active, [onclick]:active {
   <div class="sp-page-bg-dim"></div>
   <div class="inner-header" style="max-width:420px; width:100%;">
     <button class="back-btn" onclick="goTo('screen-gyo-menu')">‹<span class="back-btn-label"></span></button>
-    <span class="inner-title">Draw Lots</span>
   </div>
 
   <div id="kw-main-view" style="display:flex; flex-direction:column; align-items:center; width:100%;">
     <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
     <div class="sp-blocks">
-    <div class="sp-block">
-    <div id="gyo-rng"></div>
-
-    </div>
 
     <div style="width:100%; max-width:420px;">
       <label style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.35); display:block; margin-bottom:8px;">Type your question here:</label>
       <textarea id="kw-question" rows="3" placeholder="What would you like to ask Her Holy's Wisdom?" style="width:100%; border-radius:10px; border:1px solid rgba(0,191,255,0.3); background:rgba(0,0,0,0.35); color:white; font-size:16px; font-family:'Crimson Pro',serif; padding:12px 14px; outline:none; resize:none; line-height:1.5; min-height:60px; overflow:hidden;" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'; kwSavePendingQuestion();"></textarea>
       <div class="kw-q-tools">
-        <button type="button" class="kw-lastask-btn" id="kw-lastask-btn" onclick="kwLastAsk()">↶ Last Ask</button>
-        <button type="button" class="kw-clearq-btn" id="kw-clearq-btn" onclick="kwClearQuestion()">✕ Clear</button>
+        <button type="button" class="sp-btn sp-btn--std kw-lastask-btn" id="kw-lastask-btn" onclick="kwLastAsk()">↶ Last Ask</button>
+        <button type="button" class="sp-btn sp-btn--std kw-clearq-btn" id="kw-clearq-btn" onclick="kwClearQuestion()">✕ Clear</button>
       </div>
     </div>
 
     <div class="kw-stage">
-      <p style="font-size:14px; font-style:italic; color:rgba(255,245,220,0.75); text-align:center; margin-bottom:18px; line-height:1.6;">Focus your mind on your question</p>
-      <button class="kw-btn" id="kw-btn" onclick="kwDraw()">Draw Lots</button>
-      <div class="kw-fate" id="kw-fate" style="margin-top:20px; min-height:22px;"></div>
-      <div class="kw-status" id="kw-status"></div>
+      <div id="gyo-rng"></div>
+      <p style="font-size:14px; color:rgba(255,245,220,0.75); text-align:center; margin-bottom:18px; line-height:1.6;">Focus your mind on your question</p>
+      <button class="sp-btn sp-btn--main kw-btn" id="kw-btn" onclick="kwDraw()">Draw Lots</button>
+      <div class="kw-fate sp-status" id="kw-fate" style="margin-top:20px; min-height:22px;"></div>
+      <div class="kw-status sp-status" id="kw-status"></div>
       <div class="kw-number" id="kw-number" style="display:none;" style="margin-top:8px; color:#ccff00; font-family:'Cormorant Garamond',serif; font-weight:700; font-size:128px; line-height:1; text-shadow:0 0 8px rgba(204,255,0,0.95), 0 0 30px rgba(204,255,0,0.6), 0 0 60px rgba(204,255,0,0.3);">—</div>
-      <button id="kw-print-btn" onclick="kwShowResult()" style="display:none; margin-top:20px; font-family:'Cinzel',serif; font-size:13px; letter-spacing:0.12em; color:#000073; background:#00BFFF; border:none; border-radius:10px; padding:12px 28px; cursor:pointer; font-weight:700;">Print the Result</button>
+      <button id="kw-print-btn" class="sp-btn sp-btn--std" onclick="kwShowResult()" style="display:none; margin-top:20px;">Print the Result</button>
     </div>
 
     <!-- Unreachable popup moved to fixed modal outside screen -->
 
-    <div style="text-align:center;">
-      <img src="https://i.postimg.cc/kXbp4m8s/tsutsuji-Divination-logo-1-glow-green.png" alt="Tsutsuji" style="width:72px; height:auto; object-fit:contain; opacity:0.85;">
-    </div>
     </div>
   </div>
 
@@ -608,9 +563,10 @@ button:active, a.card:active, [onclick]:active {
     <div style="position:fixed; inset:0; z-index:-1; background-image:url('https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png'); background-size:cover; background-position:center;"></div>
     <div style="position:fixed; inset:0; z-index:-1; background:rgba(0,0,40,0.6);"></div>
     <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; padding:28px 24px 48px; text-align:center; width:100%; max-width:420px;">
-      <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+      <div class="sp-header" data-page="screen-gyo-result" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
       <div id="kw-result-datetime" style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.12em; color:rgba(255,245,220,0.55); margin-bottom:14px;"></div>
-      <div style="width:100%; margin-bottom:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:20px 22px; text-align:left;">
+      <div style="position:relative; width:100%; margin-bottom:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:20px 22px; text-align:left;">
+        <div id="kw-result-source" style="position:absolute; right:14px; bottom:10px; font-size:24px; line-height:1;"></div>
         <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,245,220,0.5); margin-bottom:12px;">The answer to your question:</div>
         <div id="kw-result-question" class="oracle-text sp-hand" style="font-size:28px; margin-bottom:14px;"></div>
         <div style="font-family:'Cinzel',serif; font-size:12px; color:rgba(255,245,220,0.5); margin-bottom:6px;">is:</div>
@@ -618,9 +574,7 @@ button:active, a.card:active, [onclick]:active {
           <span style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; color:#c8a96e;">Lot</span><span style="display:inline-block; width:16px;"></span><span id="kw-result-lot-num" style="font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:700; color:#ccff00; line-height:1; text-shadow:0 0 8px rgba(204,255,0,0.95), 0 0 30px rgba(204,255,0,0.6), 0 0 60px rgba(204,255,0,0.3);"></span>
         </div>
       </div>
-      <div id="kw-result-source" style="font-family:'Crimson Pro',serif; font-style:italic; font-size:12px; color:rgba(255,245,220,0.45); text-align:center; margin-bottom:14px;"></div>
-      <img src="https://i.postimg.cc/kXbp4m8s/tsutsuji-Divination-logo-1-glow-green.png" alt="Tsutsuji" style="width:56px; height:auto; object-fit:contain; opacity:0.85; margin-bottom:16px;">
-      <a id="kw-lot-link" href="#" target="_blank" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:14px; background:rgba(255,245,220,0.12); border:1px solid rgba(255,245,220,0.3); border-radius:10px; font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.1em; color:rgba(255,245,220,0.8); text-decoration:none; margin-bottom:4px; cursor:pointer;">
+      <a id="kw-lot-link" class="sp-btn sp-btn--std" href="#" target="_blank" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; text-decoration:none; margin-bottom:12px;">
         <img src="https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png" style="width:20px;height:20px;object-fit:contain;">
         <span id="kw-lot-link-text">See what this Lot says ↗</span>
       </a>
@@ -628,17 +582,17 @@ button:active, a.card:active, [onclick]:active {
       <div style="width:100%; height:1px; background:rgba(255,255,255,0.15); margin-bottom:16px;"></div>
       <div style="display:flex; gap:10px; width:100%; margin-bottom:2px;">
         <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
-          <button onclick="kwCopyResultImage()" style="width:100%; padding:12px 8px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25); color:white; font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.08em; border-radius:10px; cursor:pointer; backdrop-filter:blur(4px);">Copy 📷</button>
-          <span id="kw-img-copy-confirm" style="font-size:11px; color:rgba(255,255,255,0.6); font-style:italic; opacity:0; transition:opacity 0.3s; height:16px;">Downloaded!</span>
+          <button class="sp-btn sp-btn--std" onclick="kwCopyResultImage()" style="width:100%;">Copy 📷</button>
+          <span id="kw-img-copy-confirm" style="font-size:11px; color:rgba(255,255,255,0.6); font-style:normal; opacity:0; transition:opacity 0.3s; height:16px;">Downloaded!</span>
         </div>
         <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
-          <button onclick="kwCopyResult()" style="width:100%; padding:12px 8px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25); color:white; font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.08em; border-radius:10px; cursor:pointer; backdrop-filter:blur(4px);">Copy Result 📄</button>
-          <span id="kw-result-copy-confirm" style="font-size:11px; color:rgba(255,255,255,0.6); font-style:italic; opacity:0; transition:opacity 0.3s; height:16px;">Copied!</span>
+          <button class="sp-btn sp-btn--std" onclick="kwCopyResult()" style="width:100%;">Copy Result 📄</button>
+          <span id="kw-result-copy-confirm" style="font-size:11px; color:rgba(255,255,255,0.6); font-style:normal; opacity:0; transition:opacity 0.3s; height:16px;">Copied!</span>
         </div>
       </div>
       <div style="width:100%; height:1px; background:rgba(255,255,255,0.15); margin:12px 0 16px;"></div>
-      <button onclick="kwAskAnother()" style="width:100%; padding:13px; background:rgba(255,245,220,0.08); border:1px solid rgba(255,245,220,0.2); color:rgba(255,245,220,0.7); font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.12em; border-radius:10px; cursor:pointer; margin-bottom:10px;">Ask Another Question</button>
-      <div style="font-size:12px; color:#ff6666; text-align:center; margin-bottom:20px; font-style:italic;">Do not ask the same question again.</div>
+      <button class="sp-btn sp-btn--std" onclick="kwAskAnother()" style="width:100%;">Ask Another Question</button>
+      <div style="font-size:12px; color:#ff6666; text-align:center; margin-bottom:20px; font-style:normal;">Do not ask the same question again.</div>
       <div style="font-size:11px; color:rgba(255,245,220,0.3); text-align:center; font-family:'Cinzel',serif; letter-spacing:0.1em;">You're using Super Portal 五 Go</div>
     </div>
   </div>
@@ -1011,7 +965,7 @@ function kwShowResultNoSave() {
   const linkEl = document.getElementById('kw-lot-link'); if (linkEl) linkEl.href = LOT_BASE + kwLastNumber;
   const linkTextEl = document.getElementById('kw-lot-link-text'); if (linkTextEl) linkTextEl.textContent = 'See what Lot ' + kwLastNumber + ' says ↗';
   applyTierGating();
-    const srcEl = document.getElementById('kw-result-source'); if (srcEl) srcEl.textContent = 'Randomness provided by ' + (SPGo.random.label(kwLastSource) || 'Unknown');
+    const srcEl = document.getElementById('kw-result-source'); if (srcEl) srcEl.textContent = SPGo.random.icon(kwLastSource);
   window.scrollTo(0, 0);
 }
 
@@ -1236,7 +1190,7 @@ function kwShowResult() {
   const linkEl = document.getElementById('kw-lot-link'); if (linkEl) linkEl.href = LOT_BASE + kwLastNumber;
   const linkTextEl = document.getElementById('kw-lot-link-text'); if (linkTextEl) linkTextEl.textContent = 'See what Lot ' + kwLastNumber + ' says ↗';
   applyTierGating();
-    const srcEl = document.getElementById('kw-result-source'); if (srcEl) srcEl.textContent = 'Randomness provided by ' + (SPGo.random.label(kwLastSource) || 'Unknown');
+    const srcEl = document.getElementById('kw-result-source'); if (srcEl) srcEl.textContent = SPGo.random.icon(kwLastSource);
   window.scrollTo(0, 0);
 
   // Save to local history
@@ -1403,7 +1357,7 @@ function kwCopyResultImage(onDoneCallback) {
     ctx.font = px(24) + 'px "Klee One", serif';
     ctx.textAlign = 'center';
     ctx.save(); ctx.shadowColor = 'rgba(255,245,80,0.8)'; ctx.shadowBlur = px(4);
-    ctx.fillText('觀音靈簽', mid, kanjiY);
+    ctx.fillText((document.querySelector('#screen-gyo-menu .sp-header-name') || {}).textContent || '觀音靈簽', mid, kanjiY);
     ctx.restore();
 
     // Date
@@ -1452,11 +1406,10 @@ function kwCopyResultImage(onDoneCallback) {
     ctx.restore();
     ctx.fillText(String(lotNum), bx + boxPad + px(80), lotLineY);
 
-    // Source note
-        ctx.fillStyle = 'rgba(255,245,220,0.45)';
-    ctx.font = 'italic ' + px(12) + 'px "Crimson Pro", serif';
+    // randomness method: just its emoji, bottom right inside the box (opposite the Lot number)
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ffffff'; ctx.font = px(24) + 'px serif';
+    ctx.fillText(SPGo.random.icon(src), bx + bw - boxPad, by + bh - px(14));
     ctx.textAlign = 'center';
-    ctx.fillText('Randomness provided by ' + (SPGo.random.label(src) || 'Unknown'), mid, srcNoteY);
 
     // Tsutsuji flower image
     if (tsutsujiImg) {
@@ -1525,19 +1478,13 @@ if (document.readyState === 'loading') {
     kwUpdateLastAskBtn();
     SPGo.random.mount(document.getElementById('gyo-rng'));
     checkOAuthReturn();
-    gasJsonp('action=ping&stat=visits_gyo', function(data) {
-      const el = document.getElementById('gyo-visit-count');
-      if (el && data.count !== undefined) el.textContent = data.count.toLocaleString();
-    }, function() {});
+    gasJsonp('action=ping&stat=visits_gyo', function() {}, function() {});   // counts the visit (the footer only reads the number)
   });
 } else {
   kwUpdateLastAskBtn();
   SPGo.random.mount(document.getElementById('gyo-rng'));
   checkOAuthReturn();
-  gasJsonp('action=ping&stat=visits_gyo', function(data) {
-    const el = document.getElementById('gyo-visit-count');
-    if (el && data.count !== undefined) el.textContent = data.count.toLocaleString();
-  }, function() {});
+  gasJsonp('action=ping&stat=visits_gyo', function() {}, function() {});
 }
 </script>
 
