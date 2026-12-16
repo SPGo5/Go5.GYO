@@ -419,7 +419,6 @@ button:active, a.card:active, [onclick]:active {
 <div id="screen-gyo-verify" class="screen" style="justify-content:center;gap:20px;" data-screen-name="Verifying">
   <img src="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" class="sp-loading-img" style="width:80px;height:auto;object-fit:contain;">
   <div class="sp-loading">Loading…</div>
-  <div class="version-stamp"></div>
 </div>
 
 <!-- GYO SPLASH SCREEN -->
@@ -512,7 +511,6 @@ button:active, a.card:active, [onclick]:active {
   <div class="sp-page-bg-dim"></div>
   <div style="width:100%; display:flex; align-items:center; gap:12px; padding:16px 16px 12px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(0,0,60,0.95); position:sticky; top:0; z-index:10; box-sizing:border-box;">
     <button class="back-btn" onclick="goTo('screen-gyo-menu')" style="font-size:26px; background:none; border:none; color:#00BFFF; cursor:pointer; padding:0 6px 0 0; line-height:1; flex-shrink:0;">‹<span class="back-btn-label"></span></button>
-    <span class="version-stamp version-stamp--inline"></span>
   </div>
   <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
   <iframe id="gyo-dir-iframe" src="https://spgo5.github.io/Go5.GYO.Directory/" title="Lots Directory" allowfullscreen></iframe>
@@ -579,13 +577,13 @@ button:active, a.card:active, [onclick]:active {
       </a>
       <div id="kw-tier-note" class="sp-hint sp-warn" style="display:none; margin:0 0 12px;">Reserved for subscribed users</div>
       <div style="width:100%; height:1px; background:rgba(255,255,255,0.15); margin-bottom:16px;"></div>
-      <div style="display:flex; gap:10px; width:100%; margin-bottom:2px;">
-        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
-          <button class="sp-btn sp-btn--std" onclick="kwCopyResultImage()" style="width:100%;">Copy 📷</button>
+      <div class="sp-copy-pair" style="margin-bottom:2px;">
+        <div class="sp-copy-cell">
+          <button class="sp-btn" onclick="kwCopyResultImage()">Copy Result 📷</button>
           <span id="kw-img-copy-confirm" style="font-size:11px; color:rgba(255,255,255,0.6); font-style:normal; opacity:0; transition:opacity 0.3s; height:16px;">Downloaded!</span>
         </div>
-        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
-          <button class="sp-btn sp-btn--std" onclick="kwCopyResult()" style="width:100%;">Copy Result 📄</button>
+        <div class="sp-copy-cell">
+          <button class="sp-btn" onclick="kwCopyResult()">Copy Result 📄</button>
           <span id="kw-result-copy-confirm" style="font-size:11px; color:rgba(255,255,255,0.6); font-style:normal; opacity:0; transition:opacity 0.3s; height:16px;">Copied!</span>
         </div>
       </div>
