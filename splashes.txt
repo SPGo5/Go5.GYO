@@ -1,4 +1,10 @@
 # GYO splash images: one direct image link per line.
 # Lines starting with # are ignored. Add a new line to add a new splash.
 https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png
-https://i.postimg.cc/0jWjkzQ2/Ohara-Koson-Songbird-and-Lotus-(Woodblock-print).avif
+https://i.postimg.cc/0jWjkzQ2/Ohara-Koson-Songbird-and-Lotus-(Woodblock-print).avif | Songbird & Lotus woodblock print - Ohara Koson 1877-1945
+https://i.postimg.cc/s1dxqhKJ/DSC01801.jpg | Azalea in Nezu Shrine, Tokyo 2018
+https://i.postimg.cc/76h52Df3/DSC01810.jpg | Azalea in Nezu Shrine, Tokyo 2018
+https://i.postimg.cc/zBvyg5VL/DSC01835.jpg | Azalea in Nezu Shrine, Tokyo 2018
+https://i.postimg.cc/rstzfJGz/DSC01837.jpg | Azalea in Nezu Shrine, Tokyo 2018
+https://i.postimg.cc/pdGD7sjB/DSC01838.jpg | Azalea in Nezu Shrine, Tokyo 2018
+https://i.postimg.cc/59ZmbKRF/IMG-3351.jpg | The Lawn garden, University of Virginia Spring 2006
