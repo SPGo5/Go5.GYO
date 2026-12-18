@@ -289,13 +289,17 @@ button:active, a.card:active, [onclick]:active {
 .kw-status { margin-top: 10px; min-height: 20px; }
 
 /* ── Question memory buttons (Last Ask / Clear) ── */
-.kw-q-tools {
-  display: flex;
-  gap: 10px;
-  margin-top: 10px;
-}
-.kw-q-tools button { flex: 1; padding: 10px 8px; font-size: 11px; }   /* size only: the look is the standard .sp-btn */
-.kw-q-tools button:disabled { opacity: 0.3; cursor: not-allowed; }
+.kw-qbox { position: relative; width: 100%; }
+.kw-qicons { position: absolute; right: 10px; bottom: 8px; display: flex; gap: 6px; }
+.kw-qicon { font-size: 22px; line-height: 1; min-width: 34px; height: 34px; padding: 0; background: none; border: none; color: #fff; }
+.kw-qicon.is-off { opacity: 0.25; pointer-events: none; filter: none; }
+.kw-rng { margin-top: 10px; }
+/* result page: the two icons under the result box, right */
+.kw-res-tools { width: 100%; display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: -2px 0 12px; }
+.kw-res-msg { margin-right: auto; font-size: 11px; color: rgba(255,255,255,0.6); font-style: normal; opacity: 0; transition: opacity 0.3s; }
+/* past draws: three icons stacked on the right of each card */
+.hist-slot:not(.selecting):not(.empty) { padding-right: 64px; min-height: 140px; box-sizing: border-box; }
+.hist-slot-icons { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
 /* ── Unreachable popup close button ── */
 /* #kw-unreachable-close: shared pop-up close rule (.sp-pop-x: black circle, white X) applies */
@@ -493,7 +497,7 @@ button:active, a.card:active, [onclick]:active {
   <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
 
   <div class="sp-blocks">
-  <p class="hist-privacy-note">Your last 50 draws are saved locally ONLY on this device. If you clear browser cache, they will be gone.</p>
+  <p class="hist-privacy-note">Your last 50 draws are saved ONLY on this device, locked to your account (encrypted): nobody else who signs in here can read them. If you clear the browser data, they will be gone.</p>
 
   <div id="hist-slots-container" style="width:100%; max-width:420px;">
     <!-- slots rendered by JS -->
@@ -512,7 +516,6 @@ button:active, a.card:active, [onclick]:active {
   <div style="width:100%; display:flex; align-items:center; gap:12px; padding:16px 16px 12px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(0,0,60,0.95); position:sticky; top:0; z-index:10; box-sizing:border-box;">
     <button class="back-btn" onclick="goTo('screen-gyo-menu')" style="font-size:26px; background:none; border:none; color:#00BFFF; cursor:pointer; padding:0 6px 0 0; line-height:1; flex-shrink:0;">‹<span class="back-btn-label"></span></button>
   </div>
-  <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
   <iframe id="gyo-dir-iframe" src="https://spgo5.github.io/Go5.GYO.Directory/" title="Lots Directory" allowfullscreen></iframe>
 </div>
 
@@ -533,15 +536,17 @@ button:active, a.card:active, [onclick]:active {
 
     <div style="width:100%; max-width:420px;">
       <label style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.35); display:block; margin-bottom:8px;">Type your question here:</label>
-      <textarea id="kw-question" rows="3" placeholder="What would you like to ask Her Holy's Wisdom?" style="width:100%; border-radius:10px; border:1px solid rgba(0,191,255,0.3); background:rgba(0,0,0,0.35); color:white; font-size:16px; font-family:'Crimson Pro',serif; padding:12px 14px; outline:none; resize:none; line-height:1.5; min-height:60px; overflow:hidden;" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'; kwSavePendingQuestion();"></textarea>
-      <div class="kw-q-tools">
-        <button type="button" class="sp-btn sp-btn--std kw-lastask-btn" id="kw-lastask-btn" onclick="kwLastAsk()">↶ Last Ask</button>
-        <button type="button" class="sp-btn sp-btn--std kw-clearq-btn" id="kw-clearq-btn" onclick="kwClearQuestion()">✕ Clear</button>
+      <div class="kw-qbox">
+              <textarea id="kw-question" rows="3" placeholder="What would you like to ask Her Holy's Wisdom?" style="width:100%; border-radius:10px; border:1px solid rgba(0,191,255,0.3); background:rgba(0,0,0,0.35); color:white; font-size:16px; font-family:'Crimson Pro',serif; padding:12px 14px 40px; outline:none; resize:none; line-height:1.5; min-height:96px; overflow:hidden;" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'; kwSavePendingQuestion();"></textarea>
+        <div class="kw-qicons">
+          <button type="button" class="sp-tappable kw-qicon" id="kw-lastask-btn" aria-label="Last question asked" onclick="kwLastAsk()">↶</button>
+          <button type="button" class="sp-tappable kw-qicon" id="kw-clearq-btn" aria-label="Clear the question" onclick="kwClearQuestion()">✕</button>
+        </div>
       </div>
+      <div id="gyo-rng" class="kw-rng"></div>
     </div>
 
     <div class="kw-stage">
-      <div id="gyo-rng"></div>
       <p style="font-size:14px; color:rgba(255,245,220,0.75); text-align:center; margin-bottom:18px; line-height:1.6;">Focus your mind on your question</p>
       <button class="sp-btn sp-btn--main kw-btn" id="kw-btn" onclick="kwDraw()">Draw Lots</button>
       <div class="kw-fate sp-status" id="kw-fate" style="margin-top:20px; min-height:22px;"></div>
@@ -571,23 +576,18 @@ button:active, a.card:active, [onclick]:active {
           <span style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; color:#c8a96e;">Lot</span><span style="display:inline-block; width:16px;"></span><span id="kw-result-lot-num" style="font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:700; color:#ccff00; line-height:1; text-shadow:0 0 8px rgba(204,255,0,0.95), 0 0 30px rgba(204,255,0,0.6), 0 0 60px rgba(204,255,0,0.3);"></span>
         </div>
       </div>
+      <div class="kw-res-tools">
+        <span id="kw-img-copy-confirm" class="kw-res-msg">Downloaded!</span>
+        <span id="kw-result-copy-confirm" class="kw-res-msg">Copied!</span>
+        <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy the result as a picture" onclick="kwCopyResultImage()">📷</span>
+        <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy the result as text" onclick="kwCopyResult()">📄</span>
+      </div>
       <a id="kw-lot-link" class="sp-btn sp-btn--std" href="#" target="_blank" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; text-decoration:none; margin-bottom:12px;">
         <img src="https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png" style="width:20px;height:20px;object-fit:contain;">
         <span id="kw-lot-link-text">See what this Lot says ↗</span>
       </a>
       <div id="kw-tier-note" class="sp-hint sp-warn" style="display:none; margin:0 0 12px;">Reserved for subscribed users</div>
-      <div style="width:100%; height:1px; background:rgba(255,255,255,0.15); margin-bottom:16px;"></div>
-      <div class="sp-copy-pair" style="margin-bottom:2px;">
-        <div class="sp-copy-cell">
-          <button class="sp-btn" onclick="kwCopyResultImage()">Copy Result 📷</button>
-          <span id="kw-img-copy-confirm" style="font-size:11px; color:rgba(255,255,255,0.6); font-style:normal; opacity:0; transition:opacity 0.3s; height:16px;">Downloaded!</span>
-        </div>
-        <div class="sp-copy-cell">
-          <button class="sp-btn" onclick="kwCopyResult()">Copy Result 📄</button>
-          <span id="kw-result-copy-confirm" style="font-size:11px; color:rgba(255,255,255,0.6); font-style:normal; opacity:0; transition:opacity 0.3s; height:16px;">Copied!</span>
-        </div>
-      </div>
-      <div style="width:100%; height:1px; background:rgba(255,255,255,0.15); margin:12px 0 16px;"></div>
+      <div style="width:100%; height:1px; background:rgba(255,255,255,0.15); margin:4px 0 16px;"></div>
       <button class="sp-btn sp-btn--std" onclick="kwAskAnother()" style="width:100%;">Ask Another Question</button>
       <div style="font-size:12px; color:#ff6666; text-align:center; margin-bottom:20px; font-style:normal;">Do not ask the same question again.</div>
       <div style="font-size:11px; color:rgba(255,245,220,0.3); text-align:center; font-family:'Cinzel',serif; letter-spacing:0.1em;">You're using Super Portal 五 Go</div>
@@ -729,6 +729,7 @@ async function validateWithToken(token) {
         } catch(e) {}
         setHomeState();
         updateProfileCorner();
+        histUnlock();
       } else {
         showLoginError('Your account (' + email + ') is not registered.');
       }
@@ -767,6 +768,7 @@ function checkOAuthReturn() {
         isGuest = false;
         setHomeState();
         updateProfileCorner();
+        histUnlock();
         return;
       } else {
         localStorage.removeItem('go_saved_user');
@@ -796,6 +798,7 @@ function doLogout() {
   currentUser = null; currentUserName = 'Guest';
   currentFsSubscriber = false; currentHasPortal = false;
   currentHasBara = false; currentTier = 0; isGuest = false;
+  histLock();
   updateProfileCorner();
   goTo('screen-gyo-login');
 }
@@ -823,25 +826,84 @@ function gyoEnter() { goTo('screen-gyo-menu'); }
 // ================================================================
 // LOCAL HISTORY — max 50 draws, FIFO, localStorage
 // ================================================================
-const HIST_KEY = 'gyo_draw_history';
+const HIST_KEY_LEGACY = 'gyo_draw_history';       // the old, readable-by-anyone storage (moved into the protected one, see histLegacy)
 const HIST_MAX = 50;
 
-function histLoad() {
-  try {
-    const raw = localStorage.getItem(HIST_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch(e) { return []; }
-}
+// ── PROTECTED STORAGE ──────────────────────────────────────────────────────────────────────────────
+// Past draws (and the "last question") are kept ENCRYPTED (AES-256-GCM) on this device, in a slot named after the signed-in person.
+// The key is NOT kept on the device: it is asked from the Apps Script (action histKey) every time a registered person signs in,
+// so someone else signing in on the same phone gets a different key and cannot read your draws. Guests keep nothing.
+let histKeyObj = null, histState = 'locked', histWho = '', histCache = [], histQ = '', histQueue = [], histWriting = Promise.resolve();
+// states: locked (nobody signed in / guest) · loading · ready · failed
+function b64e(buf) { let s = ''; new Uint8Array(buf).forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s); }
+function b64d(t) { const s = atob(t), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+async function histHash(t) { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('').slice(0, 24); }
+function histEmail() { try { const s = JSON.parse(localStorage.getItem('go_saved_user') || 'null'); return (s && s.email) ? String(s.email).trim().toLowerCase() : ''; } catch (e) { return ''; } }
+function histSlot() { return 'gyo_hist_enc_' + histWho; }
 
-function histSave(arr) {
-  try { localStorage.setItem(HIST_KEY, JSON.stringify(arr)); } catch(e) {}
+function histLock() {                       // sign-out / guest: forget the key and everything decrypted
+  histKeyObj = null; histState = 'locked'; histWho = ''; histCache = []; histQ = ''; histQueue = [];
+  const q = document.getElementById('kw-question'); if (q) q.value = '';
+  try { localStorage.removeItem(PENDING_Q_KEY); } catch (e) {}
+  if (typeof renderHistorySlots === 'function') renderHistorySlots();
 }
+async function histReadEnc() {
+  const raw = localStorage.getItem(histSlot()); if (!raw) return { d: [], q: '' };
+  const o = JSON.parse(raw);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(o.iv) }, histKeyObj, b64d(o.ct));       // throws if the key is wrong
+  const v = JSON.parse(new TextDecoder().decode(pt)); return { d: Array.isArray(v.d) ? v.d : [], q: String(v.q || '') };
+}
+function histWriteEnc() {                    // one write after the other, never two at once
+  histWriting = histWriting.then(async function () {
+    if (histState !== 'ready' || !histKeyObj) return;
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, histKeyObj, new TextEncoder().encode(JSON.stringify({ d: histCache, q: histQ })));
+    try { localStorage.setItem(histSlot(), JSON.stringify({ v: 1, iv: b64e(iv), ct: b64e(ct) })); } catch (e) {}
+  }).catch(function () {});
+  return histWriting;
+}
+async function histUnlock(force) {
+  const email = histEmail();
+  if (!email || isGuest) { histLock(); return; }
+  const who = await histHash(email);
+  if (!force && histState === 'ready' && histWho === who) return;
+  if (histState === 'loading') return;
+  histState = 'loading'; histWho = who; renderHistorySlots();
+  try {
+    const key = await new Promise(function (ok, bad) {
+      gasJsonp('action=histKey&email=' + encodeURIComponent(email), function (d) { (d && d.key) ? ok(d.key) : bad((d && d.error) || 'no key'); }, function (e) { bad(e || 'connection'); }, 20000);
+    });
+    histKeyObj = await crypto.subtle.importKey('raw', b64d(key), 'AES-GCM', false, ['encrypt', 'decrypt']);
+    const got = await histReadEnc();
+    histCache = got.d; histQ = got.q; histState = 'ready';
+    if (histQueue.length) { histCache = histQueue.concat(histCache).slice(0, HIST_MAX); histQueue = []; }
+    try { localStorage.removeItem(PENDING_Q_KEY); } catch (e) {}               // the old readable copy of the last question
+    await histLegacy();
+    await histWriteEnc();
+  } catch (e) { histKeyObj = null; histState = 'failed'; }
+  renderHistorySlots(); kwUpdateLastAskBtn();
+}
+// draws saved by the OLD version are readable by anyone on this device: ask once whose they are, then lock them away (or delete them)
+async function histLegacy() {
+  let old = []; try { old = JSON.parse(localStorage.getItem(HIST_KEY_LEGACY) || '[]'); } catch (e) {}
+  if (!Array.isArray(old) || !old.length) { try { localStorage.removeItem(HIST_KEY_LEGACY); } catch (e) {} return; }
+  if (confirm(old.length + ' draw(s) saved on this device BEFORE this update are not protected.\n\nAre they YOURS?\nOK = move them into your protected history.\nCancel = they are not mine.')) {
+    histCache = histCache.concat(old).slice(0, HIST_MAX);
+    try { localStorage.removeItem(HIST_KEY_LEGACY); } catch (e) {}
+  } else if (confirm('Delete those ' + old.length + ' unprotected draw(s) from this device for good?\n\nOK = delete them.   Cancel = keep them for now (asked again at the next sign-in).')) {
+    try { localStorage.removeItem(HIST_KEY_LEGACY); } catch (e) {}
+  }
+}
+function histLoad() { return histState === 'ready' ? histCache : []; }
+function histSave(arr) { histCache = arr; histWriteEnc(); }
 
 function histPush(entry) {
   // entry: { lot, question, datetime, source }
   // A draw whose question is just "Test" (any capitals / spaces) is a test: it is NOT saved
   if (/^\s*test\s*$/i.test(String(entry.question || ''))) return;
-  let arr = histLoad();
+  if (isGuest || !histEmail()) return;                       // guests keep nothing
+  if (histState !== 'ready') { histQueue.unshift(entry); histUnlock(); return; }   // saved the moment the history is unlocked
+  let arr = histLoad().slice();
   arr.unshift(entry); // newest first
   if (arr.length > HIST_MAX) arr = arr.slice(0, HIST_MAX);
   histSave(arr);
@@ -883,6 +945,11 @@ function renderHistorySlots() {
   if (!container) return;
   const arr = histLoad();
   let html = '';
+  if (histState !== 'ready') {
+    const msg = histState === 'loading' ? 'Unlocking your saved draws…' : histState === 'failed' ? 'Your saved draws could not be unlocked (no connection?).' : 'Sign in with your account to see your saved draws. Guests keep none.';
+    container.innerHTML = `<div class="hist-slot empty"><div class="hist-slot-empty-label sp-status">${msg}</div>${histState === 'failed' ? '<div style="text-align:center;margin-top:10px;"><span class="sp-tappable" role="button" tabindex="0" onclick="histUnlock(true)">↻ Try again</span></div>' : ''}</div>`;
+    return;
+  }
   if (histSel.size && histSel.size > arr.length) histSel.clear();
 
   // toolbar: Select (normal) / Select all · Delete (n) · Done (select mode)
@@ -902,7 +969,7 @@ function renderHistorySlots() {
   arr.forEach((entry, i) => {
     const isLast = (i === HIST_MAX - 1);
     const warn = (isLast && arr.length === HIST_MAX)
-      ? `<div class="hist-replace-warn">Next draw will replace this card. 'Copy 📷' to save it permanently in PNG images.</div>`
+      ? `<div class="hist-replace-warn">Next draw will replace this card. use the 📷 icon to save it permanently as a picture.</div>`
       : '';
     const qPreview = getQuestionPreview(entry.question);
     const on = histSelMode && histSel.has(i);
@@ -914,10 +981,10 @@ function renderHistorySlots() {
           <span class="hist-slot-date">${entry.source || ''}</span>
         </div>
         <div class="hist-slot-q">${escHtml(qPreview)}</div>
-        ${histSelMode ? '' : `<div class="hist-slot-actions">
-          <button class="btn-regen" onclick="histRegenerate(${i})">↺ Regenerate</button>
-          <button class="btn-copy-img" onclick="histCopyImage(${i})">Copy 📷</button>
-          <button class="btn-del" onclick="histDelete(${i})">Delete 🗑️</button>
+        ${histSelMode ? '' : `<div class="hist-slot-icons">
+          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Regenerate this draw" onclick="histRegenerate(${i})">↺</span>
+          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy this draw as a picture" onclick="histCopyImage(${i})">📷</span>
+          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Delete this draw" onclick="histDelete(${i})">🗑️</span>
         </div>`}
       </div>`;
   });
@@ -992,23 +1059,19 @@ function histCopyImage(idx) {
 // ================================================================
 const PENDING_Q_KEY = 'gyo_pending_question';
 
-function kwLoadPendingQuestion() {
-  try { return localStorage.getItem(PENDING_Q_KEY) || ''; } catch(e) { return ''; }
-}
+function kwLoadPendingQuestion() { return histState === 'ready' ? histQ : ''; }      // kept only inside the protected history
 
 function kwSavePendingQuestion() {
   const qEl = document.getElementById('kw-question');
   if (!qEl) return;
   const val = qEl.value;
   // Only save non-empty text so deleting the field text does not wipe the memory
-  if (val.trim()) {
-    try { localStorage.setItem(PENDING_Q_KEY, val); } catch(e) {}
-  }
+  if (val.trim() && histState === 'ready') { histQ = val; histWriteEnc(); }
   kwUpdateLastAskBtn();
 }
 
 function kwClearPendingStorage() {
-  try { localStorage.removeItem(PENDING_Q_KEY); } catch(e) {}
+  histQ = ''; if (histState === 'ready') histWriteEnc();
   kwUpdateLastAskBtn();
 }
 
@@ -1022,10 +1085,10 @@ function kwUpdateLastAskBtn() {
     const hasTyped = !!(qEl && qEl.value && qEl.value.trim());
 
     const lastBtn = document.getElementById('kw-lastask-btn');
-    if (lastBtn) lastBtn.disabled = !hasSaved;
+    if (lastBtn) lastBtn.classList.toggle('is-off', !hasSaved);
 
     const clearBtn = document.getElementById('kw-clearq-btn');
-    if (clearBtn) clearBtn.disabled = !(hasSaved || hasTyped);
+    if (clearBtn) clearBtn.classList.toggle('is-off', !(hasSaved || hasTyped));
   } catch (e) {}
 }
 
