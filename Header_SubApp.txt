@@ -12,16 +12,26 @@
 #   • page-key  = the id of the screen in the app (already listed below; do not change it).
 #   • image     = a DIRECT image link (.png/.jpg/.webp). Leave it empty if there is none yet.
 #   • An empty part shows an em dash "—" and the space is KEPT, so the layout never jumps when you fill it in later.
-#   • Optional line:   scale | 0.7    = size of the page picture (1 = standard size; smaller = more compact). Default 0.7.
 #   • # = a note. A page that has no line at all behaves like an empty line.
+#
+# SIZE OF THE PAGE PICTURE  (how "scale" works)
+#   • 1 = the standard size: the picture fills the height that is left in the header after the title and the sub-title (about 1/5 of the screen, never smaller than 40 px).
+#   • 0.5 = half of the standard size, 0.7 = 70 %, 1.2 = 20 % bigger than the standard.  Allowed: 0.2 to 1.5.
+#     A number outside this range is moved to the nearest limit (4 becomes 1.5, 0.05 becomes 0.2): it is no longer ignored.
+#   • Below 1 the header also becomes shorter (the space shrinks with the picture). At 1 and above the header keeps its standard height.
+#   • Line   scale | 0.5   (one line, anywhere in the file, no page-key) = the size for EVERY page picture. If the line is missing the default is 0.7.
+#   • NEW: a page line may have a 5th part = the size of THAT page only, and it beats the scale line. Example:
+#         screen-gyo-result | Your Answer | https://…png |  | 0.9
+#   • After you save the file on GitHub wait about 10 minutes or reload the page twice: GitHub keeps an old copy of a txt file for a while.
+#   • A picture that has empty (transparent) space round the drawing looks smaller than its number says: crop the picture itself if you want it bigger.
 # FOR CLAUDE: when a page is added to an app, add its line here (key = the screen id). Never put page titles or picture links in the HTML.
 #
 scale | 0.5
 #
 
-# page-key | title | image link | sub-title
+# page-key | title | image link | sub-title | (optional) size of this page's picture
 screen-gyo-menu |  | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png | 
 screen-gyo-history | Previous Drawn Lots |  | 
 screen-gyo-directory |  |  | 
 screen-B2-2-2-T2 | Draw Lots | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png | —
-screen-gyo-result | Your Answer | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png | 
+screen-gyo-result | Your Answer | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png |
