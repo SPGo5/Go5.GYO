@@ -2,7 +2,7 @@
 # ℹ️ Go5.GYO Repo 
 # ℹ️ This txt controls the SUB-APP HEADERS (page headers) of GYO (観音靈簽)
 #
-# 📢 ---------------------------------------- 👇 EXPLANATION BELOW 👇 ---------------------------------------- 
+# 📢 ---------------------------------------- 👇 FURTHER EXPLANATION BELOW 👇 ---------------------------------------- 
 #
 # WHAT IS THIS FILE?  (for the owner, and for Claude in any future chat)
 #
