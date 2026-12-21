@@ -572,19 +572,19 @@ button:active, a.card:active, [onclick]:active {
           <span style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; color:#c8a96e;">Lot</span><span style="display:inline-block; width:16px;"></span><span id="kw-result-lot-num" style="font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:700; color:#ccff00; line-height:1; text-shadow:0 0 8px rgba(204,255,0,0.95), 0 0 30px rgba(204,255,0,0.6), 0 0 60px rgba(204,255,0,0.3);"></span>
         </div>
       </div>
-      <div class="kw-res-tools">
+      <div class="kw-res-tools sp-noshot">
         <span id="kw-img-copy-confirm" class="kw-res-msg">Downloaded!</span>
         <span id="kw-result-copy-confirm" class="kw-res-msg">Copied!</span>
         <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy the result as a picture" onclick="kwCopyResultImage()">📷</span>
         <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy the result as text" onclick="kwCopyResult()">📄</span>
       </div>
-      <a id="kw-lot-link" class="sp-btn sp-btn--std" href="#" target="_blank" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; text-decoration:none; margin-bottom:12px;">
+      <a id="kw-lot-link" class="sp-btn sp-btn--std sp-noshot" href="#" target="_blank" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; text-decoration:none; margin-bottom:12px;">
         <img src="https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png" style="width:20px;height:20px;object-fit:contain;">
         <span id="kw-lot-link-text">See what this Lot says ↗</span>
       </a>
-      <div id="kw-tier-note" class="sp-hint sp-warn" style="display:none; margin:0 0 12px;">Reserved for subscribed users</div>
+      <div id="kw-tier-note" class="sp-hint sp-warn sp-noshot" style="display:none; margin:0 0 12px;">Reserved for subscribed users</div>
       <div style="width:100%; height:1px; background:rgba(255,255,255,0.15); margin:4px 0 16px;"></div>
-      <button class="sp-btn sp-btn--std" onclick="kwAskAnother()" style="width:100%;">Ask Another Question</button>
+      <button class="sp-btn sp-btn--std sp-noshot" onclick="kwAskAnother()" style="width:100%;">Ask Another Question</button>
       <div style="font-size:12px; color:#ff6666; text-align:center; margin-bottom:20px; font-style:normal;">Do not ask the same question again.</div>
       <div style="font-size:11px; color:rgba(255,245,220,0.3); text-align:center; font-family:'Cinzel',serif; letter-spacing:0.1em;">You're using Super Portal 五 Go</div>
     </div>
@@ -1033,20 +1033,18 @@ function histCopyImage(idx) {
   const arr = histLoad();
   const entry = arr[idx];
   if (!entry) return;
+  const prev = document.querySelector('.screen.active');
   const savedNum = kwLastNumber, savedSrc = kwLastSource, savedDt = kwResultDateTime;
-  const savedQ = (document.getElementById('kw-question') || {}).value || '';
-  kwLastNumber = entry.lot;
-  kwLastSource = entry.source;
-  kwResultDateTime = entry.datetime;
-  const qEl = document.getElementById('kw-question');
+  const qEl = document.getElementById('kw-question'), savedQ = qEl ? qEl.value : '';
+  renderScreen('screen-B2-2-2-T2');                       // the real result screen (no history entry added) ...
+  kwLastNumber = entry.lot; kwLastSource = entry.source; kwResultDateTime = entry.datetime;
   if (qEl) qEl.value = entry.question || '';
-  kwCopyResultImage(() => {
-    // Restore
-    kwLastNumber = savedNum;
-    kwLastSource = savedSrc;
-    kwResultDateTime = savedDt;
+  kwShowResultNoSave();
+  setTimeout(() => kwCopyResultImage(() => {              // ... photographed as it is, then everything goes back
+    kwLastNumber = savedNum; kwLastSource = savedSrc; kwResultDateTime = savedDt;
     if (qEl) qEl.value = savedQ;
-  });
+    if (prev) renderScreen(prev.id);
+  }), 400);
 }
 
 // ================================================================
@@ -1281,237 +1279,17 @@ function kwCopyResult() {
   });
 }
 
-function kwRoundRect(ctx, x, y, w, h, r) {
-  ctx.beginPath(); ctx.moveTo(x+r, y);
-  ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
-  ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
-  ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
-  ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
-}
-function kwWrapText(ctx, text, x, y, maxW, lineH) {
-  const words = text.split(' '); let line = '';
-  for (let i = 0; i < words.length; i++) {
-    const test = line + words[i] + ' ';
-    if (ctx.measureText(test).width > maxW && i > 0) { ctx.fillText(line, x, y); line = words[i] + ' '; y += lineH; }
-    else line = test;
-  }
-  ctx.fillText(line, x, y);
-}
-
-// The floating camera (shared, spgo-extras.js) downloads the RESULT CARD image on the result screen; other GYO screens get a normal screenshot
-window.spShotOverride = function (screenId) {
-  const rv = document.getElementById('kw-result-view');
-  if (screenId === 'screen-B2-2-2-T2' && rv && rv.style.display !== 'none' && kwLastNumber) { kwCopyResultImage(); return true; }
-  return false;
-};
-
-// ── kwCopyResultImage: fixed to properly load images via CORS proxy + blob approach ──
+// ── THE SAVED PICTURE = THE RESULT SCREEN ITSELF (shared camera, spgo-extras.js: SPGo.screenshot) ──
+// Nothing of the picture is drawn by hand any more: it is the screen as you see it (background, header, profile, question box, result, footer),
+// minus the operation buttons (class sp-noshot: the camera / copy icons, "See what this Lot says", "Ask Another Question") and the back button.
+window.spShotName = function () { return 'GYO ' + (currentUser || 'Go') + ' Result Card'; };   // the shared camera adds the date and time
 function kwCopyResultImage(onDoneCallback) {
   if (!kwLastNumber) return;
-  const rawQ = (document.getElementById('kw-question') || {}).value || '';
-  const smartQ = kwSmartCapitalise(rawQ);
-  const question = smartQ || '(No question entered)';
-  const lotNum = kwLastNumber;
-  const dt = kwResultDateTime;
-  const src = kwLastSource;
-
-  const SCALE = 2, SW = 420, W = SW * SCALE;
-  const tmpC = document.createElement('canvas'); tmpC.width = W;
-  const tmpCtx = tmpC.getContext('2d');
-  const qFontSize = 28 * SCALE;
-  const qFont = '' + qFontSize + 'px Corinthia, cursive';
-  tmpCtx.font = qFont;
-  const boxPad = 22 * SCALE;
-  const boxInnerW = W - 2 * (20 * SCALE) - 2 * boxPad;
-  const qLineH = Math.round(28 * 1.5 * SCALE);
-  let qLine = '', qLines = 1;
-  const qWords = question.split(' ');
-  for (let i = 0; i < qWords.length; i++) {
-    const test = qLine + qWords[i] + ' ';
-    if (tmpCtx.measureText(test).width > boxInnerW && i > 0) { qLine = qWords[i] + ' '; qLines++; } else qLine = test;
-  }
-  const qTextH = qLines * qLineH;
-  const px = n => n * SCALE;
-  const titleY = px(56), imgTop = px(78), imgH = px(120);
-  const kanjiY = imgTop + imgH + px(28), dateY = kanjiY + px(44), boxTop = dateY + px(28);
-  const boxLabelH = px(32), isLabelH = px(32), lotH = px(90), boxPadV = px(20);
-  const boxH_content = boxPadV + boxLabelH + qTextH + isLabelH + lotH + boxPadV;
-  const boxBottom = boxTop + boxH_content;
-  const srcNoteY = boxBottom + px(24), flowerY = srcNoteY + px(40), footerY = flowerY + px(64);
-  const H = footerY + px(30);
-  const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext('2d');
-
-  // Use the updated GYO portal image
-  const logoEl = document.getElementById('sp-app-logo');                                  // the app logo comes from Header_App.txt (this link is only the fallback)
-  const gyoImgUrl = (logoEl && logoEl.getAttribute('src')) || 'https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png';
-  const tsutsujiUrl = 'https://i.postimg.cc/kXbp4m8s/tsutsuji-Divination-logo-1-glow-green.png';
-  // Profile pic is a base64 data URI cached in memory by spgo-core.js — no CORS needed
-  const _profileDataUri = (typeof cachedProfilePicDataUri !== 'undefined') ? cachedProfilePicDataUri : null;
-
-  let gyoImg = null, tsutsujiImg = null, profileImg = null;
-  const totalToLoad = 2; // gyo + tsutsuji always; profile pic loads in background
-  let loaded = 0, drawn = false;
-  const msgEl = document.getElementById('kw-img-copy-confirm');
-  if (msgEl) { msgEl.textContent = 'Preparing…'; msgEl.style.opacity = '1'; }                 // instant feedback that the tap was received
-
-  function onLoaded() {
-    loaded++;
-    if (loaded >= totalToLoad) safeDraw();
-  }
-  function safeDraw() {                                                                      // draws once, whatever happens; a problem is shown, not swallowed
-    if (drawn) return; drawn = true;
-    try { draw(); } catch (err) {
-      if (msgEl) { msgEl.textContent = 'Could not make the image'; setTimeout(() => { msgEl.style.opacity = '0'; msgEl.textContent = 'Downloaded!'; }, 3500); }
-      try { console.error(err); } catch (e) {}
-    }
-  }
-  setTimeout(safeDraw, 5000);                                                                // a picture that never answers must not block the card
-
-  function loadImageCORS(url, onLoad, onErr) {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => onLoad(img);
-    img.onerror = () => { if (onErr) onErr(); };
-    img.src = url;
-  }
-
-  function draw() {
-    const mid = W / 2;
-    // Background
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#000073'); bg.addColorStop(1, '#00004a');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-    // Profile pic (top right)
-    if (profileImg && currentUser) {
-      const pR = px(25), pX = W - px(40), pY = px(46);
-      ctx.save();
-      ctx.beginPath(); ctx.arc(pX, pY, pR, 0, Math.PI*2); ctx.clip();
-      try { ctx.drawImage(profileImg, pX-pR, pY-pR, pR*2, pR*2); } catch(e) {}
-      ctx.restore();
-    }
-
-    // Title
-    ctx.fillStyle = 'rgba(255,245,220,0.9)';
-    ctx.font = '600 ' + px(15) + 'px Cinzel, serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Divination (i) Tsutsuji', mid, titleY);
-
-    // GYO image
-    if (gyoImg) {
-      const ratio = gyoImg.naturalWidth / gyoImg.naturalHeight || 1;
-      const iH = imgH, iW = ratio * iH;
-      ctx.save();
-      ctx.shadowColor = 'rgba(204,255,0,0.9)'; ctx.shadowBlur = px(14);
-      try { ctx.drawImage(gyoImg, mid - iW/2, imgTop, iW, iH); } catch(e) {}
-      ctx.restore();
-    }
-
-    // Kanji
-    ctx.fillStyle = '#f5f0e8';
-    ctx.font = px(24) + 'px "Klee One", serif';
-    ctx.textAlign = 'center';
-    ctx.save(); ctx.shadowColor = 'rgba(255,245,80,0.8)'; ctx.shadowBlur = px(4);
-    ctx.fillText((document.querySelector('#screen-gyo-menu .sp-header-name') || {}).textContent || '觀音靈簽', mid, kanjiY);
-    ctx.restore();
-
-    // Date
-    ctx.fillStyle = 'rgba(255,245,220,0.55)';
-    ctx.font = px(11) + 'px Cinzel, serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(dt, mid, dateY);
-
-    // Box
-    const bx = px(20), bw = W - bx*2, by = boxTop, bh = boxH_content;
-    ctx.fillStyle = 'rgba(255,255,255,0.07)';
-    kwRoundRect(ctx, bx, by, bw, bh, px(12)); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = px(1);
-    kwRoundRect(ctx, bx, by, bw, bh, px(12)); ctx.stroke();
-
-    // Question label
-    ctx.fillStyle = 'rgba(255,245,220,0.5)';
-    ctx.font = px(11) + 'px Cinzel, serif';
-    ctx.textAlign = 'left';
-    ctx.fillText('THE ANSWER TO YOUR QUESTION:', bx + boxPad, by + boxPadV + px(18));
-
-    // Question text
-    ctx.fillStyle = '#00E5FF';
-    ctx.font = qFont;
-    kwWrapText(ctx, question, bx + boxPad, by + boxPadV + boxLabelH + qLineH * 0.75, boxInnerW, qLineH);
-
-    // "is:"
-    ctx.fillStyle = 'rgba(255,245,220,0.5)';
-    ctx.font = px(12) + 'px Cinzel, serif';
-    const isY = by + boxPadV + boxLabelH + qTextH + px(20);
-    ctx.fillText('is:', bx + boxPad, isY);
-
-    // Lot label
-    ctx.fillStyle = '#c8a96e';
-    ctx.font = '300 ' + px(28) + 'px "Cormorant Garamond", serif';
-    const lotLineY = isY + px(32) + px(52);
-    ctx.fillText('Lot', bx + boxPad, lotLineY);
-
-    // Lot number
-    const _tier = kwTier(lotNum);
-    ctx.fillStyle = '#ccff00';
-    ctx.font = '700 ' + px(72) + 'px "Cormorant Garamond", serif';
-    ctx.save(); ctx.shadowColor = 'rgba(' + _tier.rgb + ',1)';
-    // Stack passes so the glow stays strong (canvas shadows are single-layer)
-    [px(30), px(16), px(8)].forEach(function(b){ ctx.shadowBlur = b; ctx.fillText(String(lotNum), bx + boxPad + px(80), lotLineY); });
-    ctx.restore();
-    ctx.fillText(String(lotNum), bx + boxPad + px(80), lotLineY);
-
-    // randomness method: just its emoji, bottom right inside the box (opposite the Lot number)
-    ctx.textAlign = 'right'; ctx.fillStyle = '#ffffff'; ctx.font = px(24) + 'px serif';
-    ctx.fillText(SPGo.random.icon(src), bx + bw - boxPad, by + bh - px(14));
-    ctx.textAlign = 'center';
-
-    // Tsutsuji flower image
-    if (tsutsujiImg) {
-      const tH = px(48), tW = tsutsujiImg.naturalWidth * (tH / tsutsujiImg.naturalHeight) || tH;
-      ctx.globalAlpha = 0.85;
-      try { ctx.drawImage(tsutsujiImg, mid - tW/2, flowerY, tW, tH); } catch(e) {}
-      ctx.globalAlpha = 1;
-    }
-
-    // Footer text
-    ctx.fillStyle = 'rgba(255,245,220,0.2)';
-    ctx.font = px(11) + 'px "Cinzel", serif';
-    ctx.textAlign = 'center';
-    ctx.fillText("You're using Super Portal 五 Go", mid, footerY);
-
-    // Download
-    const now = new Date();
-    const mm = String(now.getMonth()+1).padStart(2,'0'), dd2 = String(now.getDate()).padStart(2,'0');
-    const yy = String(now.getFullYear()).slice(2), hh = String(now.getHours()).padStart(2,'0'), mn = String(now.getMinutes()).padStart(2,'0');
-    const link = document.createElement('a');
-    link.download = 'GYO ' + (currentUser||'Go') + ' Result Card ' + mm+dd2+yy+' '+hh+mn + '.png';
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    canvas.toBlob(function(blob) {
-      if (!blob) {
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        setTimeout(() => { if (link.parentNode) document.body.removeChild(link); }, 1000);
-      } else {
-        link.href = URL.createObjectURL(blob);
-        link.click();
-        setTimeout(() => { URL.revokeObjectURL(link.href); if (link.parentNode) document.body.removeChild(link); }, 5000);
-      }
-      const imgEl = document.getElementById('kw-img-copy-confirm');
-      if (imgEl) { imgEl.textContent = 'Downloaded!'; imgEl.style.opacity = '1'; setTimeout(() => imgEl.style.opacity = '0', 2500); }
-      if (onDoneCallback) onDoneCallback();
-    }, 'image/png');
-  }
-
-  loadImageCORS(gyoImgUrl, img => { gyoImg = img; onLoaded(); }, () => onLoaded());
-  loadImageCORS(tsutsujiUrl, img => { tsutsujiImg = img; onLoaded(); }, () => onLoaded());
-  if (_profileDataUri) {
-    const _pImg = new Image();
-    _pImg.onload = () => { profileImg = _pImg; };
-    _pImg.src = _profileDataUri;
-  }
+  SPGo.screenshot(function () {
+    const imgEl = document.getElementById('kw-img-copy-confirm');
+    if (imgEl) { imgEl.textContent = 'Downloaded!'; imgEl.style.opacity = '1'; setTimeout(() => imgEl.style.opacity = '0', 2500); }
+    if (onDoneCallback) onDoneCallback();
+  });
 }
 
 // ── Init ──
