@@ -34,7 +34,7 @@
 #
 # 📝 SCALE OF THE SUB-APP LOGO IMAGE ⤵️
 #
-scale | 5.0
+scale | 3.0
 #
 #
 # 📝 page-key | title | image link | sub-title | (optional) size of this page's picture ⤵️
