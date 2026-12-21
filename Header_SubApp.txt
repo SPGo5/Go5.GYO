@@ -24,7 +24,7 @@
 #   • A picture that has empty (transparent) space round the drawing looks smaller than its number says: crop the picture itself if you want it bigger.
 # FOR CLAUDE: when a page is added to an app, add its line here (key = the screen id). Never put page titles or picture links in the HTML.
 #
-scale | 3.0
+scale | 5.0
 #
 
 # page-key | title | image link | sub-title | (optional) size of this page's picture
