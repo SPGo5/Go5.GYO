@@ -1,33 +1,44 @@
-# Header_SubApp.txt (Go5.GYO) — the SUB-APP HEADERS (page headers) of GYO (観音靈簽)
+# ℹ️ Header_SubApp.txt 
+# ℹ️ Go5.GYO Repo 
+# ℹ️ This txt controls the SUB-APP HEADERS (page headers) of GYO (観音靈簽)
+#
+# 📢 ---------------------------------------- 👇 EXPLANATION BELOW 👇 ---------------------------------------- 
 #
 # WHAT IS THIS FILE?  (for the owner, and for Claude in any future chat)
+#
 # Every SPGo app has two kinds of header:
 #   1. APP HEADER (file Header_App.txt): the identity of the whole app — name, logo, sub-line. It stays quiet: a small app logo floats at the top centre of every page
 #      (tap it = the app's home page). The full App Header (name + logo + sub-line) appears only on the login page and on every loading / busy screen, centred in the
 #      upper half of the screen with the status text ("Loading ...") on the middle line.
 #   2. SUB-APP HEADER = PAGE HEADER (this file): the header of ONE page of the app. It carries information that belongs to that page only: a title, a page picture and a
 #      sub-title. Example (2Hs): the page "Quickly Locate Your 2Hs" (find by ID code) and the page "Find Your 2Hs" (key in the date of birth) each have their own header.
+#
 # FORMAT — one page per line, four parts separated by  |  (keep the | ):
 #      page-key | title | image link | sub-title
-#   • page-key  = the id of the screen in the app (already listed below; do not change it).
-#   • image     = a DIRECT image link (.png/.jpg/.webp). Leave it empty if there is none yet.
-#   • An empty part (nothing, or only a dash "—") is NOT shown and takes NO space. The title and the sub-title always have the same fixed size; only the picture changes size.
-#   • # = a note. A page that has no line at all shows no header (the space under the floating app logo stays free).
+#   🟨 page-key  = the id of the screen in the app (already listed below; do not change it).
+#   🟨 image     = a DIRECT image link (.png/.jpg/.webp). Leave it empty if there is none yet.
+#   🟨 An empty part (nothing, or only a dash "—") is NOT shown and takes NO space. The title and the sub-title always have the same fixed size; only the picture changes size.
+#   🟨 # = a note. A page that has no line at all shows no header (the space under the floating app logo stays free).
 #
 # SIZE OF THE PAGE PICTURE  (how "scale" works)
-#   • 1 = the standard size (110 px high). 0.5 = half, 0.7 = 70 %, 2 = twice, 3 = three times as big.  Allowed: 0.2 to 5. A number outside this range is moved to the nearest limit.
-#   • There is NO limit of 1/5 of the screen any more: the header grows with the picture. Only the width of the screen holds a very large picture (its height follows).
-#   • Line   scale | 0.5   (one line, anywhere in the file, no page-key) = the size for EVERY page picture. If the line is missing the default is 0.7.
-#   • A page line may have a 5th part = the size of THAT page only, and it beats the scale line. Example (a picture to pray to, very big):
+#   🟨 1 = the standard size (110 px high). 0.5 = half, 0.7 = 70 %, 2 = twice, 3 = three times as big.  Allowed: 0.2 to 5. A number outside this range is moved to the nearest limit.
+#   🟨 There is NO limit of 1/5 of the screen any more: the header grows with the picture. Only the width of the screen holds a very large picture (its height follows).
+#   🟨 Line   scale | 0.5   (one line, anywhere in the file, no page-key) = the size for EVERY page picture. If the line is missing the default is 0.7.
+#   🟨 A page line may have a 5th part = the size of THAT page only, and it beats the scale line. Example (a picture to pray to, very big):
 #         screen-gyo-result | Your Answer | https://…png |  | 3
-#   • After you save the file on GitHub wait about 10 minutes or reload the page twice: GitHub keeps an old copy of a txt file for a while.
-#   • A picture that has empty (transparent) space round the drawing looks smaller than its number says: crop the picture itself if you want it bigger.
+#   🟨 After you save the file on GitHub wait about 10 minutes or reload the page twice: GitHub keeps an old copy of a txt file for a while.
+#   🟨 A picture that has empty (transparent) space round the drawing looks smaller than its number says: crop the picture itself if you want it bigger.
 # FOR CLAUDE: when a page is added to an app, add its line here (key = the screen id). Never put page titles or picture links in the HTML.
+# 
+# 📢 ---------------------------------------- 👇 INPUTS ARE CHANGED BELOW 👇 ---------------------------------------- 
+#
+# 📝 SCALE OF THE SUB-APP LOGO IMAGE ⤵️
 #
 scale | 5.0
 #
-
-# page-key | title | image link | sub-title | (optional) size of this page's picture
+#
+# 📝 page-key | title | image link | sub-title | (optional) size of this page's picture ⤵️
+#
 screen-gyo-menu |  | https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png | 
 screen-gyo-history | Previous Drawn Lots |  | 
 screen-gyo-directory |  |  | 
