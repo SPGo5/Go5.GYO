@@ -345,6 +345,7 @@ button:active, a.card:active, [onclick]:active {
 @keyframes kwTagPop  { 0% { opacity: 0; transform: scale(0.35); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes kwTagGlow { 0% { filter: brightness(1); } 100% { filter: brightness(1.4) drop-shadow(0 0 10px rgba(255,255,255,0.55)); } }
 /* the two taglines of a lot (Shalimar, never below 25 px): the same look on the draw flash and in the result card */
+.kw-tag:first-child { margin-top: 14px; }
 .kw-tag { font-family: 'Shalimar', cursive; font-size: clamp(30px, 8vw, 40px); line-height: 1.25; text-align: center; max-width: 100%; overflow-wrap: anywhere; font-style: normal; }
 .kw-tag--en { color: #f5f0e8; text-shadow: 0 0 6px rgba(255,245,220,0.9), 0 0 22px rgba(255,248,140,0.55); }
 .kw-tag--vn { color: #c58cff; text-shadow: 0 0 6px rgba(197,140,255,0.95), 0 0 24px rgba(160,90,255,0.65); }
@@ -632,6 +633,7 @@ button:active, a.card:active, [onclick]:active {
 // Used both by goTo() (user-initiated nav) and by the popstate handler
 // (system/back-gesture-initiated nav), so screens never get pushed twice.
 function renderScreen(screenId) {
+  if (screenId === 'screen-B2-2-2-T2' && typeof kwPrefetchTags === 'function') kwPrefetchTags();      // the 100 taglines are loaded BEFORE the draw, so the flash never waits for the server
   document.querySelectorAll('.screen').forEach(s => {
     s.classList.remove('active');
     s.style.display = 'none';
@@ -1190,6 +1192,11 @@ function kwApplyLotGlow(el, n, k) {
 
 // ── THE CONTENT OF A LOT (Google Sheet, via GAS action gyoLot): two taglines for everybody, the verse (Chinese / Han-Viet / English) for Tier 1 and 2 ──
 const kwLotCache = {};
+let kwTags = null, kwTagsBusy = false;
+function kwPrefetchTags() {
+  if (kwTags || kwTagsBusy) return; kwTagsBusy = true;
+  gasJsonp('action=gyoLot&n=tags', function (d) { kwTagsBusy = false; if (d && d.tags) kwTags = d.tags; }, function () { kwTagsBusy = false; }, 20000);
+}
 let kwVerseLangNow = 'en';
 function kwFetchLot(n) {
   return new Promise(function (resolve) {
@@ -1204,12 +1211,17 @@ function kwFillLot() {
   const box = document.getElementById('kw-result-tags'), vb = document.getElementById('kw-verse-btn'), vbox = document.getElementById('kw-verse-box');
   if (box) box.style.display = 'none'; if (vb) vb.style.display = 'none'; if (vbox) vbox.style.display = 'none';
   const t = document.getElementById('kw-verse-btn-text'); if (t) t.textContent = 'Lot ' + n + "'s Verse";
+  if (kwTags && kwTags[n]) {
+    const e0 = document.getElementById('kw-result-tag-en'), v0 = document.getElementById('kw-result-tag-vn');
+    if (e0) e0.textContent = kwTags[n].tagEn || ''; if (v0) v0.textContent = kwTags[n].tagVn || '';
+    if (box) box.style.display = 'block';
+  }
   return kwFetchLot(n).then(function (d) {
     if (!d || n !== kwLastNumber) return;
     const en = document.getElementById('kw-result-tag-en'), vn = document.getElementById('kw-result-tag-vn');
     if (en) en.textContent = d.tagEn || ''; if (vn) vn.textContent = d.tagVn || '';
     if (box && (d.tagEn || d.tagVn)) box.style.display = 'block';
-    if (vb) vb.style.display = 'flex';
+    if (vb) vb.style.display = 'block';
     kwVerseLangNow = 'en';
   });
 }
@@ -1262,6 +1274,7 @@ async function kwDraw() {
     });
     if (numEl) numEl.textContent = number;
     const lotP = kwFetchLot(number);                          // the lot's content is fetched while the number is shown
+    kwPrefetchTags();
     kwLastNumber = number; kwLastSource = sourceUsed;
     const now = new Date();
     const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1282,7 +1295,8 @@ async function kwDraw() {
       overlay.style.display = 'flex';
       const wait = ms => new Promise(r => setTimeout(r, ms));
       await wait(1000);                                                   // the number alone
-      const info = await Promise.race([lotP, wait(2500).then(() => null)]);
+      let info = kwTags && kwTags[number] ? kwTags[number] : null;           // normally already here (loaded before the draw)
+      if (!info) info = await Promise.race([lotP, wait(6000).then(() => null)]);   // else wait for the server (it can take a few seconds when it wakes up)
       if (info && (info.tagEn || info.tagVn) && tagsEl) {
         document.getElementById('kw-flash-tag-en').textContent = info.tagEn || '';
         document.getElementById('kw-flash-tag-vn').textContent = info.tagVn || '';
