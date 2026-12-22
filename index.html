@@ -1,410 +1,1414 @@
-// SPGO-STYLEBOOK.txt  (repo Go5.StyleBook2)  -  the ONE source of the style book. index.html reads this file and formats it. Attach this file to any chat that builds or changes an app.
-// HOW THIS FILE IS WRITTEN (the page and any chat can read it as plain text):
-//   # Title        = the book title        ## Header        = big header        ### [[Term]]  = sub-header that DEFINES a term (shown in a box)
-//   [[Term]]       = a defined term. At its definition it gets a box; anywhere else it is a boxed link back to the definition.
-//   #rrggbb        = any colour code is shown in its own colour with a copy button.      Font names are shown in their own font.
-//   @colours       = the table below it (name | code | used for) becomes colour swatches.     @fonts = the table below it (font | used for) shows each font in its true form.
-//   @demo name     = a live sample drawn with the real shared styles.      - text = list item.      A line starting with // is not shown.
-// Numbers were MEASURED in a real browser at phone width (412 px) on 18 Dec 2026 from the live shared files (spgo-core.css, spgo-extras.js, ui.txt).
-
-# SPGo Style Book
-
-For the owner and for every Claude chat that builds or changes an SPGo app. A boxed term, for example [[Standard Button]], means EXACTLY the component defined under that term. When the owner types a boxed term, build that component and nothing else.
-Colours that differ only by transparency are not separate colours: a see-through version of a colour is the same colour.
-
-## 🛑 0. Rules for any chat
-1. Load the three shared files from Go5.SHARED in this order: spgo-core.css, then spgo-core.js, then spgo-extras.js. Everything in this book already exists in them. USE it. Never rebuild, copy or restyle it inside an app.
-2. If a thing is CLICKABLE it is a button and it must be one of the button terms below. If it is NOT clickable it is NOT a button: plain text, no box, no border, no background, no glow, no pointer finger.
-3. An EMOJI or ICON used as a button gets NO box, NO background, NO border. Only the glow: see [[Glowing Emoji]]. Never put a frame round it.
-4. RED is only for the [[Exit Button]]. A warning TEXT may be red #ff3b3b. Nothing else is ever red.
-5. Information is plain text: no box, no border, no divider line round it. The only boxes are the [[Result Box]], the [[Light Box]] and pop-ups.
-6. Text always uses one of the text terms (Instruction Text, Status Text, Handwritten Text, Note ...). No local font, size or colour for them.
-7. Pop-ups: an info message is always the [[Info Message]]; an error or notice is the [[Notice Pop-up]]; choices use the [[Choice Pop-up]]. Never alert(), never a new look.
-8. Icons: there is NO icon library. Emojis are normal characters from the phone. The close sign is the text character ✕ (U+2715). The round menu icons (exit, camera, full screen, reload, scroll arrow, splash controls) are small line drawings (SVG) made by spgo-extras.js. Do not add Font Awesome, Material Icons or any other icon set.
-9. Colours and sizes come from the tokens at the top of spgo-core.css (:root) and from ui.txt. An app may change ONLY a colour token, never size or layout.
-10. Every link to a picture, font or script goes in a txt file (links.txt), never typed in the code.
-11. If you need a component that is not in this book: STOP and ask the owner. Do not invent one.
-12. Before delivering: open every screen at 412 px width, click every button, check the console is empty.
-
-Labels used under each term: What it is = its job in plain words. Look = how it looks (font, size, colour). Box, Font, Size, Used for, Optional, Disabled, Behaviour = just what they say.
-
-## 🎨 1. Colours and fonts
-Colours are named by what they are for.
-@colours
-Brand navy | #000073 | page background; text on light boxes and on the info box
-Dark navy | #00004a | splash fallback colour, oracle pop-up background, deepest background
-Sky blue | #00BFFF | borders and glow of buttons, camera icon, links
-Lime | #CCFF00 | STATUS text (Loading…, errors, empty lists) and the "current / today" highlight
-Cyan | #00E5FF | HANDWRITTEN text (questions, advice, personal messages)
-Hint grey | #B0B2C6 | instruction text ("Tap anywhere to enter")
-Warning red | #ff3b3b | warning TEXT only (starts with the warning sign)
-Exit red | #d62828 | the Exit button ONLY
-Cream | #f0efe9 | light boxes, light buttons, notice pop-ups
-Info grey | #e4e7ee | the info box
-Name white | #f5f0e8 | app name in the header, big names
-Lilac | #E0B0FF | sub-names under a logo / name
-Han Viet purple | #9900ff | ALL Han Viet text
-Pinyin dark red | #980000 | ALL pinyin text
-Opinion pink | #ff007f | the owner's own opinion / comment
-Good star blue | #5aa9ff | good stars (always blue)
-Bad star red | #ff5a5a | bad stars (always this red)
-Glow pale green | #CBFFC0 | logo glow, the scroll-down arrow
-
-Fonts are shown in their true form.
-@fonts
-Cinzel | names, titles, sub-titles, footer, ordinary button words
-~ Header name | #f5f0e8 | 22 | Super Portal Go | 400 | Header
-~ Header sub-title | #E0B0FF | 10 | THE PORTAL OF SPGO | 400 | Header
-~ Home title | #f5f0e8 | 48 | SPGo | 400 | Brand
-~ Home sub-title | #E0B0FF | 14 | PORTAL | 400 | Brand
-~ Label above a box | #ffffff/55 | 12 | DATE OF BIRTH | 400 | Field Label
-Grey Qo | the second (decorative) name
-~ Second name on a card | #e0b0ff | 16 | SPGo Portal | 400 | Card
-Crimson Pro | normal body text, notes, date buttons, cards, light buttons
-~ Note | #ffffff/50 | 14 | A short note under a button. | 400 | Note
-~ Typed text | #ffffff | 16 | What you type in a box | 400 | Text Field
-~ Pop-up text | #000073 | 19 | The text inside a pop-up card. | 400 | Notice Pop-up
-~ Hour gloss | #ffffff/38 | 11 | hour meaning in English | 400 | Chinese With Gloss
-Quattrocento Sans | instruction text (hint)
-~ Instruction text (hint) | #B0B2C6 | 12 | Choose a date, then press Look up. | 400 | Instruction Text
-EB Garamond | status text
-~ Status text | #CCFF00 | 18 | Looking up the stars ... | 400 | Status Text
-~ Status text on its own screen | #CCFF00 | 20 | Please wait ... | 400 | Status Text
-Corinthia | handwritten content
-~ Handwritten text | #00E5FF | 28 | Good morning, dear friend | 400 | Handwritten Text
-Inter | ONLY inside the info box
-~ Info box title | #000073 | 16 | What this does | 600 | Info Message
-~ Info box text | #000073 | 14.5 | Plain explanation text inside the info box. | 400 | Info Message
-Klee One | all Chinese text (Ma Shan Zheng is its back-up)
-~ Chinese on an hour button | #f5f0e8 | 26 | 子丑寅卯 | 400 | Hour Button
-~ Star name | #000073 | 20 | 天機 | 400 | Glowing Emoji
-~ Star info line | #000073 | 16 | 紫微斗數 | 400 | Star Columns
-Iansui | second Chinese font (12DO)
-~ Chinese in 12DO | #f5f0e8 | 36 | 子丑寅卯 | 400 | Hour Button
-New Tegomin | Han Viet and pinyin
-~ Pinyin | #980000 | 16 | Zǐ wēi dǒu shù | 400 | Chinese With Gloss
-~ Han Viet | #9900ff | 16 | Tử vi đẩu số | 400 | Chinese With Gloss
-~ Han Viet gloss | #9900ff | 12 | Tử, Sửu, Dần | 400 | Chinese With Gloss
-Love Ya Like A Sister | the owner's opinion / comment
-~ Owner's opinion | #ff007f | 16 | My own opinion: lovely day | 400 | Opinion Text
-Orbitron | the digital clock
-~ Clock | #CCFF00 | 23 | 23:31:07 | 700 | Digital Clock
-
-## 🔘 2. Buttons
-Everything clickable. If it does not click, it is not in this list. Two families: WITH WORDS (a box you read) and ICON ONLY (emoji or small drawing).
-
-### [[Standard Button]]  class sp-btn
-What it is: the normal button for any action (Look up, Draw, Copy, Back to menu ...). There is no separate back style: a back button is a Standard Button.
-Box: yes. Navy gradient #1b2a8f to #0b1466, 1.5 px sky-blue border #00BFFF, rounded corners 10 px, soft blue glow, pops a little when pressed.
-Font: Cinzel 12 px, white. Small padding (12 px top and bottom).
-Disabled: 40% see-through, no glow. Never remove a disabled button, dim it.
-@demo standard-button
-
-### [[Main Button]]  class sp-btn sp-btn--main
-What it is: the ONE primary action of a screen. Same look as the Standard Button but Cinzel 16 px BOLD, wider (66% of the width, at most 277 px), taller padding (14 px).
-@demo main-button
-
-### [[Small Button]]  class sp-btn sp-btn--std
-What it is: a Standard Button inside a row. Cinzel 12 px, padding 12 x 14.
-@demo small-button
-
-### [[Current Button]]  class sp-btn is-current
-What it is: marks "today" or "the current hour". Lime fill #CCFF00, dark navy text, bold, lime glow. Only the CURRENT item gets it.
-@demo current-button
-
-### [[Light Button]]  class btn-light
-What it is: a button that sits on a light box. Cream #f0efe9, navy text, Crimson Pro 19 px bold, rounded 12 px, full width, thin navy border.
-@demo light-button
-
-### [[Choice Tile]]  class sp-btn sp-choice  (also sp-choice--round, sp-choice--tile)
-What it is: pick one of several (dice count, die type, randomness source). The chosen one carries class is-on and glows. Sizes seen: round 40 x 40 (a number inside), tile about 110 x 99. Wrap them in sp-choice-row (a centred row).
-@demo choice-tile
-
-### [[Link Button]]  class sp-btn sp-info-link
-What it is: an address button inside an [[Info Message]] (for example "Get your own free ANU API key"). Full width, standard look, Inter font.
-
-### [[Card]]  class card
-What it is: a big row on a main screen that opens another page or app.
-Box: yes. See-through white (12%) fill, 1 px sky-blue border (25%), rounded 16 px, padding 10 x 14, icon and text side by side, 16 px gap.
-Font: Crimson Pro 16 px, white. Pressed: shrinks slightly and turns sky-tinted. A greyed-out card (class grayed) is 35% see-through and not clickable.
-Colour types (hub, portal, external, tool, screen) come from the --color-*-bg / border / glow tokens.
-@demo card
-
-### [[Date Picker]]  built by SPGo.datePicker:  [calendar icon] [Day] [Month] [Year]
-What it is: Day, Month and Year are Standard Buttons (class sp-btn sp-dp-btn): Crimson Pro 18 px, about 47 px high. The label above each is Cinzel 11 px, see-through white.
-The calendar icon is a PICTURE button (48 x 48, no box, a slow pulsing glow). Its picture comes from links.txt, name calendar-icon (an emoji if empty).
-
-### [[Hour Button]]  built by SPGo.hourButton and SPGo.hourList (12 buttons, 3 x 4)
-What it is: 144 px tall, rounded 12 px, Standard Button colours.
-Left 4/5: animal emoji, Chinese hour (Klee One 26 px), Han Viet and English, time (Crimson Pro 9 to 11 px), extra line (11 px). Right 1/5: small mark emojis stacked from the bottom.
-An app may only change the two colour tokens --sp-hour-top-fg and --sp-hour-bot-fg.
-
-### [[Copy Pair]]  classes sp-copy-pair and sp-copy-cell
-What it is: two buttons side by side, EQUAL width, same height (46 px), one line each. Labels "Copy Result 📷" and "Copy Result 📄" (in some apps).
-
-### [[Settings Row]]  class sp-set-line
-What it is: one Standard Button (276 x 46) plus its [[Info Icon]] on the right. Every row identical. Rows: Reload text files, Version info.
-
-### [[Menu Item]]  class btn-blue sp-menu-item
-What it is: the entries of the profile menu: Profile 📝, Settings ⚙️, Log out. Cinzel 12 px, sky-blue text, no fill.
-
-### [[Fold Line]]  class sp-fold
-What it is: NOT a box. A thin line with a glowing sky-blue TRIANGLE (30 px) in the middle; the triangle is what is pressed. The text above it is an [[Instruction Text]].
-@demo fold-line
-
-### [[Glowing Emoji]]  class sp-tappable  (bigger: sp-tappable sp-tappable--icon, 17 px)
-What it is: any emoji, icon, star name or short text that can be pressed but is not a button.
-Size: the normal one follows the text around it. The icon size (sp-tappable--icon) is 17 px, with 4 px space round it (about 25 x 25 px to tap). It was 26 px until 19 Dec 2026 and was reduced to two thirds because four of them took half the phone screen in GYO.
-Look: NO frame, NO background. Only a soft blue glow (4 px) that grows on hover and shrinks a little when pressed.
-Used for: star names, 📷 📄 under the GYO result, ↺ 📷 🗑️ in the history, ↶ ✕ in the question box.
-@demo glowing-emoji
-
-### [[Randomness Row]]  class sp-rng-row with sp-rng-pick buttons: [⚛️][📡][🔐][ℹ️]
-What it is: 38 x 38 each, emoji 22 px, no box. The chosen one is full strength and glows lime; the others are 35% see-through. The ℹ️ (class sp-rng-help) explains all three. Left-aligned, directly under the thing it serves. Same widget in every app: SPGo.random.mount.
-@demo randomness-row
-
-### [[Info Icon]]  classes sp-set-info and sp-info-corner
-What it is: a ℹ️ that opens an [[Info Message]]. No box. In Settings (sp-set-info): ℹ️ 20 px in a 38 x 38 hit area. On a splash or single-screen app (sp-info-corner): ℹ️ 24 px, top-left, 38 x 38, soft shadow. Never bottom-right.
-
-### [[Splash Controls]]  class sp-splash-btn
-What it is: plain WHITE signs, 40 x 40, no circle and no background: ⏮ ⏯ ⏭ stacked at the bottom right, and ℹ️ at the top-left.
-
-### [[Exit Button]]  class sp-exit
-What it is: top 10 px, right 22 px. Red circle 34 px #d62828, thin white border, red glow, white drawn X. THE ONLY RED BUTTON. Automatic on every page: never build it, never restyle it.
-
-### [[Profile Picture]]  #profile-corner
-What it is: right side, 50 px wide: a round picture with the user code under it. Press it to open the menu (Profile, Settings, Log out). Automatic.
-
-### [[Camera Button]]  class sp-cam
-What it is: right side, below the profile (top 150 px). Dark navy circle 34 px with sky-blue border and icon. Saves the screen as a picture. Automatic.
-
-### [[Full Screen Button]]  class sp-fs
-What it is: bottom-left, 38 px rounded square, dark see-through, white icon. Browser only (not on an installed app). Automatic.
-
-### [[Reload Button]]  class sp-rf
-What it is: bottom-left above the full-screen button, 38 px rounded square. ONLY on splash screens (and in Settings). Reloads the text files. Automatic.
-
-### [[Scroll Down Button]]  class sp-more
-What it is: bottom-right, 46 px circle, pale-green glow #CBFFC0, double arrow. Appears only on pages longer than the screen. Automatic.
-
-### [[Close Sign]]  class sp-pop-x
-What it is: a BLACK circle #111, 34 px, thin white border, white ✕ (the text character U+2715, 18 px), top right of the pop-up (8 px from the top, 10 px from the right).
-It is the ONLY way to close an [[Info Message]]. It is never red, never coloured. A pop-up that closes by tapping outside may drop it but must say so in an [[Instruction Text]].
-@demo close-sign
-
-## 💬 3. Text
-Use the class. Never restyle.
-
-### [[Instruction Text]]  class sp-hint
-Look: Quattrocento Sans 12 px, #B0B2C6, centred, no italic, no bold, sentence case. Example: "Tap anywhere outside to close".
-@demo instruction-text
-
-### [[Warning Instruction]]  class sp-hint sp-warn
-Look: the same as the Instruction Text but #ff3b3b. Any hint that starts with the warning sign turns red automatically.
-@demo warning-instruction
-
-### [[Section Title]]  class sp-section-title
-Look: looks exactly like an Instruction Text; it names a part of the page reached by scrolling and is followed by the animated double chevron (sp-chevrons).
-
-### [[Status Text]]  class sp-status
-Look: EB Garamond 18 px, lime #CCFF00, no italic. Loading…, Saving…, No results found, Something went wrong.
-When the status owns the whole screen ("Loading…") it is the same font and colour at 20 px (token --status-screen-size). Classes sp-loading and sp-busy-text.
-@demo status-text
-
-### [[Handwritten Text]]  class sp-hand
-Look: Corinthia, cyan #00E5FF, line height 1.5, no bold, no italic. Size by place (28 px in the oracle pop-up). The font follows the MEANING: questions, saved questions, advice for a date, personal messages, result words.
-@demo handwritten-text
-
-### [[Note]]  class sp-note
-Look: Crimson Pro 14 px, white 50%, centred. A small explanation. An app may only change the colour (--note-color).
-@demo note
-
-### [[Field Label]]  class sp-label
-Look: the small label above a field. Cinzel 12 px, see-through white.
-
-### [[Text Field]]  class sp-input
-Look: Crimson Pro 16 px, white text on a dark see-through fill (black 35%). Also used for a textarea.
-@demo text-field
-
-### [[Chinese With Gloss]]  classes han-gloss, han, han-gloss-hv, han-gloss-en
-Look: the Chinese is Klee One; the Han Viet line under it is New Tegomin purple #9900ff, class sp-hv; the English or pinyin line is see-through white pinyin class sp-py, #980000. Skip an empty gloss line.
-
-### [[Opinion Text]]  class sp-opinion
-Look: Love Ya Like A Sister, pink #ff007f. The owner's own opinion or comment.
-
-### [[Star Columns]]  classes star-cols and star-col
-Look: good stars blue #5aa9ff, bad stars red #ff5a5a, the "OK" mark is a blue box with white text. NEVER a line between the two columns.
-
-### [[Glow Text]]  classes glow-crisp and glow-crisp-dark
-Look: a glow on letters: glow-crisp for coloured text, glow-crisp-dark for black text.
-
-### [[Digital Clock]]  SPGo.clock()  class sp-clock
-Look: Orbitron 23 px bold, lime, the colon blinks.
-
-### [[Screen Edge Space]]  variable --space-edge (20 px), class screen
-What it is: the empty space from the top, left and right edge of the screen to the first item, like page margins in Word.
-Look: always 20 px on every screen of every app, set once in spgo-core.css. This includes everything that floats at an edge: the exit, profile and camera buttons (right), the refresh and fullscreen buttons (left), and on a splash the info icon, the playback buttons and the credit line. Gaps between the stacked edge buttons are 12 px. Headers, back rows and blocks add no top space of their own. The exit, profile and camera buttons take their distance from the same value. Full-screen canvases carry class sp-edge-free.
-
-### [[External Link Button]]  class sp-btn sp-btn--std sp-ext
-What it is: a button that opens ANOTHER website (a site that is not part of the app).
-Look: the standard button; on the left of the text the LOGO IMAGE of that site (class sp-ext-logo, 20 px), and at the end of the text the diagonal arrow ↗. Both are always there, so a person knows before tapping that it leaves the app. It opens in a new tab (target="_blank" rel="noopener"). Markup: <a class="sp-btn sp-btn--std sp-ext" href="https://..." target="_blank" rel="noopener"><img class="sp-ext-logo" src="logo link" alt=""><span>See further details ↗</span></a>.
-
-### [[Saved Picture]]  SPGo.screenshot() in spgo-extras.js, class sp-noshot
-What it is: the picture saved by the camera button (and by any Save / Download / Print picture button). It is a real capture of the screen, never a drawing made by hand.
-Look: the screen exactly as it is shown (background picture and dimming, header, app logo, profile picture, texts, result, footer) MINUS the operation buttons. Operation buttons carry class sp-noshot; the back button and the right-hand menu are always left out. Canvases (wheels, charts) are copied with their pixels. The background is never flat: a fixed background layer is copied with its real picture. The format is the person's choice in Settings (Saved picture): PNG = a perfect copy (default, about 1.4 MB), or JPEG 75 % = about a tenth of the size. The choice is kept on the device and on the server under the person's e-mail (SPGo.pref / SPGo.setPref, Preferences.gs), so it survives clearing the browser. The file name is set by the app (window.spShotName) and the date and time are added by the shared camera. An app never draws its own card with canvas code; a screen that cannot be photographed (a drawing made of SVG) may define window.spShotOverride.
-
-### [[Date Labels]]  SPGo.pillars() in spgo-extras.js, classes sp-pillars, sp-pillar, sp-cap, sp-han, sp-12do
-What it is: the Chinese date labels (Hour, Day, Month, Year) with Han Viet and English underneath. ONE rule for every app, kept in the shared folder only.
-Look: with an hour the order is Hour, Day, Month, Year and there is no 12DO. Without an hour the order is Day, Month, Year, then 12DO below (or in the same row when compact). Chinese 28 px, 12DO 36 px on its own row, captions Cinzel 9 px, gap 8 px, 12DO light blue unless a colour rule painted it, clock under the block when asked. Apps never build these labels themselves: they call SPGo.pillars (or take the order from SPGo.pillarKeys when they use their own grid).
-
-### [[Latin In Chinese]]  SPGo.mixText  class sp-latin
-Look: Latin letters inside a Chinese-font title use Cinzel.
-
-## 🪟 4. Pop-ups
-Every pop-up has the same dim background: dark navy 82% over the page, 24 px edge space.
-
-### [[Info Message]]  SPGo.info({title, text, links})  or  SPGo.infoKey('key')
-What it is: explains something. It is information, NOT a question. It is the one allowed information box.
-Box: light grey #e4e7ee, NO border, rounded 14 px, soft shadow, width up to 420 px. Padding 44 px top, 22 px sides, 24 px bottom (62 px bottom when the logo is shown).
-Top-left: ℹ️ (20 px), so people know it is only information.
-Top-right: the [[Close Sign]]. It is the ONLY button that closes it. NEVER a "Close" or "OK" button at the bottom.
-Bottom-right: the app's OWN logo (38 px high, the same picture as in its header). It appears automatically when the page has an app logo.
-Font: title Inter 16 px semi-bold, brand navy #000073. Text Inter 14.5 px regular, line height 1.5, navy. Between paragraphs a hairline in navy at 18%.
-Optional: a [[Link Button]] at the bottom, full width.
-Behaviour: always opens ABOVE the menu or settings box. Tapping the dark area outside also closes it. Wording can be stored in ui.txt.
-@demo info-message
-
-### [[Notice Pop-up]]  classes sp-pop, sp-pop-card light-box, with sp-pop-x, sp-pop-title, sp-pop-text
-What it is: an error or notice. Box: cream #f0efe9, navy text, rounded 14 px. Title Cinzel 12 px in CAPITALS, navy 60%. Text Crimson Pro 19 px, line height 1.6. The [[Close Sign]] at top right. Errors show a small "Technical detail" line so a failure can be reported precisely.
-@demo notice-popup
-
-### [[Choice Pop-up]]  the Notice Pop-up plus class sp-pop-choices
-What it is: stacked full-width Standard Buttons (min 44 px high, 8 px apart, 16 px under the text). A pop-up that offers a choice keeps its choice buttons; a notice has only the Close Sign.
-
-### [[Visibility Picker]]  class sp-vis, sp-vis-btn (with sp-btn sp-choice)
-What it is: under a field, one row of four equal small buttons that says WHO MAY SEE that field: 🌐 Everyone, 🤝 Close, 🆘 Emergency, 🔒 Only me. Exactly one is chosen.
-Look: the same choice tiles as [[Choice Tile]], smaller: Cinzel 10 px, equal widths, 6 px between. The chosen one is lit (is-on).
-Used for: the Contact Book. Any later app with "who can see this" uses this and no other picker.
-@demo visibility-picker
-
-### [[Pick-list Pop-up]]  class sp-pop sp-pop-clear
-What it is: for choosing a day, month, year or hour. No card: the page below stays visible, dimmed (78%). Title in white 80%, centred. The choices are Standard Buttons.
-
-### [[Oracle Pop-up]]  class sp-oracle-card
-What it is: dark navy #00004a card with a thin cyan border. Text is [[Handwritten Text]] (Corinthia 28 px cyan). Chinese lines Klee One 21 px cyan.
-@demo oracle-popup
-
-### [[Busy Overlay]]  class sp-busy  with sp-busy-text  (add or remove class show)
-What it is: dark navy 78% over everything. The text is Status Text owning the screen (EB Garamond 20 px lime). The three dots animate by themselves: never type them.
-@demo busy-overlay
-
-### [[Settings Box]]
-What it is: opens from the profile menu. Its rows are [[Settings Row]]s. Its ℹ️ opens an [[Info Message]].
-
-## 🏗️ 5. Page parts
-
-### [[Header]]  <div class="sp-header" data-header="app-header.txt">
-What it is: the same on every screen. Logo with glow, app name Cinzel 22 px #f5f0e8, sub-title Cinzel 10 px lilac #E0B0FF. The title and sub-title have one fixed size. Only the picture scales: 110 px x scale (0.2 to 5, set by scale | N or the 5th part of a page line in Header_SubApp.txt), with NO limit of 1/5 of the screen; the header grows with it. Text from Header_App.txt and Header_SubApp.txt.
-A field that is empty or only a dash is NOT shown and takes NO space; all empty = no header at all. An app opened inside another app (frame) shows no header.
-
-### [[Brand]]  classes brand, brand-logo, brand-title, brand-sub
-What it is: the big name and logo on the splash and login. Title Cinzel 48 px, sub Cinzel 14 px lilac. Sizes: brand--lg splash, brand--md login, brand--sm inner screens.
-
-### [[Footer]]  <div class="sp-footer" data-stat="visits_APPNAME">
-What it is: the app must call SPGo.footer() once.
-FULL (home screen only): visit count (Cinzel 11 px), thin divider, random system logo, credit (10 px), copyright (9 px), Last Updated line (10 px).
-COMPACT (every other screen): SPGo logo (30 px high) with the word "SPGo" (Cinzel 10 px) under it. Tap the logo to open SPGo. The splash has no footer.
-
-### [[Blocks]]  class sp-blocks
-What it is: wrap screens in sp-blocks. One space only: 24 px between blocks, 20 px at the left and right edge, 12 px inside a block. No one-off margins.
-
-### [[Result Box]]  class result-box
-What it is: see-through white fill (12%) with a thin sky border. The container for result lists.
-
-### [[Light Box]]  class light-box
-What it is: cream #f0efe9 with navy text.
-
-### [[Page Background]]
-What it is: the splash picture from splashes.txt (random, never the same twice in a row). Every other page of an app that has a splash shows the SAME picture dimmed (78%, token --page-dim in ui.txt, 0 = no dimming). An empty splashes.txt means solid dark navy everywhere.
-Every pressable thing also shrinks a little while pressed (automatic).
-
-## 🧭 6. How to build (for the chat that writes code)
-- Skeleton: copy the structure of Go5.2Hs (login screen, verify screen, splash, home with sp-header, sp-blocks, sp-footer, SPGo.homeGuard()).
-- Page start (as 2Hs does it): SPGo.homeGuard({home:'screen-...-home'}); SPGo.splash({list:'splashes.txt', key:'...', splash:'...'}); SPGo.footer(); SPGo.header().
-- The page backgrounds, the right-hand menu, the info corner and the image cache are added automatically. Do not call or rebuild them.
-- First line of index.html: <!-- === FILE: App name | REPO: Go5.repo | upload it as "index.html" in that repo === -->
-- Files per app: index.html, links.txt, splashes.txt, Header_App.txt, Header_SubApp.txt, manifest.json (and a favicon line in Header_App.txt).
-- Private data kept on the device (past draws, questions) must be encrypted. Never plain localStorage.
-
-## ⚠️ 7. Known differences
-Found while measuring. To be settled by the owner, NOT changed silently.
-1. The main action buttons of 2Hs (Go), Jikan (Go, Another) and Kami (Look up) use their OWN font (IM Fell English, 18 px bold) instead of the shared [[Main Button]] font (Cinzel 16 px bold).
-2. Some older notes in SPGO-DESIGN-RULES.txt say "Inter is no longer used", "status 20 px" or "information is never in a box". Reality: Inter is used by the Info Message; status text is 18 px inline and 20 px when it owns the screen; the Info Message is the one allowed information box. THIS BOOK is the current truth.
-3. GYO has its own small classes for its icon rows (kw-qicons, kw-res-tools, hist-slot-icons). They follow the Glowing Emoji rule but have local names.
-4. Not measured on a real phone: the exact position of the splash ℹ️, the font size on very small screens, forced dark mode on some phones.
-
-## 🔗 8. Links to every app
-Each address opens the app. 📋 copies it. Pattern: https://spgo5.github.io/ + repo name + /
-@links
-Go5 | the launcher (home of all apps) | https://spgo5.github.io/Go5/
-Go5.GYO | GYO | https://spgo5.github.io/Go5.GYO/
-Go5.GYO.Directory | GYO directory (iframe repo) | https://spgo5.github.io/Go5.GYO.Directory/
-Go5.DSSKosame | DSS Kosame | https://spgo5.github.io/Go5.DSSKosame/
-Go5.DSSKami | DSS Kami | https://spgo5.github.io/Go5.DSSKami/
-Go5.DSSJikan | DSS Jikan | https://spgo5.github.io/Go5.DSSJikan/
-Go5.2Hs | 2Hs | https://spgo5.github.io/Go5.2Hs/
-Go5.24JQs | 24JQs | https://spgo5.github.io/Go5.24JQs/
-Go5.FORTUNEWHEEL | Fortune Wheel | https://spgo5.github.io/Go5.FORTUNEWHEEL/
-Go5.DICEROLLER | Dice Roller | https://spgo5.github.io/Go5.DICEROLLER/
-Go5.FengshuiMOMO | Feng Shui Momo | https://spgo5.github.io/Go5.FengshuiMOMO/
-Go5.StyleBook | old style book | https://spgo5.github.io/Go5.StyleBook/
-Go5.StyleBook2 | this style book (admins only) | https://spgo5.github.io/Go5.StyleBook2/
-Go5.SHARED | shared files (not an app) | https://spgo5.github.io/Go5.SHARED/
-Structure-full | structure chart, full | https://spgo5.github.io/Structure-full/
-Structure-drilldown | structure chart, drill-down | https://spgo5.github.io/Structure-drilldown/
-
-## ✅ 9. Audit checklist (compliance)
-For the owner and for every Claude chat. Use it before ANY delivery of an app and whenever the owner asks "is it compliant?". 📋 at the top copies the WHOLE list with the audit instruction. 📋 on a group copies that group. 📋 on a point copies that one point.
-How to audit: open the real page at 412 px width, at a short window (700 × 420) and at a wide window (1280 × 800). Click every button on every screen. Measure with numbers, never by eye. Answer every point PASS or FAIL with the measured number. A FAIL is fixed in the shared files (Go5.SHARED), never with a one-off in the app, and then the audit is repeated for ALL apps. Say plainly what was NOT verified (real phone, real Google sign-in, real backend).
-@checklist
-Files | The first line of index.html is the comment naming the app and its repo (see 6). The file is delivered complete, with the repo name in the caption.
-Files | The page loads the three shared files from Go5.SHARED in this order: spgo-core.css, spgo-core.js, spgo-extras.js. Nothing from them is copied, rebuilt or restyled inside the app.
-Files | Every link to a picture, font or script is in a txt file. All app texts that can change are in txt files, not typed in the code.
-Files | One source only for any data. The same list or value is never kept in two places.
-Files | The files listed in 6 exist (index.html, links.txt, splashes.txt, header txt files, manifest.json). Every txt file that is not private is in the repo; private files are not.
-Files | No key, sheet ID or secret is written in the page or in a reply. Private data kept on the device is encrypted, never plain localStorage.
-Spacing | [[Screen Edge Space]]: on every screen the distance from the top, left and right edge to the FIRST item is --space-edge (20 px). The app writes no top or side padding for a screen. The splash and full-screen canvases are the only exceptions.
-Spacing | Everything that floats at an edge is 20 px from its edge: [[Exit Button]], [[Profile Picture]], [[Camera Button]], [[Reload Button]], [[Full Screen Button]], and on a splash the [[Info Icon]], the [[Splash Controls]] and the credit line. Stacked edge buttons have 12 px between them. Measured, not looked at.
-Spacing | [[Blocks]]: every screen is wrapped in sp-blocks. 24 px between blocks, 12 px inside a block. No one-off margin or pixel number for space anywhere in the app.
-Spacing | [[Header]]: 12 px before and after the logo, no top space of its own, and a short window never squeezes the logo against the name or the sub-title.
-Spacing | The splash is exactly one window: no scroll bar, nothing touching an edge.
-Spacing | No horizontal scroll at 412 px. Nothing is cut off at 700 × 420 or 1280 × 800.
-Spacing | A new item placed at an edge or between parts takes its space from the shared rule. If no rule covers it, the rule is added to Go5.SHARED and to this book first.
-Screens | [[Footer]]: SPGo.footer() is called once. The FULL footer is on the home screen only (the first screen after sign-in). Every screen after it has the COMPACT footer. The splash has no footer. An app opened in a frame has none.
-Screens | [[Header]]: the same on every screen. An empty field takes no space. An app opened inside another app shows no header.
-Screens | [[Page Background]]: the splash picture is random and never the same twice in a row; every other page shows the SAME picture dimmed.
-Screens | The screen flow is the standard one: login, verify, splash, home, and SPGo.homeGuard() is used. Back buttons go to the right screen from every screen.
-Screens | The right-hand menu, the info corner and the page backgrounds are the automatic ones. The app does not call or rebuild them.
-Date | [[Date Labels]]: built only by SPGo.pillars (or SPGo.pillarKeys for a grid). With an hour: Hour, Day, Month, Year and no 12DO. Without an hour: Day, Month, Year, then 12DO. The app builds none itself.
-Date | The date shown on screen, the date in any copied text and the date in the backend call use the same order and the same source.
-Screens | [[Saved Picture]]: the camera / save picture is the shared SPGo.screenshot of the real screen. Operation buttons are marked sp-noshot, nothing else is left out, nothing is drawn by hand, the background is the real picture (not flat), and the app name, logo, profile and footer are in the picture.
-Buttons | [[External Link Button]]: a button that opens another site shows that site's logo image on the left and the diagonal arrow ↗ after the text (class sp-ext), and opens in a new tab.
-Buttons | Everything clickable is one of the button terms in this book. Everything not clickable is plain text: no box, no border, no glow, no pointer finger.
-Buttons | The main action is the [[Main Button]]; the current choice is the [[Current Button]]; inside a [[Light Box]] the [[Light Button]] is used; choices are [[Choice Tile]]s; small actions are [[Small Button]]s. No local font, size, colour or shape on any button.
-Buttons | An emoji or icon used as a button has NO box, NO background, NO border: only the [[Glowing Emoji]] glow, icon size 17 px where the book says so.
-Buttons | RED is only the [[Exit Button]] and warning text #ff3b3b. Nothing else is red.
-Buttons | The same action has the same name and the same look in every app (for example "Look Up", "Today", "T-1", "Another hour").
-Buttons | Every button was clicked in the test. None is dead, none gives an error, the console is empty afterwards. Disabled buttons look disabled and do nothing.
-Text | Text uses the text terms ([[Instruction Text]], [[Status Text]], [[Handwritten Text]], [[Note]], [[Section Title]], [[Field Label]]). No local font, size or colour. Nothing is italic.
-Text | Chinese uses [[Chinese With Gloss]] (Hán Việt, English) and the shared classes. Names are never typed by hand twice.
-Text | Information is plain text: no box, no border, no divider round it. The only boxes are the [[Result Box]], the [[Light Box]] and pop-ups.
-Text | Colours come from the tokens at the top of spgo-core.css. Nothing is typed as a one-off colour. Colours that differ only by transparency are one colour.
-Pop-ups | An info message is the [[Info Message]]; an error or notice is the [[Notice Pop-up]]; choices use the [[Choice Pop-up]]; long lists the [[Pick-list Pop-up]]. Never alert(). The [[Close Sign]] is the text ✕ and has free space round it, not touching an edge.
-Pop-ups | Tap outside closes a pop-up that can be closed. A pop-up never grows beyond the window: it scrolls inside itself.
-Data | Sign-in uses the shared flow. The redirect address of the app is registered in Google Cloud. The e-mail is proven by the Google token on the server, not typed. Tier and Admin limits are checked on the server.
-Data | The backend action the app calls exists in the router and is DEPLOYED as a new version. The app handles an error answer with a [[Notice Pop-up]], never a blank screen.
-Data | The visits row for the app exists in the Stats sheet.
-Delivery | A rule made for one app is made in Go5.SHARED so that every app follows it. The audit was run on ALL apps, not only the one being changed.
-Delivery | The files are complete (never only the changed part), one at a time for repeated names, with the repo name in each caption. Files never loaded by the app are not asked to be uploaded.
-Delivery | The handover file and this book are updated for anything new. A component not in this book is not invented: ask the owner first.
-Delivery | The report says what was changed, what was measured with numbers, and what was NOT verified.
+<!-- === FILE: GYO (Guanyin lots)  |  REPO: Go5.GYO  |  upload it as "index.html" in that repo === -->
+<!--
+  ════════════════════════════════════════════════════════════
+  SPGo PORTAL — DESIGN SYSTEM RULES FOR CLAUDE
+  ════════════════════════════════════════════════════════════
+  This portal is part of the SPGo design system.
+  All shared design tokens (colours, fonts, button styles,
+  card types, header, footer) are defined in:
+    https://spgo5.github.io/Go5.SHARED/spgo-core.css
+    https://spgo5.github.io/Go5.SHARED/spgo-core.js
+
+  RULES:
+  1. NEVER redefine .card-hub, .card-portal, .card-ext,
+     .card-tool, .card-screen, or .card-alias locally.
+     Edit spgo-core.css instead.
+  2. NEVER redefine .portal-footer, .footer-credit,
+     or .footer-copy locally. Footer is shared.
+  3. NEVER redefine .inner-header locally.
+  HEADER = <div class="sp-header"> (texts in app-header.txt of this repo; look in Go5.SHARED/header.txt).
+  FOOTER = <div class="sp-footer" data-stat="visits_gyo" data-count="read"> (look in Go5.SHARED/footer.txt, footer-logos.txt).
+  Exit / screenshot (camera) / full-screen buttons are automatic (spgo-extras.js).
+  4. To change any button colour, font, or style globally,
+     edit the CSS variable in spgo-core.css :root block.
+  5. Portal-specific CSS (e.g. map, chart viewer) is
+     allowed in the local <style> block only if it does
+     not override any shared token or class.
+  6. NEVER redeclare spgo-core.js globals with let/const/var.
+     Assign only. Redeclaring causes SyntaxError, crashes login.
+  7. NEVER call updateProfileCorner() inside a portal's
+     setHomeState() override. spgo-core.js calls it after
+     setHomeState() returns. Duplicate calls cause profile
+     pic to flash then disappear.
+  ════════════════════════════════════════════════════════════
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="darkreader-lock">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> 觀音靈簽 GYO (Tsutsuji) </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Beau+Rivage&family=Shalimar&family=Ma+Shan+Zheng&family=Klee+One&family=Corinthia&family=Aleo:wght@300;400;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="alternate" type="application/json+oembed" href="https://SPGo5.github.io/Go5.GYO/oembed.json" title="觀音靈簽 GYO · Divination (i) Tsutsuji">
+  <meta property="og:title" content="🔮 觀音靈簽 GYO · Guanyin Oracle">
+  <meta property="og:description" content="Divination (i) Tsutsuji — Guanyin Oracle">
+  <meta property="og:image" content="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000073">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/ZnhmggH0/Tsutsuji-Portal-logo-051926-Square.png">
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/ZnhmggH0/Tsutsuji-Portal-logo-051926-Square.png">
+
+  <link rel="stylesheet" href="https://spgo5.github.io/Go5.SHARED/spgo-core.css">
+<style>
+
+/* ── GYO Portal-specific CSS only ── */
+
+/* Touch feedback */
+button:active, a.card:active, [onclick]:active {
+  opacity: 0.75 !important;
+  transform: scale(0.96) !important;
+  transition: opacity 0.08s, transform 0.08s !important;
+}
+
+/* Explicit active for inline action buttons */
+.kw-action-btn:active, .copy-btn-pair button:active {
+  transform: scale(0.94) !important;
+  opacity: 0.7 !important;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.4) !important;
+}
+
+/* Logout popup — base button styles from spgo-core.css; only portal-specific variant below */
+#logout-popup button.btn-blue {
+  border-color: rgba(0,191,255,0.4);
+  color: rgba(0,191,255,0.85);
+}
+
+/* ── GYO Login screen ── */
+#screen-gyo-login {
+  background: linear-gradient(180deg, #000073 0%, #00004a 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+/* ── GYO Menu screen ── */
+.gyo-menu-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.gyo-menu-logo img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(204,255,0,0.7)) drop-shadow(0 0 28px rgba(204,255,0,0.4));
+  margin-bottom: 14px;
+}
+.gyo-menu-logo-title {
+  font-family: 'Klee One', 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: #f5f0e8;
+  text-shadow: 0 0 8px rgba(255,245,80,0.8);
+  margin-bottom: 4px;
+}
+.gyo-menu-logo-sub {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: #e0b0ff;
+  letter-spacing: 0.2em;
+}
+
+/* ── History screen ── */
+.hist-privacy-note {
+  font-family: 'Crimson Pro', serif;
+  font-size: 13px;
+  color: #ff6666;
+  text-align: center;
+  max-width: 380px;
+}
+.hist-slot {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid rgba(0,191,255,0.22);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: rgba(255,255,255,0.05);
+  transition: opacity 0.3s;
+}
+.hist-slot.empty {
+  opacity: 0.3;
+  pointer-events: none;
+  border-style: dashed;
+  border-color: rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.02);
+}
+.hist-slot-num {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.hist-slot-lot {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #ccff00;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(204,255,0,0.8);
+  display: inline-block;
+  margin-right: 10px;
+}
+.hist-slot-date {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: rgba(255,245,220,0.45);
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
+.hist-slot-q {
+  font-family: var(--font-oracle);
+  font-size: 20px;
+  color: var(--hand-color);
+  margin: 6px 0 10px;
+  line-height: var(--hand-line);
+  letter-spacing: 0; font-weight: 400; font-style: normal;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.hist-slot-empty-label {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.12em;
+  text-align: center;
+  padding: 12px 0;
+}
+.hist-slot-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.hist-slot-actions button {
+  flex: 1;
+  padding: 9px 4px;
+  border-radius: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.8);
+  transition: background 0.2s, border-color 0.2s;
+}
+.hist-slot-actions button:active { opacity: 0.7; transform: scale(0.97); }
+.hist-slot-actions .btn-regen { border-color: rgba(204,255,0,0.55); color: #CCFF00; }
+.hist-slot-actions .btn-copy-img { border-color: rgba(255,255,255,0.3); }
+/* Delete button: neutral, never red (BUTTON COLOUR RULE in spgo-core.css) */
+.hist-slot-actions .btn-del { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.8); }
+.hist-replace-warn {
+  font-family: 'Crimson Pro', serif;
+  font-size: 12px;
+  color: #ff6666;
+  text-align: center;
+  margin: 4px 0 8px;
+}
+
+/* history: multi-select toolbar + selectable cards */
+.hist-tools { display: flex; gap: 8px; justify-content: flex-end; margin: 0 0 10px; }
+.hist-tools button { flex: 0 1 auto; padding: 9px 14px; border-radius: 8px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.08em; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.9); }
+.hist-tools button:disabled { opacity: 0.35; cursor: default; }
+.hist-slot { position: relative; }
+.hist-slot.selecting { cursor: pointer; padding-left: 52px; }
+.hist-slot.selected { border-color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.14); }
+.hist-check { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.7);
+  display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1; color: #111; background: transparent; }
+.hist-slot.selected .hist-check { background: #ffffff; }
+
+/* ── Lots Directory screen ── */
+#screen-gyo-directory { padding: 0; touch-action: pan-y; overscroll-behavior-x: none; }
+#gyo-dir-iframe {
+  width: 100%;
+  border: none;
+  flex: 1;
+  min-height: 100dvh;
+}
+
+/* ── GYO Oracle / Draw screen ── */
+.kwanyin-title {
+  font-family: 'Klee One', 'Ma Shan Zheng', 'KaiTi', cursive;
+  font-size: 24px;
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 0.12em;
+  color: #f5f0e8;
+  text-shadow: 0 0 4px rgba(255,245,80,0.95), 0 0 22px rgba(255,248,140,0.45), 0 0 80px rgba(255,253,210,0.08);
+  margin: 20px 0 10px;
+}
+.kwanyin-img {
+  display: block;
+  margin: 0 auto 30px;
+  max-height: 180px;
+  width: auto;
+  filter: drop-shadow(0 0 6px rgba(204,255,0,0.9)) drop-shadow(0 0 22px rgba(204,255,0,0.5)) drop-shadow(0 0 50px rgba(204,255,0,0.2));
+}
+.kw-stage {
+  background: none;
+  border: none;
+  padding: 0 20px;
+  text-align: center;
+  width: 100%;
+  max-width: 420px;
+}
+.kw-number {
+  font-family: 'Ma Shan Zheng', 'IM Fell English', serif;
+  font-size: 110px;
+  font-weight: 400;
+  line-height: 1;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5f0e8;
+  text-shadow: 0 0 4px rgba(255,245,80,0.95), 0 0 22px rgba(255,248,140,0.45);
+}
+.kw-number.rolling { animation: kw-flicker 0.08s infinite; }
+@keyframes kw-flicker {
+  0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; }
+}
+.kw-fate { min-height: 26px; margin-bottom: 20px; }
+.kw-status { margin-top: 10px; min-height: 20px; }
+
+/* ── Question memory buttons (Last Ask / Clear) ── */
+.kw-qbox { position: relative; width: 100%; }
+.kw-qicons { position: absolute; right: 10px; bottom: 8px; display: flex; gap: 6px; }
+.kw-qicon { font-size: 22px; line-height: 1; min-width: 34px; height: 34px; padding: 0; background: none; border: none; color: #fff; }
+.kw-qicon.is-off { opacity: 0.25; pointer-events: none; filter: none; }
+.kw-rng { margin-top: 10px; }
+/* result page: the two icons under the result box, right */
+.kw-res-tools { width: 100%; display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: -2px 0 12px; }
+.kw-res-msg { margin-right: auto; font-size: 11px; color: rgba(255,255,255,0.6); font-style: normal; opacity: 0; transition: opacity 0.3s; }
+/* past draws: three icons stacked on the right of each card */
+.hist-slot:not(.selecting):not(.empty) { padding-right: 64px; min-height: 140px; box-sizing: border-box; }
+.hist-slot-icons { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+/* ── Unreachable popup close button ── */
+/* #kw-unreachable-close: shared pop-up close rule (.sp-pop-x: black circle, white X) applies */
+
+/* Loading states — font-family override only; animation + keyframes from spgo-core.css */
+.sp-loading {
+  font-family: 'IM Fell English', serif !important;
+}
+
+
+
+/* ── Lot number flash overlay ── */
+#kw-flash-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 60, 0.92);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: kwFlashIn 0.3s ease;
+}
+@keyframes kwFlashIn {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+#kw-flash-number {
+  --glow-rgb: 204,255,0;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(120px, 40vw, 240px);
+  line-height: 1;
+  color: #ccff00;
+  text-shadow: 0 0 20px rgba(var(--glow-rgb),1), 0 0 60px rgba(var(--glow-rgb),0.9), 0 0 120px rgba(var(--glow-rgb),0.6);
+  animation: kwFlashPulse 0.6s ease-in-out infinite alternate;
+}
+@keyframes kwFlashPulse {
+  0%   { text-shadow: 0 0 20px rgba(var(--glow-rgb),1), 0 0 60px rgba(var(--glow-rgb),0.85), 0 0 100px rgba(var(--glow-rgb),0.55); }
+  100% { text-shadow: 0 0 36px rgba(var(--glow-rgb),1), 0 0 100px rgba(var(--glow-rgb),1), 0 0 180px rgba(var(--glow-rgb),0.8); }
+}
+#kw-flash-overlay > #kw-flash-label { order: 0; margin: 0 0 16px; }
+#kw-flash-overlay > #kw-flash-number { order: 1; }
+#kw-flash-overlay > #kw-flash-tags { order: 2; }
+#kw-flash-tags { margin-top: 18px; padding: 0 16px; text-align: center; opacity: 0; }
+#kw-flash-tags.pop { animation: kwTagPop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) forwards, kwTagGlow 0.9s ease-in-out 0.7s infinite alternate; }
+@keyframes kwTagPop  { 0% { opacity: 0; transform: scale(0.35); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes kwTagGlow { 0% { filter: brightness(1); } 100% { filter: brightness(1.4) drop-shadow(0 0 10px rgba(255,255,255,0.55)); } }
+/* the two taglines of a lot (Shalimar, never below 25 px): the same look on the draw flash and in the result card */
+.kw-tag { font-family: 'Shalimar', cursive; font-size: clamp(30px, 8vw, 40px); line-height: 1.25; text-align: center; max-width: 100%; overflow-wrap: anywhere; font-style: normal; }
+.kw-tag--en { color: #f5f0e8; text-shadow: 0 0 6px rgba(255,245,220,0.9), 0 0 22px rgba(255,248,140,0.55); }
+.kw-tag--vn { color: #c58cff; text-shadow: 0 0 6px rgba(197,140,255,0.95), 0 0 24px rgba(160,90,255,0.65); }
+/* the verse of a lot */
+.kw-verse { width: 100%; margin: 0 0 12px; padding: 14px 16px 18px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; box-sizing: border-box; }
+.kw-flags { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+.kw-flag { min-width: 56px; padding: 6px 10px; display: inline-flex; align-items: center; justify-content: center; }
+.kw-flag img { width: 30px; height: 22px; object-fit: contain; display: block; }
+.kw-verse-text { white-space: pre-line; text-align: center; color: #f5f0e8; font-size: 17px; line-height: 1.8; font-style: normal; }
+.kw-verse-text.is-zh { font-size: 22px; line-height: 2; letter-spacing: 0.08em; }
+#kw-flash-label {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: rgba(255,245,220,0.6);
+  margin-top: 16px;
+  text-transform: uppercase;
+}
+
+</style>
+</head>
+<body>
+
+
+<!-- Delete confirmation (history) — neutral buttons, tap outside = cancel -->
+<div id="hist-confirm" class="sp-pop">
+  <div class="sp-pop-card light-box" style="text-align:center;">
+    <div class="sp-pop-text" id="hist-confirm-text" style="margin-bottom:20px;"></div>
+    <div style="display:flex; gap:12px; justify-content:center;">
+      <button class="sp-btn" type="button" onclick="histConfirmClose()" style="padding:12px 22px;">Cancel</button>
+      <button class="sp-btn" type="button" onclick="histConfirmYes()" style="padding:12px 22px;">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile pic corner -->
+<div id="profile-corner" onclick="toggleLogoutPopup()">
+  <img id="profile-corner-img" src="" alt="">
+  <div id="profile-corner-code"></div>
+</div>
+<div id="logout-popup">
+  <button class="btn-blue" onclick="showProfilePicUploader()">👤 Change profile pic</button>
+  <button class="btn-blue" onclick="useDefaultProfilePic()">👤 Use default profile pic</button>
+  <button onclick="doLogout()">⟵ Log out</button>
+</div>
+
+<!-- Profile Pic Uploader Modal -->
+<div id="profile-pic-modal" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,40,0.92); flex-direction:column; align-items:center; justify-content:center; padding:24px;">
+  <div style="background:#000073; border:1px solid rgba(0,191,255,0.3); border-radius:16px; padding:24px; width:100%; max-width:380px; display:flex; flex-direction:column; align-items:center; gap:16px;">
+    <div style="font-family:'Cinzel',serif; font-size:14px; color:var(--sky,#00BFFF); letter-spacing:0.12em;">Change Profile Pic</div>
+    <div class="sp-hint sp-warn" style="margin:0;">Replacing this photo permanently deletes it. There's no profile album like Facebook.</div>
+    <div id="ppu-step1" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:12px;">
+      <label style="width:100%; padding:14px; background:rgba(0,191,255,0.1); border:1px dashed rgba(0,191,255,0.4); border-radius:10px; text-align:center; cursor:pointer; font-family:'Crimson Pro',serif; font-size:14px; color:#00BFFF;">
+        📁 Pick a photo
+        <input type="file" accept="image/*" id="ppu-file-input" style="display:none;" onchange="ppuFileChosen(this)">
+      </label>
+    </div>
+    <div id="ppu-step2" style="display:none; width:100%; flex-direction:column; align-items:center; gap:12px;">
+      <div class="sp-hint" style="margin:0;">Drag to reposition · Pinch or scroll to zoom</div>
+      <div class="sp-hint" style="margin:-6px 0 0;">Tap the circle to pick a different photo</div>
+      <div id="ppu-crop-wrap" style="position:relative; width:260px; height:260px; border-radius:50%; overflow:hidden; border:3px solid rgba(204,255,0,0.8); cursor:grab; touch-action:none; flex-shrink:0;" ondblclick="document.getElementById('ppu-file-input').click()">
+        <img id="ppu-img" style="position:absolute; transform-origin:top left;" draggable="false">
+      </div>
+      <div style="display:flex; gap:10px; width:100%;">
+        <button data-tip="zoom-out" onclick="ppuZoom(-0.1)" style="flex:1; padding:10px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); color:white; border-radius:8px; font-size:18px; cursor:pointer;">−</button>
+        <button data-tip="zoom-in" onclick="ppuZoom(0.1)" style="flex:1; padding:10px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); color:white; border-radius:8px; font-size:18px; cursor:pointer;">+</button>
+      </div>
+      <button id="ppu-fit-btn" onclick="ppuFitObject()" style="width:100%; padding:10px; background:rgba(204,255,0,0.12); border:1px solid rgba(204,255,0,0.5); color:#ccff00; border-radius:8px; font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.1em; cursor:pointer;">⊡ Fit object inside circle</button>
+      <button onclick="ppuUpload()" id="ppu-upload-btn" style="width:100%; padding:14px; background:#00BFFF; color:#000073; font-family:'Cinzel',serif; font-size:13px; font-weight:700; border:none; border-radius:10px; cursor:pointer; letter-spacing:0.1em;">Save & Upload</button>
+      <div id="ppu-status" style="font-family:'Crimson Pro',serif; font-size:13px; color:rgba(255,255,255,0.7); font-style:normal; text-align:center; min-height:20px;"></div>
+    </div>
+    <button onclick="closePpuModal()" style="background:none; border:none; color:rgba(255,255,255,0.4); font-family:'Cinzel',serif; font-size:11px; cursor:pointer; letter-spacing:0.1em;">✕ Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     LOGIN SCREEN
+     ═══════════════════════════════════════════════ -->
+<div id="screen-gyo-login" class="screen active" data-screen-name="Login">
+  <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+  <div class="card" onclick="startGoogleLogin()" style="max-width:320px;width:100%;justify-content:center;gap:12px;cursor:pointer;">
+    <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+    <span style="font-family:'Cinzel',serif;font-size:14px;color:white;">Sign in with Google</span>
+  </div>
+  <div id="login-error-gyo" class="sp-status" style="margin-top:16px;display:none;max-width:320px;text-align:center;"></div>
+  <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
+</div>
+
+<!-- VERIFYING SCREEN -->
+<div id="screen-gyo-verify" class="screen" style="justify-content:center;gap:20px;" data-screen-name="Verifying">
+  <img src="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" class="sp-loading-img" style="width:80px;height:auto;object-fit:contain;">
+  <div class="sp-loading">Loading…</div>
+</div>
+
+<!-- GYO SPLASH SCREEN -->
+<div id="screen-B2-2-2-splash" class="screen" style="padding:0; position:relative; overflow:hidden;" data-screen-name="GYO">
+  <div id="gyo-splash-bg" class="sp-splash-bg" style="position:absolute; inset:0; z-index:0;"></div>
+  <div style="position:absolute; inset:0; background: rgba(0,0,50,0.45); z-index:1;"></div>
+  <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100dvh; padding: 40px 20px; text-align:center;" onclick="gyoEnter()">
+    <div class="brand brand--lg" style="margin-bottom:30px;">
+      <div class="brand-title">觀音靈簽</div>
+      <img class="brand-logo" src="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" alt="GYO">
+      <div class="brand-sub">Divination (i) Tsutsuji</div>
+    </div>
+    <div class="sp-hint" style="margin-bottom:40px">Tap anywhere to enter</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     GYO HOME MENU SCREEN
+     ═══════════════════════════════════════════════ -->
+<div id="screen-gyo-menu" class="screen sp-has-bg" data-screen-name="GYO Main Menu">
+  <div class="sp-page-bg"></div>
+  <div class="sp-page-bg-dim"></div>
+  <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+
+  <div class="sp-blocks">
+  <div class="cards" style="max-width:420px;">
+    <!-- Draw Lots -->
+    <div class="card card-tool" onclick="goTo('screen-B2-2-2-T2')">
+      <div class="card-icon" style="font-size:32px;">🔮</div>
+      <div class="card-text">
+        <div class="card-title">Draw Lots</div>
+        <div class="card-desc">Ask a question · Draw your lot</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+
+    <!-- Previously Drawn Lots -->
+    <div class="card card-screen" onclick="goTo('screen-gyo-history')">
+      <div class="card-icon" style="font-size:32px;">🗂️</div>
+      <div class="card-text">
+        <div class="card-title">Previously Drawn Lots</div>
+        <div class="card-desc">Your last 50 draws · Local only</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+
+    <!-- Lots Directory -->
+    <div class="card card-ext" onclick="goTo('screen-gyo-directory')">
+      <div class="card-icon" style="font-size:32px;">📖</div>
+      <div class="card-text">
+        <div class="card-title">Lots Directory</div>
+        <div class="card-desc">Browse all 100 Guanyin lots</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PREVIOUSLY DRAWN LOTS — HISTORY SCREEN
+     ═══════════════════════════════════════════════ -->
+<div id="screen-gyo-history" class="screen sp-has-bg" data-screen-name="Previously Drawn Lots">
+  <div class="sp-page-bg"></div>
+  <div class="sp-page-bg-dim"></div>
+  <div class="inner-header" style="max-width:420px; width:100%;">
+    <button class="back-btn" onclick="goTo('screen-gyo-menu')">‹<span class="back-btn-label"></span></button>
+  </div>
+  <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+
+  <div class="sp-blocks">
+  <p class="hist-privacy-note">Your last 50 draws are saved ONLY on this device, locked to your account (encrypted): nobody else who signs in here can read them. If you clear the browser data, they will be gone.</p>
+
+  <div id="hist-slots-container" style="width:100%; max-width:420px;">
+    <!-- slots rendered by JS -->
+  </div>
+  </div>
+
+  <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     LOTS DIRECTORY SCREEN (embedded)
+     ═══════════════════════════════════════════════ -->
+<div id="screen-gyo-directory" class="screen sp-has-bg sp-edge-free" style="padding:0;" data-screen-name="Lots Directory">
+  <div class="sp-page-bg"></div>
+  <div class="sp-page-bg-dim"></div>
+  <div style="width:100%; display:flex; align-items:center; gap:12px; padding:16px 16px 12px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(0,0,60,0.95); position:sticky; top:0; z-index:10; box-sizing:border-box;">
+    <button class="back-btn" onclick="goTo('screen-gyo-menu')" style="font-size:26px; background:none; border:none; color:#00BFFF; cursor:pointer; padding:0 6px 0 0; line-height:1; flex-shrink:0;">‹<span class="back-btn-label"></span></button>
+  </div>
+  <iframe id="gyo-dir-iframe" src="https://spgo5.github.io/Go5.GYO.Directory/" title="Lots Directory" allowfullscreen></iframe>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     DRAW + RESULT SCREENS
+     ═══════════════════════════════════════════════ -->
+<div id="screen-B2-2-2-T2" class="screen sp-has-bg" data-screen-name="Draw Lots">
+  <div class="sp-page-bg"></div>
+  <div class="sp-page-bg-dim"></div>
+  <div class="inner-header" style="max-width:420px; width:100%;">
+    <button class="back-btn" onclick="goTo('screen-gyo-menu')">‹<span class="back-btn-label"></span></button>
+  </div>
+
+  <div id="kw-main-view" style="display:flex; flex-direction:column; align-items:center; width:100%;">
+    <div class="sp-header" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+
+    <div class="sp-blocks">
+
+    <div style="width:100%; max-width:420px;">
+      <label style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.35); display:block; margin-bottom:8px;">Type your question here:</label>
+      <div class="kw-qbox">
+              <textarea id="kw-question" rows="3" placeholder="What would you like to ask Her Holy's Wisdom?" style="width:100%; border-radius:10px; border:1px solid rgba(0,191,255,0.3); background:rgba(0,0,0,0.35); color:white; font-size:16px; font-family:'Crimson Pro',serif; padding:12px 14px 40px; outline:none; resize:none; line-height:1.5; min-height:96px; overflow:hidden;" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'; kwSavePendingQuestion();"></textarea>
+        <div class="kw-qicons">
+          <button type="button" class="sp-tappable kw-qicon" id="kw-lastask-btn" aria-label="Last question asked" onclick="kwLastAsk()">↶</button>
+          <button type="button" class="sp-tappable kw-qicon" id="kw-clearq-btn" aria-label="Clear the question" onclick="kwClearQuestion()">✕</button>
+        </div>
+      </div>
+      <div id="gyo-rng" class="kw-rng"></div>
+    </div>
+
+    <div class="kw-stage">
+      <p style="font-size:14px; color:rgba(255,245,220,0.75); text-align:center; margin-bottom:18px; line-height:1.6;">Focus your mind on your question</p>
+      <button class="sp-btn sp-btn--main kw-btn" id="kw-btn" onclick="kwDraw()">Draw Lots</button>
+      <div class="kw-fate sp-status" id="kw-fate" style="margin-top:20px; min-height:22px;"></div>
+      <div class="kw-status sp-status" id="kw-status"></div>
+      <div class="kw-number" id="kw-number" style="display:none;" style="margin-top:8px; color:#ccff00; font-family:'Cormorant Garamond',serif; font-weight:700; font-size:128px; line-height:1; text-shadow:0 0 8px rgba(204,255,0,0.95), 0 0 30px rgba(204,255,0,0.6), 0 0 60px rgba(204,255,0,0.3);">—</div>
+      <button id="kw-print-btn" class="sp-btn sp-btn--std" onclick="kwShowResult()" style="display:none; margin-top:20px;">Print the Result</button>
+    </div>
+
+    <!-- Unreachable popup moved to fixed modal outside screen -->
+
+    </div>
+  </div>
+
+  <!-- RESULT VIEW -->
+  <div id="kw-result-view" style="display:none; flex-direction:column; align-items:center; width:100%; position:relative; min-height:80dvh;">
+    <div style="position:fixed; inset:0; z-index:-1; background-image:url('https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png'); background-size:cover; background-position:center;"></div>
+    <div style="position:fixed; inset:0; z-index:-1; background:rgba(0,0,40,0.6);"></div>
+    <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; padding:28px 24px 48px; text-align:center; width:100%; max-width:420px;">
+      <div class="sp-header" data-page="screen-gyo-result" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+      <div id="kw-result-datetime" style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.12em; color:rgba(255,245,220,0.55); margin-bottom:14px;"></div>
+      <div style="position:relative; width:100%; margin-bottom:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:20px 22px 46px; text-align:left;">
+        <div id="kw-result-source" style="position:absolute; right:14px; bottom:10px; font-size:24px; line-height:1;"></div>
+        <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,245,220,0.5); margin-bottom:12px;">The answer to your question:</div>
+        <div id="kw-result-question" class="oracle-text sp-hand" style="font-size:28px; margin-bottom:14px;"></div>
+        <div style="font-family:'Cinzel',serif; font-size:12px; color:rgba(255,245,220,0.5); margin-bottom:6px;">is:</div>
+        <div id="kw-result-lot-label" style="font-family:'Cormorant Garamond',serif; font-weight:300; color:#c8a96e; line-height:1.2;">
+          <span style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; color:#c8a96e;">Lot</span><span style="display:inline-block; width:16px;"></span><span id="kw-result-lot-num" style="font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:700; color:#ccff00; line-height:1; text-shadow:0 0 8px rgba(204,255,0,0.95), 0 0 30px rgba(204,255,0,0.6), 0 0 60px rgba(204,255,0,0.3);"></span>
+        </div>
+        <div id="kw-result-tags" style="display:none; margin-top:12px;"><div class="kw-tag kw-tag--en" id="kw-result-tag-en"></div><div class="kw-tag kw-tag--vn" id="kw-result-tag-vn"></div></div>
+      </div>
+      <div class="kw-res-tools sp-noshot">
+        <span id="kw-img-copy-confirm" class="kw-res-msg">Downloaded!</span>
+        <span id="kw-result-copy-confirm" class="kw-res-msg">Copied!</span>
+        <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy the result as a picture" onclick="kwCopyResultImage()">📷</span>
+        <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy the result as text" onclick="kwCopyResult()">📄</span>
+      </div>
+      <button id="kw-verse-btn" class="sp-btn sp-btn--std sp-noshot" onclick="kwToggleVerse()" style="display:none; width:100%; margin-bottom:12px;"><span id="kw-verse-btn-text">Lot's Verse</span></button>
+      <div id="kw-verse-box" class="kw-verse" style="display:none;">
+        <div class="kw-flags sp-noshot">
+          <button type="button" class="sp-btn sp-choice kw-flag is-on" data-l="en" onclick="kwVerseLang('en')" aria-label="English"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="🇺🇸"></button>
+          <button type="button" class="sp-btn sp-choice kw-flag" data-l="zh" onclick="kwVerseLang('zh')" aria-label="中文"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="🇨🇳"></button>
+          <button type="button" class="sp-btn sp-choice kw-flag" data-l="vn" onclick="kwVerseLang('vn')" aria-label="Tiếng Việt"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fb-1f1f3.svg" alt="🇻🇳"></button>
+        </div>
+        <div id="kw-verse-text" class="kw-verse-text"></div>
+      </div>
+      <a id="kw-lot-link" class="sp-btn sp-btn--std sp-ext sp-noshot" href="#" target="_blank" rel="noopener">
+        <img class="sp-ext-logo" src="https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png" alt="">
+        <span id="kw-lot-link-text">See further details ↗</span>
+      </a>
+      <div id="kw-tier-note" class="sp-hint sp-warn sp-noshot" style="display:none; margin:0 0 12px;">Reserved for subscribed users</div>
+      <div style="width:100%; height:1px; background:rgba(255,255,255,0.15); margin:4px 0 16px;"></div>
+      <button class="sp-btn sp-btn--std sp-noshot" onclick="kwAskAnother()" style="width:100%;">Ask Another Question</button>
+      <div class="sp-noshot" style="font-size:12px; color:#ff6666; text-align:center; margin-bottom:20px; font-style:normal;">Do not ask the same question again.</div>
+    </div>
+  </div>
+
+  <div class="sp-footer" data-stat="visits_gyo" data-count="read"></div>
+</div>
+
+<script src="https://spgo5.github.io/Go5.SHARED/spgo-core.js"></script>
+<script src="https://spgo5.github.io/Go5.SHARED/spgo-extras.js"></script>
+<script>
+// ================================================================
+// 🔮 GYO — Guanyin Oracle Standalone · Divination (i) Tsutsuji
+// ================================================================
+
+// ── Screen navigation ──
+// renderScreen: pure DOM switch, does NOT touch browser history.
+// Used both by goTo() (user-initiated nav) and by the popstate handler
+// (system/back-gesture-initiated nav), so screens never get pushed twice.
+function renderScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = 'none';
+  });
+  const el = document.getElementById(screenId);
+  if (el) { el.style.display = 'flex'; el.classList.add('active'); window.scrollTo(0, 0); }
+
+  // Auto-label every back-btn in the new screen with the destination screen name
+  if (el) {
+    el.querySelectorAll('.back-btn').forEach(btn => {
+      const label = btn.querySelector('.back-btn-label');
+      if (!label) return;
+      // Derive destination from the onclick attribute
+      const onclickAttr = btn.getAttribute('onclick') || '';
+      const match = onclickAttr.match(/goTo\(['"]([^'"]+)['"]\)/);
+      if (match) {
+        const destEl = document.getElementById(match[1]);
+        const destName = destEl ? (destEl.dataset.screenName || '') : '';
+        label.textContent = destName;
+      }
+    });
+  }
+
+  if (screenId === 'screen-B2-2-2-T2') resetKwanyin();
+  if (screenId === 'screen-gyo-history') renderHistorySlots();
+}
+
+// goTo: called by every onclick in the app. Switches the screen AND pushes
+// a history entry, so that Android's system back-gesture / browser back
+// button has an in-app state to consume instead of exiting the app.
+function goTo(screenId, _fromPopState) {
+  renderScreen(screenId);
+  if (!_fromPopState) {
+    try { history.pushState({ spgoScreen: screenId }, '', location.pathname + location.hash); }
+    catch(e) {}
+  }
+}
+
+// Handle back-gesture / back-button: move within the app instead of leaving it.
+window.addEventListener('popstate', function(e) {
+  if (e.state && e.state.spgoGuard) return;
+  const screenId = (e.state && e.state.spgoScreen) || 'screen-gyo-menu';
+  goTo(screenId, true);
+});
+
+// Ensure the very first screen has a history entry to land back on,
+// so the first back-gesture doesn't immediately exit past the app root.
+// Back-button floor (shared system, spgo-extras.js): launched on its own -> this home is the last back destination; launched inside SPGo -> back may leave
+if (!(window.SPGo && SPGo.homeGuard && SPGo.homeGuard({ home: 'screen-gyo-menu' }))) {
+  try { history.replaceState({ spgoScreen: 'screen-gyo-menu' }, '', location.pathname + location.hash); } catch(e) {}
+}
+
+// ── JSONP helper ──
+function gasJsonp(params, onSuccess, onError, timeoutMs) {
+  const cbName = 'gasCB_' + Date.now() + '_' + Math.floor(Math.random()*9999);
+  const script = document.createElement('script');
+  const timer = setTimeout(() => { cleanup(); if (onError) onError('Timeout'); }, timeoutMs || 15000);
+  function cleanup() { clearTimeout(timer); delete window[cbName]; if (script.parentNode) script.parentNode.removeChild(script); }
+  window[cbName] = function(data) { cleanup(); onSuccess(data); };
+  script.onerror = function() { cleanup(); if (onError) onError('Script load failed'); };
+  document.head.appendChild(script);
+  script.src = GAS_URL + '?' + params + '&callback=' + cbName;
+}
+
+// ── Login error display ──
+function showLoginError(msg) {
+  const el = document.getElementById('login-error-gyo');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+  goTo('screen-gyo-login');
+}
+
+// ── Verifying screen ──
+function showVerifying() { goTo('screen-gyo-verify'); }
+
+// ── Start Google login ──
+function startGoogleLogin() {
+  const el = document.getElementById('login-error-gyo');
+  if (el) el.style.display = 'none';
+  const redirectUri = window.location.origin + '/Go5.GYO/index.html';
+  const params = new URLSearchParams({
+    client_id: GOOGLE_CLIENT_ID,
+    redirect_uri: redirectUri,
+    response_type: 'token',
+    scope: 'email profile',
+    prompt: 'select_account'
+  });
+  window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString();
+}
+
+// ── Validate token with Google then GAS ──
+async function validateWithToken(token) {
+  showVerifying();
+  try {
+    const resp = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    if (!resp.ok) { showLoginError('Google userinfo failed: ' + resp.status); return; }
+    const info = await resp.json();
+    const email = info.email;
+    if (!email) { showLoginError('Could not get your email. Please try again.'); return; }
+
+    gasJsonp('action=validateEmail&email=' + encodeURIComponent(email), function(data) {
+      if (data.valid) {
+        currentUser = data.idCode || email;
+        currentUserName = data.name || data.idCode || email;
+        currentFsSubscriber = data.fsSubscriber === true;
+        currentHasPortal = data.hasPortal === true;
+        currentHasBara = data.hasBara === true;
+        currentTier = data.tier || 0;
+        isGuest = false;
+        try {
+          localStorage.setItem('go_saved_user', JSON.stringify({
+            user: currentUser, name: currentUserName,
+            fs: currentFsSubscriber, portal: currentHasPortal,
+            hasBara: currentHasBara, tier: currentTier,
+            email: email, savedAt: Date.now()
+          }));
+        } catch(e) {}
+        setHomeState();
+        updateProfileCorner();
+        histUnlock();
+      } else {
+        showLoginError('Your account (' + email + ') is not registered.');
+      }
+    }, function(err) {
+      showLoginError('Backend (Apps Script) connection failed: ' + err);
+    });
+  } catch(e) {
+    showLoginError('Google userinfo request threw: ' + e.message);
+  }
+}
+
+// ── Check OAuth token or saved session on load ──
+function checkOAuthReturn() {
+  const hash = window.location.hash;
+  if (hash && hash.includes('access_token')) {
+    const params = new URLSearchParams(hash.substring(1));
+    const token = params.get('access_token');
+    if (token) {
+      history.replaceState({}, '', window.location.pathname);
+      validateWithToken(token);
+      return;
+    }
+  }
+  try {
+    const saved = localStorage.getItem('go_saved_user');
+    if (saved) {
+      const s = JSON.parse(saved);
+      const age = Date.now() - (s.savedAt || 0);
+      if (age < 30 * 24 * 3600 * 1000 && s.user && s.email) {
+        currentUser = s.user;
+        currentUserName = s.name || s.user;
+        currentFsSubscriber = !!s.fs;
+        currentHasPortal = !!s.portal;
+        currentHasBara = !!s.hasBara;
+        currentTier = s.tier || 0;
+        isGuest = false;
+        setHomeState();
+        updateProfileCorner();
+        histUnlock();
+        return;
+      } else {
+        localStorage.removeItem('go_saved_user');
+      }
+    }
+  } catch(e) {}
+  goTo('screen-gyo-login');
+}
+
+// ── Set home state: show splash then menu ──
+function setHomeState() {
+  goTo('screen-B2-2-2-splash');
+  applyTierGating();
+}
+
+// ── Logout ──
+function toggleLogoutPopup() {
+  const popup = document.getElementById('logout-popup');
+  if (!popup) return;
+  popup.style.display = popup.style.display === 'flex' ? 'none' : 'flex';
+}
+
+function doLogout() {
+  try { localStorage.removeItem('go_saved_user'); } catch(e) {}
+  const popup = document.getElementById('logout-popup');
+  if (popup) popup.style.display = 'none';
+  currentUser = null; currentUserName = 'Guest';
+  currentFsSubscriber = false; currentHasPortal = false;
+  currentHasBara = false; currentTier = 0; isGuest = false;
+  histLock();
+  updateProfileCorner();
+  goTo('screen-gyo-login');
+}
+
+// ── Tier gating ──
+function applyTierGating() {
+  const linkEl = document.getElementById('kw-lot-link');
+  const noteEl = document.getElementById('kw-tier-note');
+  const canSeeLink = !isGuest && (currentTier === 1 || currentTier === 2);
+  if (linkEl) { linkEl.style.pointerEvents = canSeeLink ? 'auto' : 'none'; linkEl.style.opacity = canSeeLink ? '1' : '0.3'; }
+  const vEl = document.getElementById('kw-verse-btn');
+  if (vEl) { vEl.style.pointerEvents = canSeeLink ? 'auto' : 'none'; vEl.style.opacity = canSeeLink ? '1' : '0.3'; }
+  if (noteEl) noteEl.style.display = canSeeLink ? 'none' : 'block';
+}
+
+function applyFsSubscriberGating() {}
+function guestLogin() {}
+function showIdInput() {}
+function loginWithId() {}
+function handleGoogleLogin() {}
+function initGoogleAuth() {}
+function getTimeGreeting() { const h = new Date().getHours(); return h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night'; }
+
+// ── GYO navigation ──
+function gyoEnter() { goTo('screen-gyo-menu'); }
+
+// ================================================================
+// LOCAL HISTORY — max 50 draws, FIFO, localStorage
+// ================================================================
+const HIST_KEY_LEGACY = 'gyo_draw_history';       // the old, readable-by-anyone storage (moved into the protected one, see histLegacy)
+const HIST_MAX = 50;
+
+// ── PROTECTED STORAGE ──────────────────────────────────────────────────────────────────────────────
+// Past draws (and the "last question") are kept ENCRYPTED (AES-256-GCM) on this device, in a slot named after the signed-in person.
+// The key is NOT kept on the device: it is asked from the Apps Script (action histKey) every time a registered person signs in,
+// so someone else signing in on the same phone gets a different key and cannot read your draws. Guests keep nothing.
+let histKeyObj = null, histState = 'locked', histWho = '', histCache = [], histQ = '', histQueue = [], histWriting = Promise.resolve();
+// states: locked (nobody signed in / guest) · loading · ready · failed
+function b64e(buf) { let s = ''; new Uint8Array(buf).forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s); }
+function b64d(t) { const s = atob(t), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+async function histHash(t) { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('').slice(0, 24); }
+function histEmail() { try { const s = JSON.parse(localStorage.getItem('go_saved_user') || 'null'); return (s && s.email) ? String(s.email).trim().toLowerCase() : ''; } catch (e) { return ''; } }
+function histSlot() { return 'gyo_hist_enc_' + histWho; }
+
+function histLock() {                       // sign-out / guest: forget the key and everything decrypted
+  histKeyObj = null; histState = 'locked'; histWho = ''; histCache = []; histQ = ''; histQueue = [];
+  const q = document.getElementById('kw-question'); if (q) q.value = '';
+  try { localStorage.removeItem(PENDING_Q_KEY); } catch (e) {}
+  if (typeof renderHistorySlots === 'function') renderHistorySlots();
+}
+async function histReadEnc() {
+  const raw = localStorage.getItem(histSlot()); if (!raw) return { d: [], q: '' };
+  const o = JSON.parse(raw);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(o.iv) }, histKeyObj, b64d(o.ct));       // throws if the key is wrong
+  const v = JSON.parse(new TextDecoder().decode(pt)); return { d: Array.isArray(v.d) ? v.d : [], q: String(v.q || '') };
+}
+function histWriteEnc() {                    // one write after the other, never two at once
+  histWriting = histWriting.then(async function () {
+    if (histState !== 'ready' || !histKeyObj) return;
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, histKeyObj, new TextEncoder().encode(JSON.stringify({ d: histCache, q: histQ })));
+    try { localStorage.setItem(histSlot(), JSON.stringify({ v: 1, iv: b64e(iv), ct: b64e(ct) })); } catch (e) {}
+  }).catch(function () {});
+  return histWriting;
+}
+async function histUnlock(force) {
+  const email = histEmail();
+  if (!email || isGuest) { histLock(); return; }
+  const who = await histHash(email);
+  if (!force && histState === 'ready' && histWho === who) return;
+  if (histState === 'loading') return;
+  histState = 'loading'; histWho = who; renderHistorySlots();
+  try {
+    const key = await new Promise(function (ok, bad) {
+      gasJsonp('action=histKey&email=' + encodeURIComponent(email), function (d) { (d && d.key) ? ok(d.key) : bad((d && d.error) || 'no key'); }, function (e) { bad(e || 'connection'); }, 20000);
+    });
+    histKeyObj = await crypto.subtle.importKey('raw', b64d(key), 'AES-GCM', false, ['encrypt', 'decrypt']);
+    const got = await histReadEnc();
+    histCache = got.d; histQ = got.q; histState = 'ready';
+    if (histQueue.length) { histCache = histQueue.concat(histCache).slice(0, HIST_MAX); histQueue = []; }
+    try { localStorage.removeItem(PENDING_Q_KEY); } catch (e) {}               // the old readable copy of the last question
+    await histLegacy();
+    await histWriteEnc();
+  } catch (e) { histKeyObj = null; histState = 'failed'; }
+  renderHistorySlots(); kwUpdateLastAskBtn();
+}
+// draws saved by the OLD version are readable by anyone on this device: ask once whose they are, then lock them away (or delete them)
+async function histLegacy() {
+  let old = []; try { old = JSON.parse(localStorage.getItem(HIST_KEY_LEGACY) || '[]'); } catch (e) {}
+  if (!Array.isArray(old) || !old.length) { try { localStorage.removeItem(HIST_KEY_LEGACY); } catch (e) {} return; }
+  if (confirm(old.length + ' draw(s) saved on this device BEFORE this update are not protected.\n\nAre they YOURS?\nOK = move them into your protected history.\nCancel = they are not mine.')) {
+    histCache = histCache.concat(old).slice(0, HIST_MAX);
+    try { localStorage.removeItem(HIST_KEY_LEGACY); } catch (e) {}
+  } else if (confirm('Delete those ' + old.length + ' unprotected draw(s) from this device for good?\n\nOK = delete them.   Cancel = keep them for now (asked again at the next sign-in).')) {
+    try { localStorage.removeItem(HIST_KEY_LEGACY); } catch (e) {}
+  }
+}
+function histLoad() { return histState === 'ready' ? histCache : []; }
+function histSave(arr) { histCache = arr; histWriteEnc(); }
+
+function histPush(entry) {
+  // entry: { lot, question, datetime, source }
+  // A draw whose question is just "Test" (any capitals / spaces) is a test: it is NOT saved
+  if (/^\s*test\s*$/i.test(String(entry.question || ''))) return;
+  if (isGuest || !histEmail()) return;                       // guests keep nothing
+  if (histState !== 'ready') { histQueue.unshift(entry); histUnlock(); return; }   // saved the moment the history is unlocked
+  let arr = histLoad().slice();
+  arr.unshift(entry); // newest first
+  if (arr.length > HIST_MAX) arr = arr.slice(0, HIST_MAX);
+  histSave(arr);
+}
+
+// ── Delete: always asks first (one draw, or all the selected ones) ──
+let histSelMode = false, histSel = new Set(), histPendingDel = [];
+function histDelete(idx) { histAskDelete([idx]); }
+function histAskDelete(list) {
+  if (!list.length) return;
+  histPendingDel = list.slice();
+  document.getElementById('hist-confirm-text').textContent = list.length === 1 ? 'Delete this draw? It cannot be undone.' : 'Delete these ' + list.length + ' draws? They cannot be undone.';
+  document.getElementById('hist-confirm').style.display = 'flex';
+}
+function histConfirmClose() { document.getElementById('hist-confirm').style.display = 'none'; histPendingDel = []; }
+function histConfirmYes() {
+  const kill = new Set(histPendingDel);
+  const arr = histLoad().filter((e, i) => !kill.has(i));
+  histSave(arr);
+  histConfirmClose();
+  histSel.clear(); histSelMode = false;
+  renderHistorySlots();
+}
+// ── Select several to delete at once ──
+function histToggleSelectMode() { histSelMode = !histSelMode; histSel.clear(); renderHistorySlots(); }
+function histToggleOne(i) { if (histSel.has(i)) histSel.delete(i); else histSel.add(i); renderHistorySlots(); }
+function histSelectAll() { const n = histLoad().length; if (histSel.size === n) histSel.clear(); else { histSel.clear(); for (let i = 0; i < n; i++) histSel.add(i); } renderHistorySlots(); }
+function histDeleteSelected() { histAskDelete(Array.from(histSel)); }
+
+function getQuestionPreview(q) {
+  if (!q) return '(No question entered)';
+  const words = q.trim().split(/\s+/);
+  if (words.length <= 10) return q.trim();
+  return words.slice(0, 10).join(' ') + '…';
+}
+
+function renderHistorySlots() {
+  const container = document.getElementById('hist-slots-container');
+  if (!container) return;
+  const arr = histLoad();
+  let html = '';
+  if (histState !== 'ready') {
+    const msg = histState === 'loading' ? 'Unlocking your saved draws…' : histState === 'failed' ? 'Your saved draws could not be unlocked (no connection?).' : 'Sign in with your account to see your saved draws. Guests keep none.';
+    container.innerHTML = `<div class="hist-slot empty"><div class="hist-slot-empty-label sp-status">${msg}</div>${histState === 'failed' ? '<div style="text-align:center;margin-top:10px;"><span class="sp-tappable" role="button" tabindex="0" onclick="histUnlock(true)">↻ Try again</span></div>' : ''}</div>`;
+    return;
+  }
+  if (histSel.size && histSel.size > arr.length) histSel.clear();
+
+  // toolbar: Select (normal) / Select all · Delete (n) · Done (select mode)
+  if (arr.length) {
+    if (!histSelMode) {
+      html += `<div class="hist-tools"><button type="button" onclick="histToggleSelectMode()">☑ Select</button></div>`;
+    } else {
+      const allOn = histSel.size === arr.length;
+      html += `<div class="hist-tools">
+        <button type="button" onclick="histSelectAll()">${allOn ? '☐ Clear all' : '☑ Select all'}</button>
+        <button type="button" onclick="histDeleteSelected()" ${histSel.size ? '' : 'disabled'}>Delete (${histSel.size}) 🗑️</button>
+        <button type="button" onclick="histToggleSelectMode()">Done</button>
+      </div>`;
+    }
+  }
+
+  arr.forEach((entry, i) => {
+    const isLast = (i === HIST_MAX - 1);
+    const warn = (isLast && arr.length === HIST_MAX)
+      ? `<div class="hist-replace-warn">Next draw will replace this card. use the 📷 icon to save it permanently as a picture.</div>`
+      : '';
+    const qPreview = getQuestionPreview(entry.question);
+    const on = histSelMode && histSel.has(i);
+    html += `${warn}<div class="hist-slot${on ? ' selected' : ''}${histSelMode ? ' selecting' : ''}" id="hist-slot-${i}" ${histSelMode ? `onclick="histToggleOne(${i})"` : ''}>
+        ${histSelMode ? `<span class="hist-check">${on ? '✓' : ''}</span>` : ''}
+        <div class="hist-slot-num">Draw ${i+1} · ${entry.datetime || ''}</div>
+        <div>
+          <span class="hist-slot-lot" style="color:#ccff00; text-shadow:${kwGlowShadow(kwTier(entry.lot).rgb, 0.6)};">${entry.lot}</span>
+          <span class="hist-slot-date">${entry.source || ''}</span>
+        </div>
+        <div class="hist-slot-q">${escHtml(qPreview)}</div>
+        ${histSelMode ? '' : `<div class="hist-slot-icons">
+          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Regenerate this draw" onclick="histRegenerate(${i})">↺</span>
+          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy this draw as a picture" onclick="histCopyImage(${i})">📷</span>
+          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Delete this draw" onclick="histDelete(${i})">🗑️</span>
+        </div>`}
+      </div>`;
+  });
+  if (arr.length < HIST_MAX) {
+    html += `<div class="hist-slot empty"><div class="hist-slot-empty-label sp-status">— ${arr.length ? (HIST_MAX - arr.length) + ' empty slots left' : 'No draws saved yet · ' + HIST_MAX + ' slots'} —</div></div>`;
+  }
+  container.innerHTML = html;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+document.addEventListener('click', function (e) { const c = document.getElementById('hist-confirm'); if (c && e.target === c) histConfirmClose(); });
+
+function histRegenerate(idx) {
+  const arr = histLoad();
+  const entry = arr[idx];
+  if (!entry) return;
+  // goTo calls resetKwanyin which nulls all values - so navigate first
+  goTo('screen-B2-2-2-T2');
+  // Then restore values after reset
+  kwLastNumber = entry.lot;
+  kwLastSource = entry.source;
+  kwResultDateTime = entry.datetime;
+  const qEl = document.getElementById('kw-question');
+  if (qEl) qEl.value = entry.question || '';
+  // Show result without adding duplicate to history
+  kwShowResultNoSave();
+}
+
+function kwShowResultNoSave() {
+  if (!kwLastNumber) return;
+  const mv = document.getElementById('kw-main-view'); if (mv) mv.style.display = 'none';
+  const rv = document.getElementById('kw-result-view'); if (rv) rv.style.display = 'flex';
+  const rawQ = (document.getElementById('kw-question') || {}).value || '';
+  const smartQ = kwSmartCapitalise(rawQ);
+  const qEl = document.getElementById('kw-result-question'); if (qEl) qEl.textContent = smartQ || '(No question entered)';
+  const lotEl = document.getElementById('kw-result-lot-num'); if (lotEl) { lotEl.textContent = kwLastNumber; kwApplyLotGlow(lotEl, kwLastNumber, 1.2); }
+  const dtEl = document.getElementById('kw-result-datetime'); if (dtEl) dtEl.textContent = kwResultDateTime;
+  const LOT_BASE = 'https://sites.google.com/view/divinationitsutsuji/%E8%A7%80%E9%9F%B3%E9%9D%88%E7%B0%BD-guan-yin-fortune-divination-quan-%C3%A2m-linh-thi%C3%AAm/lots/';
+  const linkEl = document.getElementById('kw-lot-link'); if (linkEl) linkEl.href = LOT_BASE + kwLastNumber;
+  const linkTextEl = document.getElementById('kw-lot-link-text'); if (linkTextEl) linkTextEl.textContent = 'See further details ↗';
+  applyTierGating();
+  kwFillLot();
+    const srcEl = document.getElementById('kw-result-source'); if (srcEl) srcEl.textContent = SPGo.random.icon(kwLastSource);
+  window.scrollTo(0, 0);
+}
+
+function histCopyImage(idx) {
+  const arr = histLoad();
+  const entry = arr[idx];
+  if (!entry) return;
+  const prev = document.querySelector('.screen.active');
+  const savedNum = kwLastNumber, savedSrc = kwLastSource, savedDt = kwResultDateTime;
+  const qEl = document.getElementById('kw-question'), savedQ = qEl ? qEl.value : '';
+  renderScreen('screen-B2-2-2-T2');                       // the real result screen (no history entry added) ...
+  kwLastNumber = entry.lot; kwLastSource = entry.source; kwResultDateTime = entry.datetime;
+  if (qEl) qEl.value = entry.question || '';
+  kwShowResultNoSave();
+  kwFetchLot(entry.lot).then(() => setTimeout(() => kwCopyResultImage(() => {              // ... photographed as it is, then everything goes back
+    kwLastNumber = savedNum; kwLastSource = savedSrc; kwResultDateTime = savedDt;
+    if (qEl) qEl.value = savedQ;
+    if (prev) renderScreen(prev.id);
+  }), 500));
+}
+
+// ================================================================
+// PENDING QUESTION MEMORY (unanswered questions only)
+// Separate from the 50-draw history. Cleared on successful draw.
+// ================================================================
+const PENDING_Q_KEY = 'gyo_pending_question';
+
+function kwLoadPendingQuestion() { return histState === 'ready' ? histQ : ''; }      // kept only inside the protected history
+
+function kwSavePendingQuestion() {
+  const qEl = document.getElementById('kw-question');
+  if (!qEl) return;
+  const val = qEl.value;
+  // Only save non-empty text so deleting the field text does not wipe the memory
+  if (val.trim() && histState === 'ready') { histQ = val; histWriteEnc(); }
+  kwUpdateLastAskBtn();
+}
+
+function kwClearPendingStorage() {
+  histQ = ''; if (histState === 'ready') histWriteEnc();
+  kwUpdateLastAskBtn();
+}
+
+// Updates BOTH question buttons (wrapped in try/catch so it can never crash the page):
+//  - Last Ask: active only when a saved (pending) question exists
+//  - Clear: active only when there is a saved question OR text in the field
+function kwUpdateLastAskBtn() {
+  try {
+    const hasSaved = !!kwLoadPendingQuestion().trim();
+    const qEl = document.getElementById('kw-question');
+    const hasTyped = !!(qEl && qEl.value && qEl.value.trim());
+
+    const lastBtn = document.getElementById('kw-lastask-btn');
+    if (lastBtn) lastBtn.classList.toggle('is-off', !hasSaved);
+
+    const clearBtn = document.getElementById('kw-clearq-btn');
+    if (clearBtn) clearBtn.classList.toggle('is-off', !(hasSaved || hasTyped));
+  } catch (e) {}
+}
+
+function kwResizeQuestionBox() {
+  const qEl = document.getElementById('kw-question');
+  if (!qEl) return;
+  qEl.style.height = 'auto';
+  qEl.style.height = qEl.scrollHeight + 'px';
+}
+
+function kwLastAsk() {
+  const saved = kwLoadPendingQuestion();
+  if (!saved.trim()) return;
+  const qEl = document.getElementById('kw-question');
+  if (!qEl) return;
+  qEl.value = saved;
+  kwResizeQuestionBox();
+  kwUpdateLastAskBtn();
+  qEl.focus();
+}
+
+function kwClearQuestion() {
+  const qEl = document.getElementById('kw-question');
+  if (qEl) { qEl.value = ''; kwResizeQuestionBox(); }
+  kwClearPendingStorage(); // also refreshes both buttons
+}
+
+// ================================================================
+// GYO — Kwanyin Oracle Logic
+// ================================================================
+kwLastNumber = null;
+kwLastSource = null;
+kwResultDateTime = '';
+kwIsDrawing = false;
+
+function resetKwanyin() {
+  kwLastNumber = null; kwLastSource = null; kwResultDateTime = '';
+  const numEl = document.getElementById('kw-number'); if (numEl) numEl.textContent = '—';
+  const fateEl = document.getElementById('kw-fate'); if (fateEl) fateEl.textContent = '';
+  const statusEl = document.getElementById('kw-status'); if (statusEl) statusEl.textContent = '';
+  const qEl = document.getElementById('kw-question'); if (qEl) qEl.value = '';
+  const printBtn = document.getElementById('kw-print-btn'); if (printBtn) printBtn.style.display = 'none';
+  const btn = document.getElementById('kw-btn'); if (btn) { btn.disabled = false; btn.textContent = 'Draw Lots'; }
+  kwIsDrawing = false;
+  const mv = document.getElementById('kw-main-view'); if (mv) mv.style.display = 'flex';
+  const rv = document.getElementById('kw-result-view'); if (rv) rv.style.display = 'none';
+  kwUpdateLastAskBtn();
+}
+
+// ── Lot tiers (same sets & shades as the Lots Directory) ──
+const GYO_UPPER  = new Set([1,4,8,11,12,18,21,42,43,45,47,51,67,73,78,80,81,86,89,90,92,96]);
+const GYO_LOWER  = new Set([2,3,7,24,38,39,54,60,64,65,66,70,74,84,94,98,99,100]);
+function kwTier(n) {
+  n = Number(n);
+  if (GYO_UPPER.has(n)) return { name: 'upper',  hex: '#E0B0FF', rgb: '224,176,255' };
+  if (GYO_LOWER.has(n)) return { name: 'lower',  hex: '#FF3131', rgb: '255,49,49' };
+  return                       { name: 'middle', hex: '#00BFFF', rgb: '0,191,255' };
+}
+// Strong (near-opaque) layered glow. k scales blur radii to the text size.
+function kwGlowShadow(rgb, k) {
+  k = k || 1;
+  return '0 0 ' + (6*k) + 'px rgba(' + rgb + ',1), '
+       + '0 0 ' + (16*k) + 'px rgba(' + rgb + ',1), '
+       + '0 0 ' + (34*k) + 'px rgba(' + rgb + ',0.9), '
+       + '0 0 ' + (64*k) + 'px rgba(' + rgb + ',0.65)';
+}
+function kwApplyLotGlow(el, n, k) {
+  if (!el) return;
+  const t = kwTier(n);
+  el.style.color = '#ccff00';
+  el.style.textShadow = kwGlowShadow(t.rgb, k);
+}
+
+// ── Randomness: everything (method picker, ANU counting, notices, wording) is the shared SPGo.random (Go5.SHARED/spgo-extras.js, texts in Go5.SHARED/randomness.txt) ──
+
+// ── THE CONTENT OF A LOT (Google Sheet, via GAS action gyoLot): two taglines for everybody, the verse (Chinese / Han-Viet / English) for Tier 1 and 2 ──
+const kwLotCache = {};
+let kwVerseLangNow = 'en';
+function kwFetchLot(n) {
+  return new Promise(function (resolve) {
+    if (kwLotCache[n]) { resolve(kwLotCache[n]); return; }
+    gasJsonp('action=gyoLot&n=' + encodeURIComponent(n) + '&email=' + encodeURIComponent(histEmail()), function (d) {
+      if (d && !d.error && !d.none) { kwLotCache[n] = d; resolve(d); } else resolve(null);
+    }, function () { resolve(null); }, 12000);
+  });
+}
+function kwFillLot() {
+  const n = kwLastNumber;
+  const box = document.getElementById('kw-result-tags'), vb = document.getElementById('kw-verse-btn'), vbox = document.getElementById('kw-verse-box');
+  if (box) box.style.display = 'none'; if (vb) vb.style.display = 'none'; if (vbox) vbox.style.display = 'none';
+  const t = document.getElementById('kw-verse-btn-text'); if (t) t.textContent = 'Lot ' + n + "'s Verse";
+  return kwFetchLot(n).then(function (d) {
+    if (!d || n !== kwLastNumber) return;
+    const en = document.getElementById('kw-result-tag-en'), vn = document.getElementById('kw-result-tag-vn');
+    if (en) en.textContent = d.tagEn || ''; if (vn) vn.textContent = d.tagVn || '';
+    if (box && (d.tagEn || d.tagVn)) box.style.display = 'block';
+    if (vb) vb.style.display = 'flex';
+    kwVerseLangNow = 'en';
+  });
+}
+function kwToggleVerse() {
+  const box = document.getElementById('kw-verse-box'); if (!box) return;
+  if (box.style.display === 'block') { box.style.display = 'none'; return; }
+  kwVerseLang('en'); box.style.display = 'block';
+}
+function kwVerseLang(l) {
+  kwVerseLangNow = l;
+  document.querySelectorAll('#kw-verse-box .kw-flag').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-l') === l); });
+  const d = kwLotCache[kwLastNumber] || {}, el = document.getElementById('kw-verse-text'); if (!el) return;
+  el.classList.toggle('is-zh', l === 'zh');
+  el.textContent = (l === 'zh' ? d.zh : l === 'vn' ? d.vn : d.en) || (d.verse ? '' : 'Reserved for subscribed users');
+}
+
+async function kwDraw() {
+  if (kwIsDrawing) return;
+  kwIsDrawing = true;
+  // Make sure the typed question is saved before anything can fail
+  kwSavePendingQuestion();
+  const btn = document.getElementById('kw-btn');
+  const numEl = document.getElementById('kw-number');
+  const fateEl = document.getElementById('kw-fate');
+  const statusEl = document.getElementById('kw-status');
+  btn.disabled = true; btn.textContent = 'Drawing…';
+  if (fateEl) fateEl.textContent = '';
+  if (statusEl) statusEl.textContent = '';
+  if (numEl) numEl.textContent = '—';
+  let number, sourceUsed;
+  try {
+    try {
+      const r = await SPGo.random.draw(100, 1, { onStatus: function (t) { if (statusEl) statusEl.textContent = t; } });
+      number = r.values[0]; sourceUsed = r.source;
+    } catch (qe) {                                           // cancelled (or nothing usable): back to the start, nothing is lost
+      if (statusEl) statusEl.textContent = '';
+      btn.disabled = false; btn.textContent = 'Draw Lots'; kwIsDrawing = false;
+      if (!(qe && qe.cancelled)) console.warn('[GYO] draw failed:', qe);
+      return;
+    }
+    if (numEl) numEl.classList.add('rolling');
+    const end = Date.now() + 900;
+    await new Promise(resolve => {
+      const tick = () => {
+        if (numEl) numEl.textContent = Math.floor(Math.random() * 100) + 1;
+        if (Date.now() < end) requestAnimationFrame(tick);
+        else { if (numEl) numEl.classList.remove('rolling'); resolve(); }
+      };
+      requestAnimationFrame(tick);
+    });
+    if (numEl) numEl.textContent = number;
+    const lotP = kwFetchLot(number);                          // the lot's content is fetched while the number is shown
+    kwLastNumber = number; kwLastSource = sourceUsed;
+    const now = new Date();
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    kwResultDateTime = months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear()
+      + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0');
+    btn.disabled = false; btn.textContent = 'Draw Lots'; kwIsDrawing = false;
+    // Flash the number fullscreen then auto-show result
+    const overlay = document.getElementById('kw-flash-overlay');
+    const flashNum = document.getElementById('kw-flash-number');
+    const flashLabel = document.getElementById('kw-flash-label');
+    if (overlay && flashNum) {
+      const tagsEl = document.getElementById('kw-flash-tags');
+      if (tagsEl) tagsEl.classList.remove('pop');
+      flashNum.textContent = number;
+      const _ft = kwTier(number);
+      flashNum.style.setProperty('--glow-rgb', _ft.rgb);
+      if (flashLabel) flashLabel.textContent = SPGo.random.fate(sourceUsed) || 'The oracle has spoken';   // ABOVE the number
+      overlay.style.display = 'flex';
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      await wait(1000);                                                   // the number alone
+      const info = await Promise.race([lotP, wait(2500).then(() => null)]);
+      if (info && (info.tagEn || info.tagVn) && tagsEl) {
+        document.getElementById('kw-flash-tag-en').textContent = info.tagEn || '';
+        document.getElementById('kw-flash-tag-vn').textContent = info.tagVn || '';
+        tagsEl.classList.add('pop');                                      // the taglines grow to full size (0.7 s) ...
+        await wait(700 + 1900);                                           // ... and stay glowing on the screen for 1.9 s
+      } else {
+        await wait(1500);
+      }
+      overlay.style.display = 'none';
+      kwShowResult();
+    } else {
+      kwShowResult();
+    }
+  } catch(err) {
+    if (fateEl) fateEl.textContent = 'The oracle is silent';
+    if (statusEl) statusEl.textContent = 'Error: ' + err.message;
+    btn.disabled = false; btn.textContent = 'Draw Lots'; kwIsDrawing = false;
+  }
+}
+
+function kwSmartCapitalise(text) {
+  if (!text) return '';
+  text = text.trim();
+  text = text.charAt(0).toUpperCase() + text.slice(1);
+  if (!/[.!?]$/.test(text)) text += '.';
+  return text.replace(/([.!?]\s+)([a-z])/g, (m, p1, p2) => p1 + p2.toUpperCase());
+}
+
+function kwShowResult() {
+  if (!kwLastNumber) return;
+  const mv = document.getElementById('kw-main-view'); if (mv) mv.style.display = 'none';
+  const rv = document.getElementById('kw-result-view'); if (rv) rv.style.display = 'flex';
+  const rawQ = (document.getElementById('kw-question') || {}).value || '';
+  const smartQ = kwSmartCapitalise(rawQ);
+  const qEl = document.getElementById('kw-result-question'); if (qEl) qEl.textContent = smartQ || '(No question entered)';
+  const lotEl = document.getElementById('kw-result-lot-num'); if (lotEl) { lotEl.textContent = kwLastNumber; kwApplyLotGlow(lotEl, kwLastNumber, 1.2); }
+  const dtEl = document.getElementById('kw-result-datetime'); if (dtEl) dtEl.textContent = kwResultDateTime;
+  const LOT_BASE = 'https://sites.google.com/view/divinationitsutsuji/%E8%A7%80%E9%9F%B3%E9%9D%88%E7%B0%BD-guan-yin-fortune-divination-quan-%C3%A2m-linh-thi%C3%AAm/lots/';
+  const linkEl = document.getElementById('kw-lot-link'); if (linkEl) linkEl.href = LOT_BASE + kwLastNumber;
+  const linkTextEl = document.getElementById('kw-lot-link-text'); if (linkTextEl) linkTextEl.textContent = 'See further details ↗';
+  applyTierGating();
+  kwFillLot();
+    const srcEl = document.getElementById('kw-result-source'); if (srcEl) srcEl.textContent = SPGo.random.icon(kwLastSource);
+  window.scrollTo(0, 0);
+
+  // Save to local history
+  const question = (document.getElementById('kw-question') || {}).value || '';
+  histPush({
+    lot: kwLastNumber,
+    question: question,
+    datetime: kwResultDateTime,
+    source: kwLastSource
+  });
+
+  // Successful answer: the question is no longer pending, so forget it
+  kwClearPendingStorage();
+}
+
+function kwAskAnother() {
+  const rv = document.getElementById('kw-result-view'); if (rv) rv.style.display = 'none';
+  const mv = document.getElementById('kw-main-view'); if (mv) mv.style.display = 'flex';
+  resetKwanyin();
+  window.scrollTo(0, 0);
+}
+
+function kwCopyResult() {
+  if (!kwLastNumber) return;
+  const rawQ = (document.getElementById('kw-question') || {}).value || '';
+  const smartQ = kwSmartCapitalise(rawQ);
+  const text = 'Divination (i) Tsutsuji\n觀音靈簽\n' + kwResultDateTime
+    + '\n\nThe answer to your question:\n"' + (smartQ || '(No question entered)') + '"\nis:\nLot ' + kwLastNumber
+    + ((kwLotCache[kwLastNumber] && kwLotCache[kwLastNumber].tagEn) ? '\n' + kwLotCache[kwLastNumber].tagEn + '\n' + (kwLotCache[kwLastNumber].tagVn || '') : '');
+  navigator.clipboard.writeText(text).then(() => {
+    const el = document.getElementById('kw-result-copy-confirm');
+    if (el) { el.style.opacity = '1'; setTimeout(() => el.style.opacity = '0', 2200); }
+  });
+}
+
+// ── THE SAVED PICTURE = THE RESULT SCREEN ITSELF (shared camera, spgo-extras.js: SPGo.screenshot) ──
+// Nothing of the picture is drawn by hand any more: it is the screen as you see it (background, header, profile, question box, result, footer),
+// minus the operation buttons (class sp-noshot: the camera / copy icons, "See what this Lot says", "Ask Another Question") and the back button.
+window.spShotName = function () { return 'GYO ' + (currentUser || 'Go') + ' Result Card'; };   // the shared camera adds the date and time
+function kwCopyResultImage(onDoneCallback) {
+  if (!kwLastNumber) return;
+  SPGo.screenshot(function () {
+    const imgEl = document.getElementById('kw-img-copy-confirm');
+    if (imgEl) { imgEl.textContent = 'Downloaded!'; imgEl.style.opacity = '1'; setTimeout(() => imgEl.style.opacity = '0', 2500); }
+    if (onDoneCallback) onDoneCallback();
+  });
+}
+
+// ── Init ──
+document.addEventListener('click', function(e) {
+  const popup = document.getElementById('logout-popup');
+  const corner = document.getElementById('profile-corner');
+  if (popup && popup.style.display === 'flex' && corner && !popup.contains(e.target) && !corner.contains(e.target)) {
+    popup.style.display = 'none';
+  }
+});
+
+// Splash image pool: splashes.txt (same folder as this page), one direct image link per line
+SPGo.splash({ list: 'splashes.txt', key: 'gyo_last_splash', splash: 'gyo-splash-bg',
+              fallback: ['https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png'] });
+
+SPGo.footer();   // fills every .sp-footer (visits, credit, logo) from Go5.SHARED/footer.txt
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function() {
+    kwUpdateLastAskBtn();
+    SPGo.random.mount(document.getElementById('gyo-rng'));
+    checkOAuthReturn();
+    gasJsonp('action=ping&stat=visits_gyo', function() {}, function() {});   // counts the visit (the footer only reads the number)
+  });
+} else {
+  kwUpdateLastAskBtn();
+  SPGo.random.mount(document.getElementById('gyo-rng'));
+  checkOAuthReturn();
+  gasJsonp('action=ping&stat=visits_gyo', function() {}, function() {});
+}
+</script>
+
+<!-- Lot number flash overlay -->
+<div id="kw-flash-overlay">
+  <div id="kw-flash-label">Quantum chance has decided</div>
+  <div id="kw-flash-number"></div>
+  <div id="kw-flash-tags"><div class="kw-tag kw-tag--en" id="kw-flash-tag-en"></div><div class="kw-tag kw-tag--vn" id="kw-flash-tag-vn"></div></div>
+</div>
+</body>
+</html>
