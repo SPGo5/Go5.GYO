@@ -347,6 +347,11 @@ button:active, a.card:active, [onclick]:active {
 @keyframes kwTagGlow { 0% { filter: brightness(1); } 100% { filter: brightness(1.4) drop-shadow(0 0 10px rgba(255,255,255,0.55)); } }
 /* the two taglines of a lot (Shalimar, never below 25 px): the same look on the draw flash and in the result card */
 .kw-tag:first-child { margin-top: 14px; }
+#kw-result-tags { margin-top: 44px !important; }   /* the lot number's figures hang far below its baseline: room before the taglines */
+#kw-result-tags .kw-tag { text-align: left; }
+.kw-verse-card { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.kw-verse-card .sp-ext { margin-bottom: 0; }
+.kw-verse-card .sp-comment { flex: 1; }   /* with the fixed box height the link stays at the bottom */
 .kw-tag { font-family: 'Shalimar', cursive; font-size: clamp(30px, 8vw, 40px); line-height: 1.25; text-align: center; max-width: 100%; overflow-wrap: anywhere; font-style: normal; }
 .kw-tag--en { color: #f5f0e8; text-shadow: 0 0 6px rgba(255,245,220,0.9), 0 0 22px rgba(255,248,140,0.55); }
 .kw-tag--vn { color: #c58cff; text-shadow: 0 0 6px rgba(197,140,255,0.95), 0 0 24px rgba(160,90,255,0.65); }
@@ -574,10 +579,12 @@ button:active, a.card:active, [onclick]:active {
   <div id="kw-result-view" style="display:none; flex-direction:column; align-items:center; width:100%; position:relative; min-height:80dvh;">
     <div style="position:fixed; inset:0; z-index:-1; background-image:url('https://i.postimg.cc/QNzjqmR1/Draw-AKwan-Yin-Lot.png'); background-size:cover; background-position:center;"></div>
     <div style="position:fixed; inset:0; z-index:-1; background:rgba(0,0,40,0.6);"></div>
-    <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; padding:28px 24px 48px; text-align:center; width:100%; max-width:420px;">
-      <div class="sp-header" data-page="screen-gyo-result" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
-      <div id="kw-result-datetime" style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.12em; color:rgba(255,245,220,0.55); margin-bottom:14px;"></div>
-      <div style="position:relative; width:100%; margin-bottom:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:20px 22px 46px; text-align:left;">
+    <div class="sp-header" data-page="screen-gyo-result" data-name="觀音靈簽" data-logo="https://i.postimg.cc/NFwtVVDY/Tsutsuji-portal-logo-KY-with-tsutsuji-cropped.png" data-sub="Divination (i) Tsutsuji"></div>
+    <!-- the parts of this screen, standard spaces: 24 px between blocks, 12 px inside a block (sp-blocks / sp-block) -->
+    <div class="sp-blocks">
+      <div class="sp-block">
+      <div id="kw-result-datetime" style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.12em; color:rgba(255,245,220,0.55);"></div>
+      <div style="position:relative; width:100%; box-sizing:border-box; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:20px 22px 46px; text-align:left;">
         <div id="kw-result-source" style="position:absolute; right:14px; bottom:10px; font-size:24px; line-height:1;"></div>
         <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,245,220,0.5); margin-bottom:12px;">The answer to your question:</div>
         <div id="kw-result-question" class="oracle-text sp-hand" style="font-size:28px; margin-bottom:14px;"></div>
@@ -593,18 +600,28 @@ button:active, a.card:active, [onclick]:active {
         <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy the result as a picture" onclick="kwCopyResultImage()">📷</span>
         <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy the result as text" onclick="kwCopyResult()">📄</span>
       </div>
-      <button id="kw-verse-btn" class="sp-btn sp-btn--std sp-noshot" onclick="kwToggleVerse()" style="display:none; width:100%; margin-bottom:12px;"><span id="kw-verse-btn-text">Lot's Verse</span></button>
-      <div id="kw-verse-box" class="sp-lang" style="display:none; margin-bottom:12px;">   <!-- flags: SPGo.langFlags (shared) are added on top; then the box -->
-        <div id="kw-verse-text" class="result-box sp-comment"></div>
       </div>
-      <a id="kw-lot-link" class="sp-btn sp-btn--std sp-ext sp-noshot" href="#" target="_blank" rel="noopener">
-        <img class="sp-ext-logo" src="https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png" alt="">
-        <span id="kw-lot-link-text">See further details ↗</span>
-      </a>
-      <div id="kw-tier-note" class="sp-hint sp-warn sp-noshot" style="display:none; margin:0 0 12px;">Reserved for subscribed users</div>
-      <div style="width:100%; height:1px; background:rgba(255,255,255,0.15); margin:4px 0 16px;"></div>
-      <button class="sp-btn sp-btn--std sp-noshot" onclick="kwAskAnother()" style="width:100%;">Ask Another Question</button>
-      <div class="sp-noshot" style="font-size:12px; color:#ff6666; text-align:center; margin-bottom:20px; font-style:normal;">Do not ask the same question again.</div>
+
+      <div class="section-divider" id="kw-verse-div" style="display:none;"></div>
+      <div class="sp-block" id="kw-verse-sect" style="display:none;">
+        <button id="kw-verse-btn" class="sp-btn sp-btn--std sp-noshot" onclick="kwToggleVerse()" style="width:100%;"><span id="kw-verse-btn-text">Lot's Verse</span></button>
+        <div id="kw-verse-box" class="sp-lang" style="display:none;">   <!-- flags: SPGo.langFlags (shared) are added on top; then the box (text + the link, both INSIDE it) -->
+          <div class="result-box kw-verse-card">
+            <div id="kw-verse-text" class="sp-comment"></div>
+            <a id="kw-lot-link" class="sp-btn sp-btn--std sp-ext sp-noshot" href="#" target="_blank" rel="noopener">
+              <img class="sp-ext-logo" src="https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png" alt="">
+              <span id="kw-lot-link-text">See further details ↗</span>
+            </a>
+          </div>
+        </div>
+        <div id="kw-tier-note" class="sp-hint sp-warn sp-noshot" style="display:none;">Reserved for subscribed users</div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div class="sp-block">
+        <button class="sp-btn sp-btn--std sp-noshot" onclick="kwAskAnother()" style="width:100%;">Ask Another Question</button>
+        <div class="sp-noshot" style="font-size:12px; color:#ff6666; text-align:center; font-style:normal;">Do not ask the same question again.</div>
+      </div>
     </div>
   </div>
 
@@ -1197,8 +1214,8 @@ function kwFetchLot(n) {
 }
 function kwFillLot() {
   const n = kwLastNumber;
-  const box = document.getElementById('kw-result-tags'), vb = document.getElementById('kw-verse-btn'), vbox = document.getElementById('kw-verse-box');
-  if (box) box.style.display = 'none'; if (vb) vb.style.display = 'none'; if (vbox) vbox.style.display = 'none';
+  const box = document.getElementById('kw-result-tags'), vb = document.getElementById('kw-verse-sect'), vd = document.getElementById('kw-verse-div'), vbox = document.getElementById('kw-verse-box');
+  if (box) box.style.display = 'none'; if (vb) vb.style.display = 'none'; if (vd) vd.style.display = 'none'; if (vbox) vbox.style.display = 'none';
   const t = document.getElementById('kw-verse-btn-text'); if (t) t.textContent = 'Lot ' + n + "'s Verse";
   if (kwTags && kwTags[n]) {
     const e0 = document.getElementById('kw-result-tag-en'), v0 = document.getElementById('kw-result-tag-vn');
@@ -1210,14 +1227,23 @@ function kwFillLot() {
     const en = document.getElementById('kw-result-tag-en'), vn = document.getElementById('kw-result-tag-vn');
     if (en) en.textContent = d.tagEn || ''; if (vn) vn.textContent = d.tagVn || '';
     if (box && (d.tagEn || d.tagVn)) box.style.display = 'block';
-    if (vb) vb.style.display = 'block';
+    if (vb) vb.style.display = 'flex'; if (vd) vd.style.display = 'block';
     kwVerseLangNow = 'en';
   });
 }
 function kwToggleVerse() {
   const box = document.getElementById('kw-verse-box'); if (!box) return;
   if (box.style.display === 'flex') { box.style.display = 'none'; return; }
-  kwVerseLang('en'); box.style.display = 'flex';
+  box.style.display = 'flex';
+  kwVerseFit(); kwVerseLang('en');
+}
+// The verse box keeps ONE height for this lot: the tallest of the 3 languages (measured when it opens), so switching a flag never makes the screen jump.
+function kwVerseFit() {
+  const card = document.querySelector('#kw-verse-box .kw-verse-card'); if (!card) return;
+  card.style.minHeight = '';
+  let max = 0;
+  ['en', 'zh', 'vn'].forEach(function (l) { kwVerseLang(l); max = Math.max(max, card.offsetHeight); });
+  card.style.minHeight = max + 'px';
 }
 let kwFlagsEl = null;
 function kwVerseLang(l) {
