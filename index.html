@@ -125,6 +125,7 @@ button:active, a.card:active, [onclick]:active {
   text-align: center;
   max-width: 380px;
 }
+.hist-slot:not(.empty):not(.selecting) { cursor: pointer; }   /* touching the old draw opens it again */
 .hist-slot {
   width: 100%;
   max-width: 420px;
@@ -350,12 +351,6 @@ button:active, a.card:active, [onclick]:active {
 .kw-tag--en { color: #f5f0e8; text-shadow: 0 0 6px rgba(255,245,220,0.9), 0 0 22px rgba(255,248,140,0.55); }
 .kw-tag--vn { color: #c58cff; text-shadow: 0 0 6px rgba(197,140,255,0.95), 0 0 24px rgba(160,90,255,0.65); }
 /* the verse of a lot */
-.kw-verse { width: 100%; margin: 0 0 12px; padding: 14px 16px 18px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; box-sizing: border-box; }
-.kw-flags { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
-.kw-flag { min-width: 56px; padding: 6px 10px; display: inline-flex; align-items: center; justify-content: center; }
-.kw-flag img { width: 30px; height: 22px; object-fit: contain; display: block; }
-.kw-verse-text { white-space: pre-line; text-align: center; color: #f5f0e8; font-size: 17px; line-height: 1.8; font-style: normal; }
-.kw-verse-text.is-zh { font-size: 22px; line-height: 2; letter-spacing: 0.08em; }
 #kw-flash-label {
   font-family: 'Cinzel', serif;
   font-size: 14px;
@@ -599,13 +594,8 @@ button:active, a.card:active, [onclick]:active {
         <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy the result as text" onclick="kwCopyResult()">📄</span>
       </div>
       <button id="kw-verse-btn" class="sp-btn sp-btn--std sp-noshot" onclick="kwToggleVerse()" style="display:none; width:100%; margin-bottom:12px;"><span id="kw-verse-btn-text">Lot's Verse</span></button>
-      <div id="kw-verse-box" class="kw-verse" style="display:none;">
-        <div class="kw-flags sp-noshot">
-          <button type="button" class="sp-btn sp-choice kw-flag is-on" data-l="en" onclick="kwVerseLang('en')" aria-label="English"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="🇺🇸"></button>
-          <button type="button" class="sp-btn sp-choice kw-flag" data-l="zh" onclick="kwVerseLang('zh')" aria-label="中文"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="🇨🇳"></button>
-          <button type="button" class="sp-btn sp-choice kw-flag" data-l="vn" onclick="kwVerseLang('vn')" aria-label="Tiếng Việt"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fb-1f1f3.svg" alt="🇻🇳"></button>
-        </div>
-        <div id="kw-verse-text" class="kw-verse-text"></div>
+      <div id="kw-verse-box" class="sp-lang" style="display:none; margin-bottom:12px;">   <!-- flags: SPGo.langFlags (shared) are added on top; then the box -->
+        <div id="kw-verse-text" class="result-box sp-comment"></div>
       </div>
       <a id="kw-lot-link" class="sp-btn sp-btn--std sp-ext sp-noshot" href="#" target="_blank" rel="noopener">
         <img class="sp-ext-logo" src="https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png" alt="">
@@ -1000,7 +990,7 @@ function renderHistorySlots() {
       : '';
     const qPreview = getQuestionPreview(entry.question);
     const on = histSelMode && histSel.has(i);
-    html += `${warn}<div class="hist-slot${on ? ' selected' : ''}${histSelMode ? ' selecting' : ''}" id="hist-slot-${i}" ${histSelMode ? `onclick="histToggleOne(${i})"` : ''}>
+    html += `${warn}<div class="hist-slot${on ? ' selected' : ''}${histSelMode ? ' selecting' : ''}" id="hist-slot-${i}" ${histSelMode ? `onclick="histToggleOne(${i})"` : `role="button" tabindex="0" aria-label="Open this draw again" onclick="histRegenerate(${i})"`}>
         ${histSelMode ? `<span class="hist-check">${on ? '✓' : ''}</span>` : ''}
         <div class="hist-slot-num">Draw ${i+1} · ${entry.datetime || ''}</div>
         <div>
@@ -1009,9 +999,8 @@ function renderHistorySlots() {
         </div>
         <div class="hist-slot-q">${escHtml(qPreview)}</div>
         ${histSelMode ? '' : `<div class="hist-slot-icons">
-          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Regenerate this draw" onclick="histRegenerate(${i})">↺</span>
-          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy this draw as a picture" onclick="histCopyImage(${i})">📷</span>
-          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Delete this draw" onclick="histDelete(${i})">🗑️</span>
+          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Copy this draw as a picture" onclick="event.stopPropagation();histCopyImage(${i})">📷</span>
+          <span class="sp-tappable sp-tappable--icon" role="button" tabindex="0" aria-label="Delete this draw" onclick="event.stopPropagation();histDelete(${i})">🗑️</span>
         </div>`}
       </div>`;
   });
@@ -1227,15 +1216,20 @@ function kwFillLot() {
 }
 function kwToggleVerse() {
   const box = document.getElementById('kw-verse-box'); if (!box) return;
-  if (box.style.display === 'block') { box.style.display = 'none'; return; }
-  kwVerseLang('en'); box.style.display = 'block';
+  if (box.style.display === 'flex') { box.style.display = 'none'; return; }
+  kwVerseLang('en'); box.style.display = 'flex';
 }
+let kwFlagsEl = null;
 function kwVerseLang(l) {
+  if (!kwFlagsEl) { kwFlagsEl = SPGo.langFlags(kwVerseLang); const vb = document.getElementById('kw-verse-box'); vb.insertBefore(kwFlagsEl, vb.firstChild); }
   kwVerseLangNow = l;
-  document.querySelectorAll('#kw-verse-box .kw-flag').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-l') === l); });
+  if (kwFlagsEl) kwFlagsEl.set(l);
   const d = kwLotCache[kwLastNumber] || {}, el = document.getElementById('kw-verse-text'); if (!el) return;
-  el.classList.toggle('is-zh', l === 'zh');
-  el.textContent = (l === 'zh' ? d.zh : l === 'vn' ? d.vn : d.en) || (d.verse ? '' : 'Reserved for subscribed users');
+  const txt = (l === 'zh' ? d.zh : l === 'vn' ? d.vn : d.en) || (d.verse ? '' : 'Reserved for subscribed users');
+  el.innerHTML = '';
+  String(txt).split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (line) {   // empty rows are dropped here, whatever the sheet holds
+    const r = document.createElement('div'); r.className = l === 'zh' ? 'sp-py' : l === 'vn' ? 'sp-hv' : ''; r.textContent = line; el.appendChild(r);
+  });
 }
 
 async function kwDraw() {
