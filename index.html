@@ -350,7 +350,6 @@ button:active, a.card:active, [onclick]:active {
 #kw-result-tags { margin-top: 44px !important; }   /* the lot number's figures hang far below its baseline: room before the taglines */
 #kw-result-tags .kw-tag { text-align: left; }
 .kw-verse-card { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
-.kw-verse-card .sp-ext { margin-bottom: 0; }
 .kw-verse-card .sp-comment { flex: 1; }   /* with the fixed box height the link stays at the bottom */
 .kw-tag { font-family: 'Shalimar', cursive; font-size: clamp(30px, 8vw, 40px); line-height: 1.25; text-align: center; max-width: 100%; overflow-wrap: anywhere; font-style: normal; }
 .kw-tag--en { color: #f5f0e8; text-shadow: 0 0 6px rgba(255,245,220,0.9), 0 0 22px rgba(255,248,140,0.55); }
@@ -608,10 +607,7 @@ button:active, a.card:active, [onclick]:active {
         <div id="kw-verse-box" class="sp-lang" style="display:none;">   <!-- flags: SPGo.langFlags (shared) are added on top; then the box (text + the link, both INSIDE it) -->
           <div class="result-box kw-verse-card">
             <div id="kw-verse-text" class="sp-comment"></div>
-            <a id="kw-lot-link" class="sp-btn sp-btn--std sp-ext sp-noshot" href="#" target="_blank" rel="noopener">
-              <img class="sp-ext-logo" src="https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png" alt="">
-              <span id="kw-lot-link-text">See further details ↗</span>
-            </a>
+            <div class="sp-iconlink-line sp-noshot"><a id="kw-lot-link" class="sp-iconlink" href="#" target="_blank" rel="noopener" aria-label="See further details"><img src="https://i.postimg.cc/kgmb9JGx/tsutsuji_1_no_leave_2.png" alt="See further details"></a></div>
           </div>
         </div>
         <div id="kw-tier-note" class="sp-hint sp-warn sp-noshot" style="display:none;">Reserved for subscribed users</div>
