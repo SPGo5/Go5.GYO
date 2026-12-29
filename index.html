@@ -1250,7 +1250,7 @@ function kwVerseLang(l) {
   const txt = (l === 'zh' ? d.zh : l === 'vn' ? d.vn : d.en) || (d.verse ? '' : 'Reserved for subscribed users');
   el.innerHTML = '';
   String(txt).split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (line) {   // empty rows are dropped here, whatever the sheet holds
-    const r = document.createElement('div'); r.className = l === 'zh' ? 'sp-py' : l === 'vn' ? 'sp-hv' : ''; r.textContent = line; el.appendChild(r);
+    const r = document.createElement('div'); r.className = l === 'zh' ? 'sp-py' : l === 'vn' ? 'sp-hv' : 'sp-en'; r.textContent = line; el.appendChild(r);
   });
 }
 
